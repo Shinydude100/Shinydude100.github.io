@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "jest && playwright test"
+    "audit:triad": "sh scripts/audit-triad.sh .",
+    "test:unit": "jest --no-cache",
+    "test:e2e": "playwright test",
+    "test": "sh scripts/audit-triad.sh . && jest --no-cache && playwright test"
   },
   "repository": {
     "type": "git",
