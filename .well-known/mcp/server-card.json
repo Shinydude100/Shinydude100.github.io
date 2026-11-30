@@ -1,20 +1,25 @@
 {
   "id": "daca.me",
-  "name": "daca.me",
-  "version": "1.0.0",
-  "description": "Live MCP server for daca.me — agentic status, services, contact info, and content retrieval",
+  "name": "daca-mcp-server",
+  "version": "1.1.0",
+  "protocolVersion": "2025-03-26",
+  "description": "Live Streamable HTTP MCP server for daca.me — portfolio overview, agentic web transformation scope, domain readiness audits, and B2B contact inquiry intake.",
   "serverInfo": {
-    "name": "daca.me",
-    "version": "1.0.0"
+    "name": "daca-mcp-server",
+    "version": "1.1.0"
   },
   "transport": {
     "type": "http",
     "url": "https://daca.me/mcp"
   },
   "capabilities": {
-    "resources": true,
-    "tools": true,
-    "prompts": true
+    "tools": true
   },
+  "tools": [
+    "get_portfolio_overview",
+    "get_transformation_scope",
+    "audit_domain_agent_readiness",
+    "submit_contact_inquiry"
+  ],
   "authentication": "none"
 }
