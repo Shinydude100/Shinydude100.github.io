@@ -117,8 +117,17 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     const ogDesc = doc.head
       .querySelector('meta[property="og:description"]')
       .getAttribute('content');
+    expect(doc.head.querySelector('meta[property="og:image"]').getAttribute('content')).toBe(
+      'https://daca.me/assets/og-daedalus.png'
+    );
+    expect(doc.head.querySelector('meta[property="og:image:width"]').getAttribute('content')).toBe(
+      '1200'
+    );
+    expect(doc.head.querySelector('meta[property="og:image:height"]').getAttribute('content')).toBe(
+      '630'
+    );
     expect(doc.head.querySelector('meta[name="twitter:card"]').getAttribute('content')).toBe(
-      'summary'
+      'summary_large_image'
     );
     expect(doc.head.querySelector('meta[name="twitter:title"]').getAttribute('content')).toBe(
       ogTitle
@@ -126,6 +135,19 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     expect(
       doc.head.querySelector('meta[name="twitter:description"]').getAttribute('content')
     ).toBe(ogDesc);
+    expect(doc.head.querySelector('meta[name="twitter:image"]').getAttribute('content')).toBe(
+      'https://daca.me/assets/og-daedalus.png'
+    );
+
+    const daedalusOgBuf = fs.readFileSync(path.join(rootDir, 'assets/og-daedalus.png'));
+    expect(daedalusOgBuf.length).toBeLessThan(80 * 1024);
+    expect(
+      daedalusOgBuf
+        .subarray(0, 8)
+        .equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))
+    ).toBe(true);
+    expect(daedalusOgBuf.readUInt32BE(16)).toBe(1200);
+    expect(daedalusOgBuf.readUInt32BE(20)).toBe(630);
 
     const csp = doc.head
       .querySelector('meta[http-equiv="Content-Security-Policy"]')
@@ -139,5 +161,13 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     expect(techArticle.author.jobTitle).toBe(
       'Founder of DaedalusX64 · Systems & Security Architect'
     );
+  });
+
+  it('keeps package.json free of flattened transitive runtime dependencies', () => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
+    expect(Object.keys(pkg.dependencies || {})).toHaveLength(0);
+    expect(pkg.devDependencies).toHaveProperty('jest');
+    expect(pkg.devDependencies).toHaveProperty('@playwright/test');
+    expect(pkg.devDependencies).toHaveProperty('undici');
   });
 });

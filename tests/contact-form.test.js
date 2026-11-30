@@ -87,12 +87,12 @@ describe('PR #2 — Inline B2B Contact Form (toolname="contactForm") & Worker /a
       // Line 8 (index 7): frozen blank separator line for zero-conflict merge with PR #3
       expect(lines[7]).toBe('');
 
-      // Lines 9-20 (indices 8-19): preserved post-PR-#105 SERP SEO, canonical/OG & MCP discovery tags
+      // Lines 9-26 (indices 8-25): preserved SERP SEO, canonical, OG/Twitter preview card & MCP discovery tags
       expect(lines[8]).toBe('<title>Hugo Luna | Systems &amp; Security Architect · Irving &amp; DFW, TX</title>');
       expect(lines[9]).toBe('<meta name="description" content="Eliminate network downtime and hardware bottlenecks. Zero-downtime business networks, 24h stress-tested custom workstations, and Irving/DFW IT consulting.">');
       expect(lines[10]).toBe('<link rel="canonical" href="https://daca.me/">');
-      expect(lines[18]).toBe('<link rel="alternate" type="application/ld+json" href="/schema.jsonld">');
-      expect(lines[19]).toBe('<link rel="mcp" href="/mcp">');
+      expect(lines[24]).toBe('<link rel="alternate" type="application/ld+json" href="/schema.jsonld">');
+      expect(lines[25]).toBe('<link rel="mcp" href="/mcp">');
 
       // Zero inline styles or inline event handlers
       expect(html).not.toMatch(/<style\b/i);
