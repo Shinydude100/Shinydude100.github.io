@@ -81,10 +81,24 @@ describe('Google SERP <title>, <meta name="description"> & Social/Canonical Pari
         expect(getMetaByProperty('og:description')).toBe(EXPECTED_DESCRIPTION);
         expect(getMetaByProperty('og:type')).toBe('website');
         expect(getMetaByProperty('og:url')).toBe(EXPECTED_CANONICAL_URL);
+        expect(getMetaByProperty('og:image')).toBe('https://daca.me/assets/og-home.png');
+        expect(getMetaByProperty('og:image:width')).toBe('1200');
+        expect(getMetaByProperty('og:image:height')).toBe('630');
+        expect(getMetaByProperty('og:image:alt')).toContain('Hugo Luna');
 
-        expect(getMetaByName('twitter:card')).toBe('summary');
+        expect(getMetaByName('twitter:card')).toBe('summary_large_image');
         expect(getMetaByName('twitter:title')).toBe(EXPECTED_TITLE);
         expect(getMetaByName('twitter:description')).toBe(EXPECTED_DESCRIPTION);
+        expect(getMetaByName('twitter:image')).toBe('https://daca.me/assets/og-home.png');
+        expect(getMetaByName('twitter:image:alt')).toBe(getMetaByProperty('og:image:alt'));
+
+        // Verify self-hosted OG card exists on disk as a valid 1200x630 PNG < 80 KB
+        const ogPngPath = path.join(__dirname, '..', 'assets/og-home.png');
+        const ogBuf = fs.readFileSync(ogPngPath);
+        expect(ogBuf.length).toBeLessThan(80 * 1024);
+        expect(ogBuf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))).toBe(true);
+        expect(ogBuf.readUInt32BE(16)).toBe(1200);
+        expect(ogBuf.readUInt32BE(20)).toBe(630);
     });
 
     test('preserves line 7 strict CSP, blank line 8 separator, discovery links, and inline JSON-LD @graph structured data', () => {
@@ -105,9 +119,9 @@ describe('Google SERP <title>, <meta name="description"> & Social/Canonical Pari
             '<title>Hugo Luna | Systems &amp; Security Architect · Irving &amp; DFW, TX</title>'
         );
 
-        // Immediately after the 10 SERP/canonical/social lines (lines 9..18), old lines 11..12 remain intact at lines 19..20
-        expect(lines[18]).toBe('<link rel="alternate" type="application/ld+json" href="/schema.jsonld">');
-        expect(lines[19]).toBe('<link rel="mcp" href="/mcp">');
+        // Immediately after the 16 SERP/canonical/social lines (lines 9..24), discovery links remain intact at lines 25..26
+        expect(lines[24]).toBe('<link rel="alternate" type="application/ld+json" href="/schema.jsonld">');
+        expect(lines[25]).toBe('<link rel="mcp" href="/mcp">');
 
         expect(parsedDoc.head.querySelector('link[rel="alternate"][type="application/ld+json"][href="/schema.jsonld"]')).not.toBeNull();
         expect(parsedDoc.head.querySelector('link[rel="mcp"][href="/mcp"]')).not.toBeNull();

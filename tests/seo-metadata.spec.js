@@ -43,10 +43,18 @@ test.describe('Google SERP Metadata, Canonical/Social Parity & WebMCP Integratio
     await expect(page.locator('head meta[property="og:description"]')).toHaveAttribute('content', EXPECTED_DESCRIPTION);
     await expect(page.locator('head meta[property="og:type"]')).toHaveAttribute('content', 'website');
     await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute('content', EXPECTED_CANONICAL_URL);
+    await expect(page.locator('head meta[property="og:image"]')).toHaveAttribute('content', 'https://daca.me/assets/og-home.png');
+    await expect(page.locator('head meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+    await expect(page.locator('head meta[property="og:image:height"]')).toHaveAttribute('content', '630');
 
-    await expect(page.locator('head meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+    await expect(page.locator('head meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
     await expect(page.locator('head meta[name="twitter:title"]')).toHaveAttribute('content', EXPECTED_TITLE);
     await expect(page.locator('head meta[name="twitter:description"]')).toHaveAttribute('content', EXPECTED_DESCRIPTION);
+    await expect(page.locator('head meta[name="twitter:image"]')).toHaveAttribute('content', 'https://daca.me/assets/og-home.png');
+
+    const ogImgRes = await page.request.get('/assets/og-home.png');
+    expect(ogImgRes.status()).toBe(200);
+    expect(ogImgRes.headers()['content-type']).toContain('image/png');
 
     // Discovery links & structured data remain intact
     await expect(page.locator('head link[rel="alternate"][type="application/ld+json"]')).toHaveAttribute('href', '/schema.jsonld');
