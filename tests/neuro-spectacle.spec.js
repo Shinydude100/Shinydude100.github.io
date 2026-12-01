@@ -54,7 +54,12 @@ test.describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle E2E', () =
     await page.keyboard.press('Escape');
     await expect(page.locator('#node-inspector-dialog')).toBeHidden();
 
-    // 4. Zero horizontal overflow across 1440px, 1280px, 768px, and 375px
+    // 4. Desktop form input alignment: Full Name and Work Email share exact horizontal baseline
+    const nameBox = await page.locator('#contact-name').boundingBox();
+    const emailBox = await page.locator('#contact-email').boundingBox();
+    expect(Math.abs(nameBox.y - emailBox.y)).toBeLessThanOrEqual(2);
+
+    // 5. Zero horizontal overflow & zero .tool-title text clipping across 1440px, 1280px, 768px, and 375px
     for (const [w, h] of [
       [1440, 900],
       [1280, 800],
@@ -67,6 +72,12 @@ test.describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle E2E', () =
       );
       expect(overflow).toBe(false);
     }
+
+    // Verify win_maintenance_routine.ps1 fits cleanly inside .tool-monolith at 375px mobile width
+    await page.locator('#tools .tool-title').scrollIntoViewIfNeeded();
+    const monolithBox = await page.locator('#tools .tool-monolith').boundingBox();
+    const titleBox = await page.locator('#tools .tool-title').boundingBox();
+    expect(titleBox.x + titleBox.width).toBeLessThanOrEqual(monolithBox.x + monolithBox.width);
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);

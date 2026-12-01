@@ -3704,4 +3704,161 @@
       transform: none !important;
     }
   }
+
+  /* =================================================================
+     Editorial Rhythm, De-Boxing & Layout Polish Pass
+     ================================================================= */
+
+  /* 1. Hero Figure-Ground Mask: Protect Left Headline/Copy From Glowing Node Halation */
+  .neuro-synapse-canvas,
+  .neuro-webgl-underlay {
+    -webkit-mask-image: radial-gradient(
+      ellipse 52% 58% at 26% 42%,
+      rgba(0, 0, 0, 0.14) 0%,
+      rgba(0, 0, 0, 0.36) 50%,
+      #000 86%
+    );
+    mask-image: radial-gradient(
+      ellipse 52% 58% at 26% 42%,
+      rgba(0, 0, 0, 0.14) 0%,
+      rgba(0, 0, 0, 0.36) 50%,
+      #000 86%
+    );
+  }
+
+  /* 2. Strip Redundant Inner Boxes -> Clean Architectural Hairlines */
+  .hero-kpi-strip .kpi-cell,
+  .metric-grid .metric {
+    background: transparent;
+    border: none;
+    border-inline-start: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 0;
+    padding: 0.2rem 0 0.2rem 1rem;
+    box-shadow: none;
+  }
+
+  .bento-proof-list {
+    background: transparent;
+    border: none;
+    border-inline-start: 2px solid rgba(253, 224, 71, 0.34);
+    border-radius: 0;
+    padding: 0.25rem 0 0.25rem 1.15rem;
+  }
+
+  .workstation-standard-bar {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  .workstation-standard-bar .ws-std-item {
+    background: transparent;
+    border: none;
+    border-inline-start: 2px solid rgba(253, 224, 71, 0.42);
+    border-radius: 0;
+    padding: 0.25rem 0 0.25rem 1rem;
+  }
+
+  .spec-pill {
+    background: rgba(148, 163, 184, 0.05);
+    border-color: rgba(148, 163, 184, 0.14);
+  }
+
+  /* 3. Transform #about Into Open Editorial Ledger & Timeline (Break Card Monotony) */
+  #about .comp-card {
+    background: transparent;
+    border: none;
+    border-block-start: 1px solid var(--border-subtle);
+    border-radius: 0;
+    padding: 1.15rem 0.5rem 0.35rem 0;
+    box-shadow: none;
+  }
+
+  #about .comp-card::before {
+    display: none;
+  }
+
+  #about .timeline-card {
+    background: transparent;
+    border: none;
+    border-block-end: 1px solid var(--border-subtle);
+    border-radius: 0;
+    padding: 0 0 1.5rem 0;
+    box-shadow: none;
+  }
+
+  #about .timeline-card:last-child {
+    border-block-end: none;
+    padding-block-end: 0;
+  }
+
+  /* 4. Fix Mobile Overflow Clipping on Long Script Identifiers (win_maintenance_routine.ps1) */
+  .tool-meta > div {
+    min-inline-size: 0;
+  }
+
+  .tool-title {
+    font-size: clamp(1.02rem, 4.2vw, 1.5rem);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* 5. Fix #contact Adjacent Input Alignment & Balance Channel 02 DFW Dispatch Card */
+  .dispatch-console-grid {
+    align-items: start;
+  }
+
+  .form-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-block-end: 0.42rem;
+  }
+
+  .form-label-row label,
+  .form-label-row .field-hint {
+    margin: 0;
+  }
+
+  .support-dispatch-ledger {
+    margin: 1.5rem 0 1.65rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 1rem;
+  }
+
+  .support-dispatch-ledger .ledger-item {
+    padding-inline-start: 0.9rem;
+    border-inline-start: 2px solid rgba(34, 211, 238, 0.38);
+  }
+
+  .support-dispatch-ledger dt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-cyan);
+    margin-block-end: 0.2rem;
+  }
+
+  .support-dispatch-ledger dd {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.48;
+    color: #cbd5e1;
+  }
+
+  @media (forced-colors: active) {
+    #about .comp-card,
+    #about .timeline-card,
+    .hero-kpi-strip .kpi-cell,
+    .metric-grid .metric {
+      border: 1px solid CanvasText;
+      padding: 0.65rem;
+    }
+  }
 }
