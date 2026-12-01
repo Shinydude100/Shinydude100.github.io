@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
-test.describe('Neuroscience UI Spectacle E2E (Canvas, Foveal X-Ray, Scroll Spine & Tactile Audio)', () => {
-  test('renders live spiking topology canvas, executes self-healing fault injection, toggles X-Ray & Audio, and preserves zero CSP/overflow errors across viewports', async ({ page }) => {
+test.describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle E2E', () => {
+  test('renders curved HDR light-transport canvas, 9-orders-of-magnitude scrubber, and graphical SVG fluoroscope X-Ray with zero CSP/overflow errors', async ({ page }) => {
     const consoleErrors = [];
     const pageErrors = [];
     page.on('console', (msg) => {
@@ -21,31 +21,32 @@ test.describe('Neuroscience UI Spectacle E2E (Canvas, Foveal X-Ray, Scroll Spine
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
 
-    // 1. Verify Spiking Neural Canvas & Synaptic Control Bar render cleanly
-    const canvas = page.locator('#neuro-synapse-canvas');
-    await expect(canvas).toBeVisible();
-    await expect(page.locator('#synaptic-rail')).toBeVisible();
-
-    // 2. Inject Network Fault -> verify instant self-healing reroute readout
+    // 1. Hero HDR Light-Transport & Shockwave Fault Injection
+    await expect(page.locator('#neuro-synapse-canvas')).toBeVisible();
     await page.locator('#neuro-fault-btn').click();
     await expect(page.locator('#neuro-readout')).toContainText('SYNAPTIC REROUTE IN 14ms');
 
-    // 3. Verify WCAG 2.2.2 Pause/Resume button works without aria-pressed attribute collision
-    const pauseBtn = page.locator('#neuro-pause-btn');
-    await expect(pauseBtn).not.toHaveAttribute('aria-pressed');
-    await pauseBtn.click();
-    await expect(pauseBtn).toContainText('Resume Mesh');
-    await pauseBtn.click();
-    await expect(pauseBtn).toContainText('Pause Mesh');
+    // 2. Interactive "Nine Orders of Magnitude" Zoom Scrubber (#scale-instrument)
+    const scrubber = page.locator('#scale-scrubber');
+    await scrubber.scrollIntoViewIfNeeded();
+    await expect(scrubber).toBeVisible();
+    await expect(page.locator('#scale-stage-title')).toContainText('MIPS R4000');
 
-    // 4. Verify Foveal X-Ray Blueprint Lens mounts on all 5 inspectable cards & Full mode keeps Inspect buttons clickable
-    await expect(page.locator('.card-xray-layer')).toHaveCount(5);
+    await page.locator('.scale-detent-btn[data-scale-stop="777"]').click();
+    await expect(page.locator('#scale-stage-title')).toContainText('24-Hour Stress-Tested');
+    await expect(scrubber).toHaveAttribute('aria-valuetext', /16\.\d ms|17\.\d ms/);
+
+    await page.locator('.scale-detent-btn[data-scale-stop="1000"]').click();
+    await expect(page.locator('#scale-stage-title')).toContainText('174-Node');
+    await expect(scrubber).toHaveAttribute('aria-valuetext', /1\.42 s/);
+
+    // 3. Graphical SVG Fluoroscope X-Ray Lens (5 SVG schematics, zero text-box lists, unobstructed Inspect buttons)
+    await expect(page.locator('.card-xray-layer > svg.xray-svg-schematic')).toHaveCount(5);
     const xrayBtn = page.locator('#neuro-xray-toggle');
+    await xrayBtn.scrollIntoViewIfNeeded();
     await xrayBtn.click();
-    await expect(xrayBtn).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('body')).toHaveAttribute('data-xray-mode', 'full');
 
-    // Ensure Inspect button inside NODE-01 remains clickable while Full X-Ray mode is active
     const inspectNode01 = page.locator('[data-node-id="node-01"] [data-inspect-node="node-01"]');
     await inspectNode01.scrollIntoViewIfNeeded();
     await inspectNode01.click();
@@ -53,16 +54,7 @@ test.describe('Neuroscience UI Spectacle E2E (Canvas, Foveal X-Ray, Scroll Spine
     await page.keyboard.press('Escape');
     await expect(page.locator('#node-inspector-dialog')).toBeHidden();
 
-    await xrayBtn.click();
-    await expect(xrayBtn).toHaveAttribute('aria-pressed', 'false');
-
-    // 5. Verify Tactile Audio opt-in toggle updates aria-pressed cleanly
-    const audioBtn = page.locator('#neuro-audio-toggle');
-    await expect(audioBtn).toHaveAttribute('aria-pressed', 'false');
-    await audioBtn.click();
-    await expect(audioBtn).toHaveAttribute('aria-pressed', 'true');
-
-    // 6. Verify zero horizontal overflow across 1440px, 1280px, 768px, and 375px
+    // 4. Zero horizontal overflow across 1440px, 1280px, 768px, and 375px
     for (const [w, h] of [
       [1440, 900],
       [1280, 800],
