@@ -144,8 +144,17 @@
 </header>
 
 <main id="main-content" tabindex="-1" class="u-outline-none">
+<div id="synaptic-rail" class="synaptic-rail" aria-hidden="true">
+    <div class="synaptic-spine-track"><div class="synaptic-spine-fill"></div></div>
+    <span class="synaptic-node sn-01" data-label="01"></span>
+    <span class="synaptic-node sn-02" data-label="02"></span>
+    <span class="synaptic-node sn-03" data-label="03"></span>
+    <span class="synaptic-node sn-04" data-label="04"></span>
+    <span class="synaptic-node sn-05" data-label="05"></span>
+</div>
 <section id="hero" class="hero-viewport">
-<div class="container">
+<canvas id="neuro-synapse-canvas" class="neuro-synapse-canvas" aria-hidden="true"></canvas>
+<div class="container hero-stage-container">
 <div class="hero-grid">
 <div class="hero-core">
 <p class="hero-eyebrow sys-reveal">
@@ -225,6 +234,25 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 </a>
 </div>
 </aside>
+</div>
+
+<div id="neuro-control-bar" class="neuro-control-bar" role="region" aria-label="Interactive Synaptic Topology and X-Ray Controls">
+    <div class="neuro-telemetry-pill">
+        <span class="neuro-pulse-dot" aria-hidden="true"></span>
+        <span id="neuro-readout" class="neuro-readout" role="status" aria-live="polite">SYNAPTIC MESH // 34 CORTICAL NODES · LIF SPIKE ROUTING ACTIVE</span>
+    </div>
+    <div class="neuro-actions-group">
+        <button type="button" id="neuro-fault-btn" class="neuro-ctrl-btn neuro-ctrl-btn--accent" aria-label="Inject simulated network fault and watch self-healing synaptic reroute" title="Inject simulated network fault and watch self-healing synaptic reroute">
+            <span aria-hidden="true">⚡</span> Inject Fault
+        </button>
+        <button type="button" id="neuro-pause-btn" class="neuro-ctrl-btn" aria-label="Pause neural network background animation" title="Pause neural network background animation">⏸ Pause Mesh</button>
+        <button type="button" id="neuro-xray-toggle" class="neuro-ctrl-btn" aria-pressed="false" aria-label="X-Ray Blueprint Mode" title="X-Ray Blueprint Mode">
+            <span aria-hidden="true">🔬</span> X-Ray <span id="neuro-xray-state" class="neuro-state-chip" aria-hidden="true">FOVEAL</span>
+        </button>
+        <button type="button" id="neuro-audio-toggle" class="neuro-ctrl-btn" aria-pressed="false" aria-label="Tactile UI Audio" title="Tactile UI Audio">
+            <span aria-hidden="true">🔊</span> Audio <span id="neuro-audio-state" class="neuro-state-chip" aria-hidden="true">OFF</span>
+        </button>
+    </div>
 </div>
 </div>
 </section>
@@ -1249,5 +1277,6 @@ Whether managing 170+ enterprise machines, building instant Cloudflare Edge tool
 
 <script src="script.js" defer></script>
 <script src="command-palette.js" defer></script>
+<script src="neuro-spectacle.js" defer></script>
 </body>
 </html>

@@ -2,6 +2,18 @@
    daca.me — Home Route Stylesheet (/)
    ================================================================= */
 
+@property --xray-inner {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --xray-outer {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 @layer pages {
   body {
     background-color: var(--bg-pure);
@@ -2943,6 +2955,386 @@
     }
     .inspector-switch-pill[aria-current="true"] {
       border: 2px solid Highlight;
+    }
+    .neuro-control-bar,
+    .neuro-ctrl-btn {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  /* =================================================================
+     Neuroscience UI Spectacle: LIF Canvas, Foveal X-Ray, Scroll Spine & Spring Physics
+     ================================================================= */
+  .hero-viewport {
+    overflow: hidden;
+  }
+
+  .neuro-synapse-canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.72;
+  }
+
+  .hero-stage-container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .neuro-control-bar {
+    margin-block-start: clamp(1.75rem, 3vh, 2.5rem);
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(34, 211, 238, 0.22);
+    background: rgba(8, 12, 20, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .neuro-telemetry-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-inline-size: 0;
+  }
+
+  .neuro-pulse-dot {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.75);
+    flex-shrink: 0;
+  }
+
+  .neuro-readout {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .neuro-actions-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .neuro-ctrl-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.78rem;
+    min-block-size: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-glow);
+    background: rgba(15, 21, 34, 0.88);
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    /* Fallback before linear() physics-based spring easing */
+    transition:
+      transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.2s ease-out,
+      background-color 0.2s ease-out,
+      color 0.2s ease-out;
+    transition-timing-function: var(--spring-snappy), ease-out, ease-out, ease-out;
+  }
+
+  .neuro-ctrl-btn:hover,
+  .neuro-ctrl-btn:focus-visible {
+    border-color: var(--accent-cyan);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .neuro-ctrl-btn:active {
+    transform: scale(0.96);
+  }
+
+  .neuro-ctrl-btn--accent {
+    border-color: rgba(253, 224, 71, 0.45);
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--accent-bright);
+  }
+
+  .neuro-ctrl-btn--accent:hover,
+  .neuro-ctrl-btn--accent:focus-visible {
+    border-color: var(--accent-bright);
+    background: rgba(245, 158, 11, 0.22);
+    color: #fff;
+  }
+
+  .neuro-ctrl-btn[aria-pressed="true"] {
+    border-color: var(--accent-cyan);
+    background: rgba(34, 211, 238, 0.16);
+    color: #fff;
+  }
+
+  .neuro-state-chip {
+    display: inline-block;
+    padding: 0.1rem 0.36rem;
+    border-radius: 3px;
+    background: rgba(148, 163, 184, 0.14);
+    font-size: 0.64rem;
+    color: var(--accent-cyan);
+  }
+
+  .neuro-ctrl-btn[aria-pressed="true"] .neuro-state-chip {
+    background: var(--accent-cyan);
+    color: var(--bg-pure);
+    font-weight: 700;
+  }
+
+  /* Spring Physics Enhancement on Core Interactive Controls (transform only, never opacity) */
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.btn-primitive, .node-inspect-btn, .nav-item.nav-pill a, .hud-ping-btn) {
+      transition:
+        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.2s ease-out,
+        border-color 0.2s ease-out,
+        color 0.2s ease-out,
+        box-shadow 0.2s ease-out;
+      transition-timing-function: var(--spring-snappy), ease-out, ease-out, ease-out, ease-out;
+    }
+    :where(.btn-primitive, .node-inspect-btn, .nav-item.nav-pill a, .hud-ping-btn):active {
+      transform: scale(0.965);
+    }
+  }
+
+  /* Foveal "X-Ray Chassis" Lens (Dual-Layer Executive -> Bare-Metal Schematic) */
+  .interactive-card.is-inspectable {
+    position: relative;
+  }
+
+  .interactive-card.is-inspectable .card-footer {
+    position: relative;
+    z-index: 6;
+  }
+
+  .card-xray-layer {
+    position: absolute;
+    inset: 0 0 64px 0;
+    z-index: 4;
+    pointer-events: none;
+    padding: 1.5rem 1.65rem;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background:
+      linear-gradient(180deg, rgba(5, 10, 18, 0.96), rgba(7, 13, 24, 0.95));
+    border-bottom: 1px dashed rgba(34, 211, 238, 0.32);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.55rem;
+    opacity: 0;
+    /* Only transition registered size properties and opacity, NOT --xray-x / --xray-y */
+    transition:
+      --xray-inner 0.24s ease-out,
+      --xray-outer 0.28s ease-out,
+      opacity 0.2s ease-out;
+    -webkit-mask-image: radial-gradient(
+      circle at var(--xray-x, 50%) var(--xray-y, 50%),
+      #000 var(--xray-inner, 0px),
+      transparent var(--xray-outer, 0px)
+    );
+    mask-image: radial-gradient(
+      circle at var(--xray-x, 50%) var(--xray-y, 50%),
+      #000 var(--xray-inner, 0px),
+      transparent var(--xray-outer, 0px)
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  @media (hover: hover) {
+    .interactive-card.is-inspectable:hover {
+      --xray-inner: 118px;
+      --xray-outer: 215px;
+    }
+    .interactive-card.is-inspectable:hover .card-xray-layer {
+      opacity: 1;
+    }
+  }
+
+  body[data-xray-mode="full"] .interactive-card.is-inspectable {
+    --xray-inner: 140%;
+    --xray-outer: 160%;
+  }
+
+  body[data-xray-mode="full"] .card-xray-layer {
+    opacity: 0.97;
+  }
+
+  .xray-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent-cyan);
+  }
+
+  .xray-headline {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent-bright);
+  }
+
+  .xray-register-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    margin-block-start: 0.2rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(34, 211, 238, 0.24);
+    background: rgba(3, 7, 14, 0.82);
+  }
+
+  .xray-register-row {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    line-height: 1.45;
+    color: #e2e8f0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Scroll-Driven Synaptic Signal Spine (Wide Desktop Progressive Enhancement) */
+  .synaptic-rail {
+    display: none;
+  }
+
+  @media (min-width: 1340px) {
+    .synaptic-rail {
+      position: fixed;
+      inset-inline-start: 14px;
+      inset-block-start: 50%;
+      translate: 0 -50%;
+      z-index: 45;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      padding: 12px 6px;
+    }
+
+    .synaptic-spine-track {
+      position: absolute;
+      inset-block: 18px;
+      inline-size: 2px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .synaptic-spine-fill {
+      inline-size: 100%;
+      block-size: 100%;
+      background: linear-gradient(180deg, var(--accent-cyan), var(--accent-bright));
+      transform-origin: top center;
+      transform: scaleY(0.15);
+    }
+
+    .synaptic-node {
+      position: relative;
+      z-index: 1;
+      inline-size: 9px;
+      block-size: 9px;
+      border-radius: 50%;
+      background: #0b101b;
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      opacity: 0.5;
+    }
+  }
+
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @media (min-width: 1340px) and (prefers-reduced-motion: no-preference) {
+      html {
+        timeline-scope: --tl-services, --tl-builds, --tl-cases, --tl-deck, --tl-contact;
+      }
+
+      #services { view-timeline: --tl-services block; }
+      #pc-builds { view-timeline: --tl-builds block; }
+      #case-studies { view-timeline: --tl-cases block; }
+      #command-deck { view-timeline: --tl-deck block; }
+      #contact { view-timeline: --tl-contact block; }
+
+      @keyframes synapticSpineFill {
+        from { transform: scaleY(0); }
+        to { transform: scaleY(1); }
+      }
+
+      @keyframes synapticNodePulse {
+        0% { transform: scale(1); opacity: 0.42; }
+        50% { transform: scale(1.65); opacity: 1; background-color: #fde047; border-color: #fde047; }
+        100% { transform: scale(1); opacity: 0.5; }
+      }
+
+      .synaptic-spine-fill {
+        animation: synapticSpineFill auto linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0% 100%;
+      }
+
+      .synaptic-node {
+        animation: synapticNodePulse auto linear both;
+        animation-range: entry 20% exit 80%;
+      }
+
+      .synaptic-node.sn-01 { animation-timeline: --tl-services; }
+      .synaptic-node.sn-02 { animation-timeline: --tl-builds; }
+      .synaptic-node.sn-03 { animation-timeline: --tl-cases; }
+      .synaptic-node.sn-04 { animation-timeline: --tl-deck; }
+      .synaptic-node.sn-05 { animation-timeline: --tl-contact; }
+    }
+  }
+
+  @media (pointer: coarse) {
+    .neuro-ctrl-btn {
+      min-block-size: 44px;
+      min-inline-size: 44px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .neuro-control-bar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .neuro-actions-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .neuro-ctrl-btn {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-xray-layer,
+    .neuro-ctrl-btn {
+      transition: none !important;
+    }
+    .synaptic-spine-fill,
+    .synaptic-node {
+      animation: none !important;
+      opacity: 0.75 !important;
+      transform: none !important;
     }
   }
 }

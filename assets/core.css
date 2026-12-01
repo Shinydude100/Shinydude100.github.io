@@ -51,8 +51,9 @@
   ::view-transition-group(brand-mark),
   ::view-transition-group(hero-heading),
   ::view-transition-group(hero-hud) {
-    animation-duration: 0.35s;
+    animation-duration: 0.48s;
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-timing-function: var(--spring-gentle);
   }
 }
 
@@ -94,10 +95,12 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-sans: var(--font-display);
 
-  /* Radii & Scrollbar */
+  /* Radii, Physics Springs & Scrollbar */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --spring-snappy: linear(0, 0.018 0.8%, 0.072 1.7%, 0.289 3.8%, 0.892 8.8%, 1.096 11.7%, 1.158 13.7%, 1.163 15.2%, 1.132 17.2%, 1.018 22.8%, 0.977 26.5%, 0.974 29.2%, 0.998 36.4%, 1.005 42.5%, 1);
+  --spring-gentle: linear(0, 0.025 1.1%, 0.101 2.4%, 0.371 5.3%, 0.844 10.6%, 1.031 14.2%, 1.077 16.9%, 1.069 19.7%, 1.012 26.8%, 0.992 32.5%, 0.999 42%, 1);
   --scrollbar-thumb: #475569;
   --scrollbar-track: #07090e;
 
