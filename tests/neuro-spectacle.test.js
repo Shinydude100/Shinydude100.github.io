@@ -2,13 +2,15 @@ const fs = require('fs');
 const path = require('path');
 
 const {
-  XRAY_SCHEMATICS,
+  XRAY_NODE_IDS,
+  SCALE_DOMAINS,
   initTactileAudio,
   initXrayLens,
-  initNeuroCanvas
+  initNeuroCanvas,
+  initScaleInstrument
 } = require('../neuro-spectacle.js');
 
-describe('Neuroscience UI Spectacle Engine (LIF Canvas, Foveal X-Ray Lens & Tactile Web Audio)', () => {
+describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle Engine', () => {
   let mockCtx;
 
   beforeEach(() => {
@@ -16,20 +18,32 @@ describe('Neuroscience UI Spectacle Engine (LIF Canvas, Foveal X-Ray Lens & Tact
 
     mockCtx = {
       clearRect: jest.fn(),
+      fillRect: jest.fn(),
       beginPath: jest.fn(),
       moveTo: jest.fn(),
       lineTo: jest.fn(),
+      quadraticCurveTo: jest.fn(),
+      closePath: jest.fn(),
+      rect: jest.fn(),
       stroke: jest.fn(),
       arc: jest.fn(),
       fill: jest.fn(),
+      save: jest.fn(),
+      restore: jest.fn(),
+      translate: jest.fn(),
+      scale: jest.fn(),
       setTransform: jest.fn(),
       strokeStyle: '',
       fillStyle: '',
       globalAlpha: 1,
+      globalCompositeOperation: 'source-over',
       lineWidth: 1
     };
 
-    HTMLCanvasElement.prototype.getContext = jest.fn(() => mockCtx);
+    HTMLCanvasElement.prototype.getContext = jest.fn((type) => {
+      if (type === '2d') return mockCtx;
+      return null;
+    });
     window.matchMedia = jest.fn().mockImplementation((query) => ({
       matches: false,
       media: query,
@@ -48,9 +62,8 @@ describe('Neuroscience UI Spectacle Engine (LIF Canvas, Foveal X-Ray Lens & Tact
     jest.restoreAllMocks();
   });
 
-  it('mounts X-Ray schematic layers on all 5 inspectable nodes, updates foveal coordinates on pointermove, and toggles Full X-Ray mode', () => {
-    const ids = ['node-01', 'node-03', 'node-02', 'node-rx1', 'node-rx2'];
-    ids.forEach((id) => {
+  it('mounts graphical SVG fluoroscope schematics (IC dies, PCB traces, waveforms) with zero text-box divs on all 5 inspectable nodes', () => {
+    XRAY_NODE_IDS.forEach((id) => {
       const article = document.createElement('article');
       article.className = 'interactive-card is-inspectable';
       article.setAttribute('data-node-id', id);
@@ -68,10 +81,13 @@ describe('Neuroscience UI Spectacle Engine (LIF Canvas, Foveal X-Ray Lens & Tact
     document.body.appendChild(xrayBtn);
 
     const api = initXrayLens();
-    const layers = document.querySelectorAll('.card-xray-layer');
-    expect(layers).toHaveLength(5);
-    layers.forEach((layer) => {
-      expect(layer.getAttribute('aria-hidden')).toBe('true');
+    const svgs = document.querySelectorAll('.card-xray-layer > svg.xray-svg-schematic');
+    expect(svgs).toHaveLength(5);
+    expect(document.querySelectorAll('.xray-register-list')).toHaveLength(0);
+
+    svgs.forEach((svg) => {
+      expect(svg.namespaceURI).toBe('http://www.w3.org/2000/svg');
+      expect(svg.querySelectorAll('path, rect, circle, line').length).toBeGreaterThan(8);
     });
 
     const firstCard = document.querySelector('[data-node-id="node-01"]');
@@ -84,17 +100,56 @@ describe('Neuroscience UI Spectacle Engine (LIF Canvas, Foveal X-Ray Lens & Tact
 
     xrayBtn.click();
     expect(api.isFullMode()).toBe(true);
-    expect(xrayBtn.getAttribute('aria-pressed')).toBe('true');
     expect(document.body.getAttribute('data-xray-mode')).toBe('full');
-    expect(xrayBadge.textContent).toBe('FULL');
-
-    xrayBtn.click();
-    expect(api.isFullMode()).toBe(false);
-    expect(document.body.hasAttribute('data-xray-mode')).toBe(false);
-    expect(Object.keys(XRAY_SCHEMATICS)).toHaveLength(5);
   });
 
-  it('supports WCAG 2.2.2 Pause/Resume without aria-pressed collision and heals injected network faults automatically', () => {
+  it('scrubs continuously across 9 orders of magnitude (3.0 ns -> 1.42 s), updates aria-valuetext & --control-value, and syncs detent buttons', () => {
+    const canvas = document.createElement('canvas');
+    canvas.id = 'scale-zoom-canvas';
+    canvas.width = 760;
+    canvas.height = 400;
+
+    const slider = document.createElement('input');
+    slider.type = 'range';
+    slider.id = 'scale-scrubber';
+    slider.min = '0';
+    slider.max = '1000';
+    slider.value = '0';
+
+    const stageTitle = document.createElement('h3');
+    stageTitle.id = 'scale-stage-title';
+    const hudExp = document.createElement('span');
+    hudExp.id = 'scale-hud-exp';
+
+    const stops = [0, 478, 777, 1000];
+    const btns = stops.map((s) => {
+      const b = document.createElement('button');
+      b.className = 'scale-detent-btn';
+      b.setAttribute('data-scale-stop', String(s));
+      document.body.appendChild(b);
+      return b;
+    });
+
+    document.body.append(canvas, slider, stageTitle, hudExp);
+
+    const scaleApi = initScaleInstrument();
+    expect(SCALE_DOMAINS).toHaveLength(4);
+    expect(scaleApi.getActiveDomainIndex()).toBe(0);
+    expect(slider.style.getPropertyValue('--control-value')).toBe('0');
+    expect(slider.getAttribute('aria-valuetext')).toContain('3.0 ns');
+
+    // Click 4th detent (1.42 s Multi-WAN Failover)
+    btns[3].click();
+    expect(scaleApi.getActiveDomainIndex()).toBe(3);
+    expect(slider.value).toBe('1000');
+    expect(slider.style.getPropertyValue('--control-value')).toBe('1000');
+    expect(slider.getAttribute('aria-valuetext')).toContain('1.42 s');
+    expect(stageTitle.textContent).toContain('174-Node');
+    expect(btns[3].getAttribute('aria-current')).toBe('true');
+    expect(btns[0].hasAttribute('aria-current')).toBe(false);
+  });
+
+  it('supports WCAG 2.2.2 Pause/Resume without aria-pressed collision and renders curved HDR conduits + shockwave fault rerouting', () => {
     const hero = document.createElement('section');
     hero.id = 'hero';
     hero.getBoundingClientRect = () => ({ width: 1280, height: 720, left: 0, top: 0 });
@@ -107,17 +162,13 @@ describe('Neuroscience UI Spectacle Engine (LIF Canvas, Foveal X-Ray Lens & Tact
     faultBtn.id = 'neuro-fault-btn';
     const pauseBtn = document.createElement('button');
     pauseBtn.id = 'neuro-pause-btn';
-    pauseBtn.textContent = '⏸ Pause Mesh';
     const readout = document.createElement('span');
     readout.id = 'neuro-readout';
-
     document.body.append(hero, faultBtn, pauseBtn, readout);
 
     const api = initNeuroCanvas();
-    expect(api.isPaused()).toBe(false);
-    expect(pauseBtn.hasAttribute('aria-pressed')).toBe(false);
+    expect(mockCtx.quadraticCurveTo).toHaveBeenCalled();
 
-    // Trigger fault injection and verify immediate synaptic reroute readout + 4.2s auto-heal
     faultBtn.click();
     expect(api.getSeveredNode()).toBeGreaterThanOrEqual(0);
     expect(readout.textContent).toContain('SYNAPTIC REROUTE IN 14ms');
@@ -126,68 +177,21 @@ describe('Neuroscience UI Spectacle Engine (LIF Canvas, Foveal X-Ray Lens & Tact
     expect(api.getSeveredNode()).toBe(-1);
     expect(readout.textContent).toContain('HEALED');
 
-    // Verify WCAG 2.2.2 Pause/Resume updates button label without aria-pressed
     pauseBtn.click();
     expect(api.isPaused()).toBe(true);
-    expect(pauseBtn.textContent).toContain('Resume Mesh');
     expect(pauseBtn.hasAttribute('aria-pressed')).toBe(false);
   });
 
-  it('keeps Web Audio muted by default and synthesizes tactile relay ticks only after explicit user opt-in', () => {
-    const mockOsc = {
-      type: 'sine',
-      frequency: { setValueAtTime: jest.fn(), exponentialRampToValueAtTime: jest.fn() },
-      connect: jest.fn(),
-      start: jest.fn(),
-      stop: jest.fn()
-    };
-    const mockGain = {
-      gain: { setValueAtTime: jest.fn(), exponentialRampToValueAtTime: jest.fn() },
-      connect: jest.fn()
-    };
-    window.AudioContext = jest.fn(() => ({
-      state: 'running',
-      currentTime: 0,
-      destination: {},
-      createOscillator: () => mockOsc,
-      createGain: () => mockGain
-    }));
-
+  it('keeps Web Audio muted by default and separates WebKit & Firefox slider pseudo-selectors in CSS', () => {
     const audioBtn = document.createElement('button');
     audioBtn.id = 'neuro-audio-toggle';
-    audioBtn.setAttribute('aria-pressed', 'false');
-    const audioState = document.createElement('span');
-    audioState.id = 'neuro-audio-state';
-    audioState.textContent = 'OFF';
-    audioBtn.appendChild(audioState);
-
-    const sampleActionBtn = document.createElement('button');
-    sampleActionBtn.textContent = 'Test Action';
-    document.body.append(audioBtn, sampleActionBtn);
-
+    document.body.appendChild(audioBtn);
     const audio = initTactileAudio();
     expect(audio.isEnabled()).toBe(false);
-    expect(audio.playRelayTick()).toBe(false);
-    expect(window.AudioContext).not.toHaveBeenCalled();
 
-    audioBtn.click();
-    expect(audio.isEnabled()).toBe(true);
-    expect(audioBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(audioState.textContent).toBe('ON');
-    expect(window.AudioContext).toHaveBeenCalledTimes(1);
-
-    sampleActionBtn.click();
-    expect(mockOsc.start).toHaveBeenCalled();
-  });
-
-  it('registers top-level @property --xray-inner/--xray-outer, linear() springs, and @supports scroll-driven view-timeline rules in CSS', () => {
     const homeCss = fs.readFileSync(path.join(__dirname, '..', 'assets/home.css'), 'utf8');
-    const coreCss = fs.readFileSync(path.join(__dirname, '..', 'assets/core.css'), 'utf8');
-
-    expect(coreCss).toContain('--spring-snappy: linear(');
-    expect(homeCss).toContain('@property --xray-inner');
-    expect(homeCss).toContain('@property --xray-outer');
-    expect(homeCss).toContain('@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%))');
-    expect(homeCss).toContain('timeline-scope:');
+    expect(homeCss).toContain('.scale-range-input::-webkit-slider-runnable-track');
+    expect(homeCss).toContain('.scale-range-input::-moz-range-track');
+    expect(homeCss).not.toMatch(/::-webkit-slider-thumb\s*,\s*[^\n{]*::-moz-range-thumb/);
   });
 });

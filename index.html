@@ -257,6 +257,74 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 </div>
 </section>
 
+<section id="scale-instrument" class="scale-instrument-section" aria-labelledby="scale-instrument-heading">
+<div class="container">
+    <div class="scale-instrument-shell">
+        <div class="scale-instrument-head">
+            <div>
+                <span class="section-tag">INTERACTIVE HARDWARE-TO-CLOUD ZOOM // 10⁻⁹s → 10⁰s</span>
+                <h2 id="scale-instrument-heading" class="scale-instrument-title">Nine Orders of Magnitude: From Age-16 Silicon to Enterprise Scale</h2>
+            </div>
+            <p class="scale-instrument-sub">Drag the logarithmic time dial—from a single <strong>3.0 ns</strong> PSP CPU instruction cycle I optimized at age 16 to a <strong>1.42 s</strong> multi-ISP failover protecting 170+ machines today.</p>
+        </div>
+
+        <div class="scale-stage-grid">
+            <div class="scale-canvas-frame">
+                <canvas id="scale-zoom-canvas" class="scale-zoom-canvas" width="760" height="400" aria-hidden="true"></canvas>
+                <div class="scale-corner-hud" aria-hidden="true">
+                    <span id="scale-hud-exp" class="scale-hud-exp">10⁻⁹ s</span>
+                    <span id="scale-hud-clock" class="scale-hud-clock">3.0 ns // 333 MHz ALLEGREX</span>
+                </div>
+            </div>
+
+            <div class="scale-readout-card" aria-live="polite">
+                <div class="scale-scalebar">
+                    <span id="scale-domain-badge" class="scale-domain-badge">SCALE 01 / 04 · SILICON GATE</span>
+                    <span id="scale-metric-pill" class="scale-metric-pill">3.0 ns</span>
+                </div>
+                <h3 id="scale-stage-title" class="scale-stage-title">Single MIPS R4000 Vector Instruction</h3>
+                <p id="scale-stage-desc" class="scale-stage-desc">At age 16 on DaedalusX64, every nanosecond mattered: packing four 32-bit floats into a single Sony PSP VFPU matrix multiply cut transform overhead by 4× without spilling a byte to main RAM.</p>
+                <dl class="scale-invariant-dl">
+                    <div>
+                        <dt>Physical Boundary</dt>
+                        <dd id="scale-spec-boundary">32-bit Allegrex Pipeline · 128-bit VFPU Register File</dd>
+                    </div>
+                    <div>
+                        <dt>Why It Matters to Clients</dt>
+                        <dd id="scale-spec-impact">Engineers trained inside 3 ns hardware budgets spot bottlenecks cloud-only generalists never see.</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <div class="scale-controls-bar">
+            <div class="scale-slider-row">
+                <label for="scale-scrubber" class="scale-scrubber-label">Logarithmic Time Scale (<span id="scale-label-live">3.0 ns — Silicon Gate</span>)</label>
+                <input type="range" id="scale-scrubber" class="scale-range-input" min="0" max="1000" step="1" value="0" aria-valuetext="3.0 nanoseconds — Single MIPS R4000 Vector Instruction">
+            </div>
+            <div class="scale-detents" role="group" aria-label="Jump to Engineering Scale">
+                <button type="button" class="scale-detent-btn" data-scale-stop="0" aria-current="true">
+                    <span class="detent-time">3.0 ns</span>
+                    <span class="detent-name">MIPS Silicon</span>
+                </button>
+                <button type="button" class="scale-detent-btn" data-scale-stop="478">
+                    <span class="detent-time">42 µs</span>
+                    <span class="detent-name">2 MB eDRAM</span>
+                </button>
+                <button type="button" class="scale-detent-btn" data-scale-stop="777">
+                    <span class="detent-time">16.6 ms</span>
+                    <span class="detent-name">24h Burn-In</span>
+                </button>
+                <button type="button" class="scale-detent-btn" data-scale-stop="1000">
+                    <span class="detent-time">1.42 s</span>
+                    <span class="detent-name">174-Node WAN</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
 <section id="services" class="section-padding section-surface">
 <div class="container">
 <div class="section-header reveal-element">
