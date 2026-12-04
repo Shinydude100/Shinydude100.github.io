@@ -10,24 +10,23 @@ const {
 describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Metadata Parity', () => {
   const rootDir = path.join(__dirname, '..');
 
-  it('includes /, /DaedalusX64/, and /support/ in sitemap.xml with valid YYYY-MM-DD lastmod dates and excludes /admin/', () => {
+  it('lists only canonical, indexable HTTPS HTML routes in sitemap.xml with valid YYYY-MM-DD lastmod dates', () => {
     const rawSitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
     const doc = new DOMParser().parseFromString(rawSitemap, 'application/xml');
     expect(doc.querySelector('parsererror')).toBeNull();
 
     const locs = Array.from(doc.querySelectorAll('url > loc')).map((el) => el.textContent.trim());
-    expect(locs).toContain('https://daca.me/');
-    expect(locs).toContain('https://daca.me/DaedalusX64/');
-    expect(locs).toContain('https://daca.me/support/');
-    expect(locs).toContain('https://daca.me/portfolio.md');
-    expect(locs).toContain('https://daca.me/llms.txt');
-    expect(locs).toContain('https://daca.me/schema.jsonld');
-    expect(locs).toContain('https://daca.me/.well-known/agent-card.json');
-    expect(locs).toContain('https://daca.me/.well-known/mcp/server-card.json');
-    expect(locs).toContain('https://daca.me/.well-known/mcp.json');
+    expect(locs).toEqual([
+      'https://daca.me/',
+      'https://daca.me/support/',
+      'https://daca.me/DaedalusX64/'
+    ]);
 
-    // Never expose internal /admin/ CRM in public sitemap
+    // Never expose internal /admin/ CRM or non-HTML discovery artifacts in the XML sitemap
     expect(locs.some((url) => url.includes('/admin'))).toBe(false);
+    expect(
+      locs.some((url) => /\.(md|txt|json|jsonld)$/i.test(url) || url.includes('/.well-known/'))
+    ).toBe(false);
 
     // No duplicate <loc> entries
     expect(new Set(locs).size).toBe(locs.length);
@@ -41,7 +40,7 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     }
   });
 
-  it('disallows /admin/ across crawler user-agent blocks in robots.txt while preserving Sitemap and MCP discovery directives', () => {
+  it('disallows /cdn-cgi/, /admin/, and /api/ across crawler user-agent blocks in robots.txt while preserving Sitemap and MCP discovery directives', () => {
     const robots = fs.readFileSync(path.join(rootDir, 'robots.txt'), 'utf8');
 
     const expectedAgents = [
@@ -56,15 +55,43 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
       expect(robots).toContain(`User-agent: ${agent}`);
     }
 
-    const disallowMatches = robots.match(/^Disallow:\s*\/admin\/$/gm) || [];
-    expect(disallowMatches).toHaveLength(expectedAgents.length);
+    for (const blockedPath of ['/cdn-cgi/', '/admin/', '/api/']) {
+      const escaped = blockedPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const disallowMatches = robots.match(new RegExp(`^Disallow:\\s*${escaped}$`, 'gm')) || [];
+      expect(disallowMatches).toHaveLength(expectedAgents.length);
+    }
 
+    expect(robots).not.toMatch(/^Disallow:\s*\/(support|DaedalusX64|llms\.txt|schema\.jsonld|\.well-known)/gm);
     expect(robots).toContain('Sitemap: https://daca.me/sitemap.xml');
     expect(robots).toContain('LLM-Discovery: /llms.txt');
     expect(robots).toContain('Agent-Card: /.well-known/agent-card.json');
     expect(robots).toContain('MCP-Server: /.well-known/mcp/server-card.json');
     expect(robots).toContain('MCP: /mcp');
     expect(robots).toContain('Schema: /schema.jsonld');
+  });
+
+  it('enforces absolute HTTPS canonicals on public HTML routes, noindex on admin CRM, and zero http://daca.me or /index.html references', () => {
+    const publicRoutes = [
+      { file: 'index.html', canonical: 'https://daca.me/' },
+      { file: 'support/index.html', canonical: 'https://daca.me/support/' },
+      { file: 'DaedalusX64/index.html', canonical: 'https://daca.me/DaedalusX64/' }
+    ];
+
+    for (const { file, canonical } of publicRoutes) {
+      const rawHtml = fs.readFileSync(path.join(rootDir, file), 'utf8');
+      const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
+      const canonicalLinks = doc.head.querySelectorAll('link[rel="canonical"]');
+      expect(canonicalLinks).toHaveLength(1);
+      expect(canonicalLinks[0].getAttribute('href')).toBe(canonical);
+      expect(rawHtml).not.toContain('http://daca.me');
+      expect(rawHtml).not.toContain('/index.html');
+    }
+
+    const adminHtml = fs.readFileSync(path.join(rootDir, 'admin/index.html'), 'utf8');
+    const adminDoc = new DOMParser().parseFromString(adminHtml, 'text/html');
+    const adminRobots = adminDoc.head.querySelector('meta[name="robots"]');
+    expect(adminRobots).not.toBeNull();
+    expect(adminRobots.getAttribute('content')).toBe('noindex, nofollow');
   });
 
   it('keeps .well-known/agent-card.json and .well-known/mcp/server-card.json in sync with worker/mcp.js and plain-English positioning', () => {
