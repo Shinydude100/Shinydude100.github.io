@@ -20,54 +20,164 @@
   <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- LocalBusiness Schema -->
+  <!-- LocalBusiness / ComputerRepair & FAQPage Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ComputerRepairService",
-    "name": "Irving Computer & Tech Support",
-    "image": "https://daca.me/favicon.ico",
-    "@id": "https://daca.me/support/#localbiz",
-    "url": "https://daca.me/support/",
-    "telephone": "+1-972-445-7413",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Irving",
-      "addressRegion": "TX",
-      "postalCode": "75060",
-      "addressCountry": "US"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.8140,
-      "longitude": -96.9489
-    },
-    "openingHoursSpecification": [
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "20:00"
+        "@type": ["LocalBusiness", "ComputerRepair"],
+        "additionalType": "https://en.wikipedia.org/wiki/Technical_support",
+        "name": "Irving Computer & Tech Support",
+        "image": "https://daca.me/assets/og-home.png",
+        "@id": "https://daca.me/support/#localbiz",
+        "url": "https://daca.me/support/",
+        "telephone": "+1-972-445-7413",
+        "priceRange": "$49–$149",
+        "availableLanguage": ["English", "Spanish"],
+        "sameAs": [
+          "https://maps.app.goo.gl/AGKBVN5viHDWCX1f6?g_st=ac",
+          "https://maps.app.goo.gl/3ust8xsHGGhjncHv5"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Irving",
+          "addressRegion": "TX",
+          "postalCode": "75060",
+          "addressCountry": "US"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 32.8140,
+          "longitude": -96.9489
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "20:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "19:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Sunday",
+            "opens": "10:00",
+            "closes": "18:00"
+          }
+        ],
+        "areaServed": [
+          {"@type": "City", "name": "Irving"},
+          {"@type": "City", "name": "Las Colinas"},
+          {"@type": "City", "name": "Coppell"},
+          {"@type": "City", "name": "Valley Ranch"},
+          {"@type": "City", "name": "Dallas"}
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Irving IT Support, Laptop & Computer Repair Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "49",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Remote IT Support Consultation",
+                "description": "Remote IT troubleshooting, software diagnostics, and Windows/Linux support."
+              }
+            },
+            {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "USD",
+                "minPrice": "69",
+                "maxPrice": "99"
+              },
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Laptop & Computer Repair",
+                "description": "Cracked laptop screens, battery replacements, overheating/thermal service, BSOD crash recovery, and OS corruption repair."
+              }
+            },
+            {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "99",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "SSD Speed Swaps & Memory Upgrades",
+                "description": "NVMe/SATA SSD healthy-drive OS cloning, DDR4/DDR5 RAM upgrades, and BIOS/firmware tuning (parts quoted at cost)."
+              }
+            },
+            {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "129",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Home & Small-Business IT Support & Wi-Fi",
+                "description": "On-site & remote IT support, Windows 11 migrations, printer/NAS fixes, and Wi-Fi 6/6E mesh network setup."
+              }
+            },
+            {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "149",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Workstations & Custom PC Builds",
+                "description": "Custom workstations for video editing, creative studios, and gaming with 24-hour thermal burn-in testing."
+              }
+            }
+          ]
+        }
       },
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "09:00",
-        "closes": "19:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Sunday",
-        "opens": "10:00",
-        "closes": "18:00"
+        "@type": "FAQPage",
+        "@id": "https://daca.me/support/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where can I find reliable IT support and laptop repair in Irving, TX?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Irving Computer & Tech Support provides direct, engineer-led on-site and remote IT support and laptop repair across Irving, Las Colinas, Coppell, Valley Ranch, and DFW. We respond in under 15 minutes by call or SMS at (972) 445-7413, or you can schedule an appointment online with upfront flat-rate pricing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does computer repair or IT support cost in Irving?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Labor pricing is transparent and quoted before work starts: $49 for a remote IT support consultation, $69–$99 for laptop and computer diagnostics or repair, $99+ labor for SSD/RAM speed upgrades, $129 flat for home or small-business IT support and Wi-Fi 6/6E mesh setup, and $149 for custom workstation builds. Preview your exact total in the live Quote Estimator."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you repair laptops (screens, batteries, slow boot times)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We handle laptop hardware diagnostics, cracked screen and battery replacements, NVMe SSD and RAM speed upgrades, overheating and thermal paste service, and clean Windows or Linux OS installations. Healthy-drive OS cloning and backups are available; we do not perform physical or forensic data recovery on mechanically failed drives."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you offer same-day on-site IT support in Las Colinas and DFW?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. On-site dispatch carries a $0 travel fee in Irving and Las Colinas, a +$20 travel fee across extended DFW (Coppell, Valley Ranch, Dallas, and surrounding cities), and an optional +$30 same-day priority dispatch add-on. Check live open time slots in our online booking scheduler."
+            }
+          }
+        ]
       }
-    ],
-    "areaServed": [
-      {"@type": "City", "name": "Irving"},
-      {"@type": "City", "name": "Las Colinas"},
-      {"@type": "City", "name": "Coppell"},
-      {"@type": "City", "name": "Dallas"}
     ]
   }
   </script>
@@ -91,6 +201,7 @@
         <a href="#services" data-i18n="nav.services">Services</a>
         <a href="#quote-estimator" data-i18n="nav.quote">Quote Estimator</a>
         <a href="#book" data-i18n="nav.book">Live Booking</a>
+        <a href="#faq">FAQ</a>
         <a href="/DaedalusX64/">DaedalusX64 Lab</a>
       </nav>
       <div class="nav-actions">
@@ -442,6 +553,34 @@
           <span data-i18n="pedigree.p2">Looking for my enterprise security architecture, DaedalusX64 open-source work, or live edge MCP telemetry?</span>
           <a href="https://daca.me/" data-i18n="pedigree.link">View the Main Systems Portfolio &amp; Lab →</a>
         </p>
+      </div>
+    </section>
+
+    <!-- Zero-JS GEO FAQ Section -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="section-title">// FREQUENTLY ASKED QUESTIONS</div>
+      <h2 id="faq-heading" class="section-heading">Irving IT Support &amp; Laptop Repair FAQ</h2>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Where can I find reliable IT support and laptop repair in Irving, TX?</summary>
+          <p class="faq-answer">Irving Computer &amp; Tech Support provides direct, engineer-led on-site and remote IT support and laptop repair across Irving, Las Colinas, Coppell, Valley Ranch, and DFW. We respond in under 15 minutes by call or SMS at (972) 445-7413, or you can <a href="#book">schedule an appointment online</a> with upfront flat-rate pricing.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How much does computer repair or IT support cost in Irving?</summary>
+          <p class="faq-answer">Labor pricing is transparent and quoted before work starts: $49 for a remote IT support consultation, $69–$99 for laptop and computer diagnostics or repair, $99+ labor for SSD/RAM speed upgrades, $129 flat for home or small-business IT support and Wi-Fi 6/6E mesh setup, and $149 for custom workstation builds. Preview your exact total in the <a href="#quote-estimator">live Quote Estimator</a>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do you repair laptops (screens, batteries, slow boot times)?</summary>
+          <p class="faq-answer">Yes. We handle laptop hardware diagnostics, cracked screen and battery replacements, NVMe SSD and RAM speed upgrades, overheating and thermal paste service, and clean Windows or Linux OS installations. Healthy-drive OS cloning and backups are available; we do not perform physical or forensic data recovery on mechanically failed drives.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do you offer same-day on-site IT support in Las Colinas and DFW?</summary>
+          <p class="faq-answer">Yes. On-site dispatch carries a $0 travel fee in Irving and Las Colinas, a +$20 travel fee across extended DFW (Coppell, Valley Ranch, Dallas, and surrounding cities), and an optional +$30 same-day priority dispatch add-on. Check live open time slots in our <a href="#book">online booking scheduler</a>.</p>
+        </details>
       </div>
     </section>
 
