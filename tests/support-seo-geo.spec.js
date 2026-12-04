@@ -48,4 +48,77 @@ test.describe('/support/ SEO, Zero-JS GEO FAQ & Responsive Viewport Verification
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
   });
+
+  test('converts available booking slots to visitor time zone (Europe/London) with +1d badge while submitting canonical America/Chicago slot', async ({ browser }) => {
+    const context = await browser.newContext({ timezoneId: 'Europe/London' });
+    const page = await context.newPage();
+
+    const consoleErrors = [];
+    const pageErrors = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    await page.route('/api/availability?*', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ available: true, slots: ['10:00', '18:00'] })
+      })
+    );
+
+    let capturedPayload = null;
+    await page.route('/api/book', async (route) => {
+      capturedPayload = JSON.parse(route.request().postData() || '{}');
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ success: true, ticket: 'IRV-TZ-101' })
+      });
+    });
+
+    await page.goto('/support/#book', { waitUntil: 'networkidle' });
+
+    // Toggle must be visible for non-America/Chicago visitors
+    await expect(page.locator('#tz-toggle')).toBeVisible();
+    await expect(page.locator('#tz-indicator')).toContainText('Europe/London');
+
+    await page.fill('#appointment_date', '2026-12-10');
+    await expect(page.locator('#slots-wrapper .slot-btn')).toHaveCount(2);
+
+    // 10:00 CST -> 4:00 PM GMT, 18:00 CST -> 12:00 AM GMT (+1d)
+    const slotBtns = page.locator('#slots-wrapper .slot-btn');
+    await expect(slotBtns.nth(0)).toContainText('4:00 PM');
+    await expect(slotBtns.nth(1)).toContainText('12:00 AM');
+    await expect(slotBtns.nth(1).locator('.slot-day-badge')).toHaveText('+1d');
+
+    // Select 18:00 CST slot and verify dual-timezone summary
+    await slotBtns.nth(1).click();
+    await expect(page.locator('#summary-window')).toContainText('12:00 AM');
+    await expect(page.locator('#summary-window')).toContainText('6:00 PM');
+
+    // Toggle to Irving (CT) and back to Your Time
+    await page.click('.tz-btn[data-tz-mode="host"]');
+    await expect(slotBtns.nth(1)).toContainText('6:00 PM');
+    await expect(slotBtns.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await page.click('.tz-btn[data-tz-mode="local"]');
+    await expect(slotBtns.nth(1)).toContainText('12:00 AM');
+
+    // Submit form and confirm canonical America/Chicago slot ("18:00") is sent to /api/book
+    await page.fill('#client_name', 'Ada Lovelace');
+    await page.fill('#client_phone', '9725550199');
+    await page.fill('#issue_description', 'Remote IT architecture 1-on-1');
+    await page.click('#submit-btn');
+
+    await expect(page.locator('#booking-success')).toBeVisible();
+    expect(capturedPayload).toMatchObject({
+      appointment_date: '2026-12-10',
+      appointment_time: '18:00'
+    });
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    await context.close();
+  });
 });

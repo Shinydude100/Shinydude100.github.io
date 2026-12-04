@@ -488,8 +488,15 @@
               <div class="error-msg" role="alert" data-i18n="book.errDate">❌ Please select a valid appointment date.</div>
             </div>
 
-            <fieldset class="form-group fieldset-reset" toolparamdescription="Selected appointment time slot in 24-hour HH:MM format">
+            <fieldset class="form-group fieldset-reset" toolparamdescription="Selected appointment time slot in 24-hour HH:MM format (America/Chicago host time)">
               <legend><span data-i18n="book.lblSlots">Available Appointment Slots</span> <span class="req-star" aria-hidden="true">*</span></legend>
+              <div id="tz-toolbar" class="tz-toolbar">
+                <span id="tz-indicator" class="tz-indicator">Times shown in Irving, TX (CT)</span>
+                <div id="tz-toggle" class="tz-toggle" role="group" aria-label="Display time zone" hidden>
+                  <button type="button" class="tz-btn" data-tz-mode="local" aria-pressed="true" data-i18n="book.tzLocalBtn">Your Time</button>
+                  <button type="button" class="tz-btn" data-tz-mode="host" aria-pressed="false" data-i18n="book.tzHostBtn">Irving (CT)</button>
+                </div>
+              </div>
               <div id="slots-wrapper" class="slots-container" role="group" aria-live="polite">
                 <span class="slot-status" data-i18n="book.slotPrompt">Select a date above to load live open slots...</span>
               </div>
