@@ -3,7 +3,9 @@
   "description": "Live Model Context Protocol (MCP) Server for daca.me",
   "version": "1.0.0",
   "endpoints": {
-    "mcp": "https://daca.me/mcp"
+    "mcp": "https://daca.me/mcp",
+    "support": "https://daca.me/support/",
+    "support_booking": "https://daca.me/support/#book"
   },
   "capabilities": {
     "resources": true,

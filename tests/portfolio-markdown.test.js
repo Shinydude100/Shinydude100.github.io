@@ -172,10 +172,12 @@ describe('Markdown Content Negotiation (portfolio.md) & Post-PR #102 README Sync
     });
 
     describe('llms.txt preservation & pure Markdown hygiene guardrails', () => {
-        it('preserves llms.txt untouched (1153 bytes) and keeps its link to https://daca.me/portfolio.md', () => {
+        it('preserves canonical llms.txt discovery links and includes the Irving IT Support & Laptop Repair block', () => {
             expect(llmsTxt).toContain('[Portfolio](https://daca.me/portfolio.md)');
-            expect(Buffer.byteLength(llmsTxt, 'utf8')).toBe(1153);
-            expect(llmsTxt.split('\n')).toHaveLength(30);
+            expect(llmsTxt).toContain('## Irving IT Support & Laptop Repair');
+            expect(llmsTxt).toContain('https://daca.me/support/');
+            expect(llmsTxt).toContain('https://daca.me/support/#book');
+            expect(llmsTxt).toContain('no physical or forensic data recovery');
         });
 
         it('keeps portfolio.md pure Markdown without embedded HTML script or style blocks', () => {
