@@ -198,7 +198,7 @@ export async function handleMcpRpc(payload, env = {}, requestMeta = {}) {
                 'Problems Solved:',
                 '- Enterprise Network & Security Architecture: Zero-downtime migrations ($2M+ budgets), 1,200+ hardened endpoints, 99.98% uptime.',
                 '- AI-Ready Web & Edge Infrastructure: Cloudflare Worker MCP servers, WebMCP declarative forms, strict CSP (zero inline scripts/styles), 95-100 PageSpeed.',
-                '- Custom AI Workstations & DFW On-Site Support: Local LLM/GPU workstation builds and commercial IT/AV infrastructure via https://daca.me/support/.',
+                '- Irving IT Support, Laptop & Computer Repair & Custom Workstations: On-site & remote IT support, laptop repair, Wi-Fi 6/6E mesh, and local AI/GPU workstation builds (from $49–$149) via https://daca.me/support/ (book: https://daca.me/support/#book).',
                 '',
                 'Engineering Proof: Co-created DaedalusX64 starting at age 16, porting a Nintendo 64 emulator onto the Sony PSP (333 MHz MIPS CPU, 32 MB RAM) via custom dynarec and VFPU assembly.',
                 'Canonical Resources: https://daca.me/portfolio.md | https://daca.me/llms.txt | https://daca.me/DaedalusX64/'
