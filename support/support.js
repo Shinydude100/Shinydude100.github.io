@@ -48,6 +48,16 @@
     slotsWrapper.appendChild(span);
   }
 
+  const HOST_TIME_ZONE = 'America/Chicago';
+
+  function detectUserTimeZone() {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (typeof tz === 'string' && tz.length > 0) return tz;
+    } catch {}
+    return HOST_TIME_ZONE;
+  }
+
   function formatTime(militaryTime) {
     if (typeof militaryTime !== 'string' || !militaryTime.includes(':')) return String(militaryTime || '');
     const parts = militaryTime.split(':');
@@ -59,10 +69,107 @@
     return `${hour}:${minute} ${ampm}`;
   }
 
+  function computeDayDelta(hostDateStr, targetDateStr) {
+    if (!hostDateStr || !targetDateStr || hostDateStr === targetDateStr) return 0;
+    const [hy, hm, hd] = hostDateStr.split('-').map(Number);
+    const [ty, tm, td] = targetDateStr.split('-').map(Number);
+    const hostMs = Date.UTC(hy, hm - 1, hd);
+    const targetMs = Date.UTC(ty, tm - 1, td);
+    return Math.round((targetMs - hostMs) / 86400000);
+  }
+
+  function extractTzAbbr(dateObj, timeZone, locale) {
+    try {
+      const parts = new Intl.DateTimeFormat(locale, {
+        timeZone,
+        timeZoneName: 'short'
+      }).formatToParts(dateObj);
+      const tzPart = parts.find((p) => p.type === 'timeZoneName');
+      return tzPart ? tzPart.value : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function resolveHostInstantFallback(dateStr, militaryTime) {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const [hh, mm] = militaryTime.split(':').map(Number);
+    const targetWallMs = Date.UTC(y, m - 1, d, hh, mm);
+    let guessUtcMs = targetWallMs;
+    const fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: HOST_TIME_ZONE,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    });
+    for (let i = 0; i < 2; i += 1) {
+      const parts = fmt.formatToParts(new Date(guessUtcMs));
+      const get = (type) => parseInt(parts.find((p) => p.type === type)?.value || '0', 10);
+      const ph = get('hour');
+      const wallAsUtcMs = Date.UTC(get('year'), get('month') - 1, get('day'), ph === 24 ? 0 : ph, get('minute'));
+      guessUtcMs += targetWallMs - wallAsUtcMs;
+    }
+    return new Date(guessUtcMs);
+  }
+
+  function formatSlotInTimeZone(dateStr, militaryTime, targetTz, locale) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr) || !/^\d{1,2}:\d{2}$/.test(militaryTime)) {
+      return { label: formatTime(militaryTime), tzAbbr: '', dayDelta: 0 };
+    }
+    const [rawH, rawM] = militaryTime.split(':');
+    const paddedTime = `${String(parseInt(rawH, 10)).padStart(2, '0')}:${rawM}`;
+    const resolvedLocale = locale === 'es' ? 'es-US' : 'en-US';
+
+    try {
+      if (typeof Temporal !== 'undefined' && Temporal.ZonedDateTime && typeof Temporal.ZonedDateTime.from === 'function') {
+        const hostZdt = Temporal.ZonedDateTime.from(
+          `${dateStr}T${paddedTime}[${HOST_TIME_ZONE}]`,
+          { disambiguation: 'compatible' }
+        );
+        const targetZdt = hostZdt.withTimeZone(targetTz);
+        const label = targetZdt.toLocaleString(resolvedLocale, { hour: 'numeric', minute: '2-digit' });
+        const tzAbbr = extractTzAbbr(new Date(targetZdt.epochMilliseconds), targetTz, resolvedLocale);
+        const targetDateStr = `${targetZdt.year}-${String(targetZdt.month).padStart(2, '0')}-${String(targetZdt.day).padStart(2, '0')}`;
+        return { label, tzAbbr, dayDelta: computeDayDelta(dateStr, targetDateStr) };
+      }
+
+      const instant = resolveHostInstantFallback(dateStr, paddedTime);
+      const label = new Intl.DateTimeFormat(resolvedLocale, {
+        timeZone: targetTz,
+        hour: 'numeric',
+        minute: '2-digit'
+      }).format(instant);
+      const tzAbbr = extractTzAbbr(instant, targetTz, resolvedLocale);
+      const dateParts = new Intl.DateTimeFormat('en-US', {
+        timeZone: targetTz,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(instant);
+      const py = dateParts.find((p) => p.type === 'year')?.value;
+      const pm = dateParts.find((p) => p.type === 'month')?.value;
+      const pd = dateParts.find((p) => p.type === 'day')?.value;
+      const targetDateStr = py && pm && pd ? `${py}-${pm}-${pd}` : dateStr;
+      return { label, tzAbbr, dayDelta: computeDayDelta(dateStr, targetDateStr) };
+    } catch {
+      return { label: formatTime(militaryTime), tzAbbr: '', dayDelta: 0 };
+    }
+  }
+
   const serviceSelect = document.getElementById('service_type');
   const bookingSection = document.getElementById('book');
   const summaryService = document.getElementById('summary-service');
   const summaryWindow = document.getElementById('summary-window');
+  const tzIndicator = document.getElementById('tz-indicator');
+  const tzToggle = document.getElementById('tz-toggle');
+  const userTimeZone = detectUserTimeZone();
+  const isRemoteTimeZone = userTimeZone !== HOST_TIME_ZONE;
+  let tzMode = isRemoteTimeZone ? 'local' : 'host';
+  let lastFetchedDate = '';
+  let lastFetchedSlots = [];
 
   const I18N = {
     en: {
@@ -149,6 +256,8 @@
       'book.lblDate': 'Choose Preferred Date',
       'book.errDate': '❌ Please select a valid appointment date.',
       'book.lblSlots': 'Available Appointment Slots',
+      'book.tzLocalBtn': 'Your Time',
+      'book.tzHostBtn': 'Irving (CT)',
       'book.slotPrompt': 'Select a date above to load live open slots...',
       'book.step2': 'STEP 02 // DISPATCH DETAILS',
       'book.lblName': 'Your Full Name',
@@ -175,7 +284,14 @@
       'dyn.pickSlot': 'pick a slot',
       'dyn.selectWindow': 'Select date & time slot',
       'dyn.checkingSlots': 'Checking live schedule...',
-      'dyn.securing': 'Securing Appointment...'
+      'dyn.securing': 'Securing Appointment...',
+      'dyn.tzHostOnly': 'Times shown in Irving, TX (CT)',
+      'dyn.tzShowingLocal': 'Showing your time',
+      'dyn.tzShowingHost': 'Showing Irving, TX (CT)',
+      'dyn.tzHostRef': 'Host: Irving, TX (CT)',
+      'dyn.tzLocalRef': 'Your zone',
+      'dyn.dayNext': 'next day',
+      'dyn.dayPrev': 'previous day'
     },
     es: {
       'nav.main': 'Laboratorio Principal',
@@ -261,6 +377,8 @@
       'book.lblDate': 'Elige Fecha Preferida',
       'book.errDate': '❌ Por favor selecciona una fecha válida.',
       'book.lblSlots': 'Horarios Disponibles',
+      'book.tzLocalBtn': 'Tu Hora',
+      'book.tzHostBtn': 'Irving (CT)',
       'book.slotPrompt': 'Selecciona una fecha arriba para cargar horarios...',
       'book.step2': 'PASO 02 // DATOS DE CONTACTO',
       'book.lblName': 'Nombre Completo',
@@ -287,7 +405,14 @@
       'dyn.pickSlot': 'elige horario',
       'dyn.selectWindow': 'Selecciona fecha y horario',
       'dyn.checkingSlots': 'Consultando horario en vivo...',
-      'dyn.securing': 'Confirmando Cita...'
+      'dyn.securing': 'Confirmando Cita...',
+      'dyn.tzHostOnly': 'Horarios en hora de Irving, TX (CT)',
+      'dyn.tzShowingLocal': 'Mostrando tu hora',
+      'dyn.tzShowingHost': 'Mostrando Irving, TX (CT)',
+      'dyn.tzHostRef': 'Sede: Irving, TX (CT)',
+      'dyn.tzLocalRef': 'Tu zona',
+      'dyn.dayNext': 'día siguiente',
+      'dyn.dayPrev': 'día anterior'
     }
   };
 
@@ -317,6 +442,10 @@
     try {
       localStorage.setItem('daca_support_lang', currentLang);
     } catch {}
+    updateTzToolbar();
+    if (lastFetchedDate && lastFetchedSlots.length > 0) {
+      renderSlotButtons(lastFetchedDate, lastFetchedSlots);
+    }
     updateBookingSummary();
   }
 
@@ -400,6 +529,54 @@
     });
   }
 
+  function getActiveTimeZone() {
+    return isRemoteTimeZone && tzMode === 'local' ? userTimeZone : HOST_TIME_ZONE;
+  }
+
+  function updateTzToolbar() {
+    if (tzToggle) {
+      tzToggle.hidden = !isRemoteTimeZone;
+      tzToggle.querySelectorAll('.tz-btn[data-tz-mode]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-tz-mode') === tzMode ? 'true' : 'false');
+      });
+    }
+    if (!tzIndicator) return;
+    if (!isRemoteTimeZone) {
+      tzIndicator.textContent = t('dyn.tzHostOnly');
+      return;
+    }
+    if (tzMode === 'local') {
+      tzIndicator.textContent = `${t('dyn.tzShowingLocal')} (${userTimeZone}) · ${t('dyn.tzHostRef')}`;
+    } else {
+      tzIndicator.textContent = `${t('dyn.tzShowingHost')} · ${t('dyn.tzLocalRef')}: ${userTimeZone}`;
+    }
+  }
+
+  function setTzMode(mode) {
+    if (!isRemoteTimeZone) return;
+    tzMode = mode === 'host' ? 'host' : 'local';
+    updateTzToolbar();
+    if (lastFetchedDate && lastFetchedSlots.length > 0) {
+      renderSlotButtons(lastFetchedDate, lastFetchedSlots);
+    }
+    updateBookingSummary();
+  }
+
+  if (tzToggle) {
+    tzToggle.querySelectorAll('.tz-btn[data-tz-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => setTzMode(btn.getAttribute('data-tz-mode')));
+    });
+  }
+
+  function formatDisplaySlot(dateStr, militaryTime, targetTz) {
+    const info = formatSlotInTimeZone(dateStr, militaryTime, targetTz, currentLang);
+    const parts = [info.label];
+    if (info.tzAbbr) parts.push(info.tzAbbr);
+    if (info.dayDelta === 1) parts.push('(+1d)');
+    if (info.dayDelta === -1) parts.push('(-1d)');
+    return parts.join(' ');
+  }
+
   function updateBookingSummary() {
     if (summaryService && serviceSelect) {
       summaryService.textContent = serviceSelect.value || 'Computer Repair & Diagnostic';
@@ -408,13 +585,65 @@
       const dateVal = dateInput ? dateInput.value : '';
       const timeVal = selectedTimeInput ? selectedTimeInput.value : '';
       if (dateVal && timeVal) {
-        summaryWindow.textContent = `${dateVal} @ ${formatTime(timeVal)}`;
+        const hostDisplay = formatDisplaySlot(dateVal, timeVal, HOST_TIME_ZONE);
+        if (isRemoteTimeZone && tzMode === 'local') {
+          const localDisplay = formatDisplaySlot(dateVal, timeVal, userTimeZone);
+          summaryWindow.textContent = `${dateVal} @ ${localDisplay} (${hostDisplay} Irving)`;
+        } else {
+          summaryWindow.textContent = `${dateVal} @ ${hostDisplay}`;
+        }
       } else if (dateVal) {
         summaryWindow.textContent = `${dateVal} (${t('dyn.pickSlot')})`;
       } else {
         summaryWindow.textContent = t('dyn.selectWindow');
       }
     }
+  }
+
+  function renderSlotButtons(selectedDate, slots) {
+    if (!slotsWrapper) return;
+    const activeTz = getActiveTimeZone();
+    const selectedVal = selectedTimeInput ? selectedTimeInput.value : '';
+
+    // ⚡ Bolt: Batch DOM insertions with DocumentFragment
+    const fragment = document.createDocumentFragment();
+    slots.forEach((slot) => {
+      if (typeof slot !== 'string') return;
+      const info = formatSlotInTimeZone(selectedDate, slot, activeTz, currentLang);
+      const hostInfo = formatSlotInTimeZone(selectedDate, slot, HOST_TIME_ZONE, currentLang);
+      const isSelected = selectedVal === slot;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = isSelected ? 'slot-btn active' : 'slot-btn';
+      btn.dataset.slot = slot;
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+
+      const timeSpan = document.createElement('span');
+      timeSpan.textContent = info.label;
+      btn.appendChild(timeSpan);
+
+      if (info.dayDelta !== 0) {
+        const badge = document.createElement('span');
+        badge.className = 'slot-day-badge';
+        badge.textContent = info.dayDelta > 0 ? `+${info.dayDelta}d` : `${info.dayDelta}d`;
+        btn.appendChild(badge);
+      }
+
+      if (isRemoteTimeZone && tzMode === 'local') {
+        const dayText = info.dayDelta > 0 ? ` (${t('dyn.dayNext')})` : info.dayDelta < 0 ? ` (${t('dyn.dayPrev')})` : '';
+        const localFull = `${info.label}${info.tzAbbr ? ' ' + info.tzAbbr : ''}${dayText}`;
+        const hostFull = `${hostInfo.label}${hostInfo.tzAbbr ? ' ' + hostInfo.tzAbbr : ''} Irving, TX`;
+        const label = `${localFull} — ${hostFull}`;
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      }
+
+      btn.addEventListener('click', () => selectSlot(slot, btn));
+      fragment.appendChild(btn);
+    });
+
+    slotsWrapper.replaceChildren(fragment);
   }
 
   try {
@@ -424,6 +653,7 @@
       setLanguage(savedLang);
     }
   } catch {}
+  updateTzToolbar();
   updateQuoteEstimator();
 
   if (serviceSelect) {
@@ -484,7 +714,9 @@
       return { available: false, slots: [], reason: 'Please provide a valid date in YYYY-MM-DD format.' };
     }
 
-    renderSlotStatus('Checking live schedule...', false);
+    lastFetchedDate = '';
+    lastFetchedSlots = [];
+    renderSlotStatus(t('dyn.checkingSlots'), false);
     if (selectedTimeInput) selectedTimeInput.value = '';
 
     const controller = new AbortController();
@@ -520,22 +752,10 @@
         return { available: false, slots: [], reason };
       }
 
-      // ⚡ Bolt: Batch DOM insertions with DocumentFragment
-      const fragment = document.createDocumentFragment();
-      data.slots.forEach((slot) => {
-        if (typeof slot !== 'string') return;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'slot-btn';
-        btn.dataset.slot = slot;
-        btn.setAttribute('aria-pressed', 'false');
-        btn.textContent = formatTime(slot);
-        btn.addEventListener('click', () => selectSlot(slot, btn));
-        fragment.appendChild(btn);
-      });
-
-      slotsWrapper.replaceChildren(fragment);
-      return { available: true, date: selectedDate, slots: data.slots };
+      lastFetchedDate = selectedDate;
+      lastFetchedSlots = data.slots.filter((s) => typeof s === 'string');
+      renderSlotButtons(lastFetchedDate, lastFetchedSlots);
+      return { available: true, date: selectedDate, slots: lastFetchedSlots };
     } catch (err) {
       renderSlotStatus('Error loading schedule. Please text (972) 445-7413 directly.', true);
       if (externalSignal && externalSignal.aborted) {
