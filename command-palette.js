@@ -110,6 +110,23 @@
     return commands;
   }
 
+  function createFooterKeycapItem(keyText, labelText) {
+    const item = document.createElement('span');
+    item.className = 'cmd-foot-item';
+
+    const kbd = document.createElement('kbd');
+    kbd.className = 'cmd-kbd';
+    kbd.textContent = keyText;
+
+    const label = document.createElement('span');
+    label.className = 'cmd-foot-label';
+    label.textContent = labelText;
+
+    item.appendChild(kbd);
+    item.appendChild(label);
+    return item;
+  }
+
   function initCommandPalette() {
     if (document.getElementById('cmd-palette')) return;
 
@@ -127,14 +144,29 @@
     title.className = 'cmd-palette-title';
     title.textContent = 'daca.me // Command Palette';
 
+    const headMeta = document.createElement('div');
+    headMeta.className = 'cmd-palette-head-meta';
+
+    const countBadge = document.createElement('span');
+    countBadge.id = 'cmd-palette-count';
+    countBadge.className = 'cmd-palette-count';
+    countBadge.setAttribute('role', 'status');
+    countBadge.setAttribute('aria-live', 'polite');
+    countBadge.setAttribute('aria-atomic', 'true');
+    countBadge.dataset.filtered = 'false';
+    countBadge.textContent = '0 COMMANDS';
+
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'cmd-palette-close';
     closeBtn.setAttribute('aria-label', 'Close Command Palette');
+    closeBtn.setAttribute('title', 'Close Command Palette');
     closeBtn.textContent = 'ESC';
 
+    headMeta.appendChild(countBadge);
+    headMeta.appendChild(closeBtn);
     header.appendChild(title);
-    header.appendChild(closeBtn);
+    header.appendChild(headMeta);
 
     const searchWrap = document.createElement('div');
     searchWrap.className = 'cmd-palette-search-wrap';
@@ -150,6 +182,7 @@
     input.className = 'cmd-palette-input';
     input.placeholder = 'Type a command, route, or section...';
     input.setAttribute('aria-label', 'Filter commands');
+    input.setAttribute('aria-controls', 'cmd-palette-list');
     input.setAttribute('autocomplete', 'off');
     input.autofocus = true;
 
@@ -164,7 +197,13 @@
 
     const footer = document.createElement('div');
     footer.className = 'cmd-palette-foot';
-    footer.textContent = '↑↓ Navigate · Enter Execute · Esc Close';
+
+    const legend = document.createElement('div');
+    legend.className = 'cmd-foot-legend';
+    legend.appendChild(createFooterKeycapItem('↑↓', 'Navigate'));
+    legend.appendChild(createFooterKeycapItem('↵', 'Open'));
+    legend.appendChild(createFooterKeycapItem('ESC', 'Close'));
+    footer.appendChild(legend);
 
     dialog.appendChild(header);
     dialog.appendChild(searchWrap);
@@ -174,10 +213,30 @@
 
     let filtered = [];
     let activeIdx = 0;
+    let lastTrigger = null;
+    let suppressFocusRestore = false;
+
+    function updateCountTelemetry(totalCount, matchCount, hasQuery) {
+      if (!hasQuery) {
+        countBadge.dataset.filtered = 'false';
+        countBadge.removeAttribute('data-zero');
+        countBadge.textContent = totalCount + (totalCount === 1 ? ' COMMAND' : ' COMMANDS');
+      } else {
+        countBadge.dataset.filtered = 'true';
+        if (matchCount === 0) {
+          countBadge.setAttribute('data-zero', '');
+        } else {
+          countBadge.removeAttribute('data-zero');
+        }
+        countBadge.textContent = matchCount + (matchCount === 1 ? ' MATCH' : ' MATCHES');
+      }
+    }
 
     function executeCommand(cmd) {
       if (!cmd) return;
+      suppressFocusRestore = true;
       closeTopLayer(dialog).then(() => {
+        suppressFocusRestore = false;
         if (typeof cmd.action === 'function') {
           cmd.action();
         } else if (cmd.href) {
@@ -200,10 +259,13 @@
         ? all.filter((c) => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q) || (c.hint && c.hint.toLowerCase().includes(q)))
         : all;
 
+      updateCountTelemetry(all.length, filtered.length, q.length > 0);
+
       if (activeIdx >= filtered.length) activeIdx = 0;
       list.replaceChildren();
 
       if (filtered.length === 0) {
+        input.removeAttribute('aria-activedescendant');
         const empty = document.createElement('li');
         empty.className = 'cmd-palette-empty';
         empty.textContent = 'No matching commands found.';
@@ -214,6 +276,8 @@
       const frag = document.createDocumentFragment();
       filtered.forEach((cmd, idx) => {
         const li = document.createElement('li');
+        const optId = 'cmd-palette-opt-' + idx;
+        li.id = optId;
         li.className = 'cmd-palette-item' + (idx === activeIdx ? ' is-active' : '');
         li.setAttribute('role', 'option');
         li.setAttribute('aria-selected', idx === activeIdx ? 'true' : 'false');
@@ -247,6 +311,7 @@
         frag.appendChild(li);
       });
       list.appendChild(frag);
+      input.setAttribute('aria-activedescendant', 'cmd-palette-opt-' + activeIdx);
     }
 
     function updateActiveItem() {
@@ -255,14 +320,21 @@
         const isActive = i === activeIdx;
         el.classList.toggle('is-active', isActive);
         el.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        if (isActive && typeof el.scrollIntoView === 'function') {
-          el.scrollIntoView({ block: 'nearest' });
+        if (isActive) {
+          input.setAttribute('aria-activedescendant', el.id);
+          if (typeof el.scrollIntoView === 'function') {
+            el.scrollIntoView({ block: 'nearest' });
+          }
         }
       });
     }
 
-    function openPalette() {
+    function openPalette(triggerEl) {
       if (dialog.open) return;
+      lastTrigger = triggerEl instanceof HTMLElement
+        ? triggerEl
+        : (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      suppressFocusRestore = false;
       dialog.removeAttribute('data-closing');
       activeIdx = 0;
       input.value = '';
@@ -278,8 +350,21 @@
       closeTopLayer(dialog);
     });
 
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+      if (
+        !suppressFocusRestore &&
+        lastTrigger &&
+        lastTrigger.isConnected &&
+        (!document.activeElement || document.activeElement === document.body || document.activeElement === dialog)
+      ) {
+        lastTrigger.focus({ preventScroll: true });
+      }
+    });
+
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       const outside = (e) => {
+        if (e.target !== dialog) return false;
         const r = dialog.getBoundingClientRect();
         return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
       };
@@ -311,14 +396,14 @@
     });
 
     document.querySelectorAll('[data-open-command-palette]').forEach((btn) => {
-      btn.addEventListener('click', openPalette);
+      btn.addEventListener('click', () => openPalette(btn));
     });
 
     window.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (dialog.open) closeTopLayer(dialog);
-        else openPalette();
+        else openPalette(document.activeElement);
       }
     });
   }

@@ -500,13 +500,19 @@ function initWebglBackdropShader(gl) {
     out vec4 outColor;
     void main() {
       vec2 uv = v_uv;
-      float wave = sin(uv.x * 9.0 + u_time * 0.7) * cos(uv.y * 7.0 - u_time * 0.5);
-      float glow = smoothstep(0.65, -0.2, length(uv - vec2(0.62, 0.48)));
-      vec3 col = vec3(0.02, 0.06, 0.11) * glow + vec3(0.0, 0.12, 0.16) * max(0.0, wave) * 0.25;
+      float waveA = sin(uv.x * 8.5 + u_time * 0.65) * cos(uv.y * 6.5 - u_time * 0.48);
+      float waveB = sin((uv.x + uv.y) * 11.0 - u_time * 0.38);
+      float caustic = max(0.0, waveA * 0.65 + waveB * 0.35);
+      float cyanPool = smoothstep(0.74, -0.15, length(uv - vec2(0.58, 0.46)));
+      float amberPool = smoothstep(0.58, -0.1, length(uv - vec2(0.76, 0.54)));
+      vec3 col = vec3(0.015, 0.065, 0.12) * cyanPool
+               + vec3(0.11, 0.072, 0.012) * amberPool * 0.65
+               + vec3(0.0, 0.14, 0.19) * caustic * 0.28;
       if (u_shockRadius > 0.0) {
         float d = length(uv - u_shock);
-        float ring = exp(-abs(d - u_shockRadius) * 28.0);
-        col += vec3(0.99, 0.84, 0.22) * ring * 0.55;
+        float ringGold = exp(-abs(d - u_shockRadius) * 30.0);
+        float ringCyan = exp(-abs(d - u_shockRadius * 0.84) * 36.0);
+        col += vec3(0.99, 0.85, 0.24) * ringGold * 0.62 + vec3(0.13, 0.83, 0.93) * ringCyan * 0.34;
       }
       outColor = vec4(col, 1.0);
     }`;
@@ -606,6 +612,7 @@ function initNeuroCanvas(audioApi) {
   const nodeVm = new Float32Array(NODE_COUNT);
   const nodeRefractory = new Int16Array(NODE_COUNT);
   const nodeSevered = new Uint8Array(NODE_COUNT);
+  const nodeDegree = new Uint8Array(NODE_COUNT);
 
   const edgeFrom = [];
   const edgeTo = [];
@@ -648,6 +655,7 @@ function initNeuroCanvas(audioApi) {
         nodeVm[idx] = 0.35 + neuroSecureRandom() * 0.55;
         nodeRefractory[idx] = 0;
         nodeSevered[idx] = 0;
+        nodeDegree[idx] = 0;
         idx++;
       }
     }
@@ -670,9 +678,12 @@ function initNeuroCanvas(audioApi) {
       candidates.sort((a, b) => a.dist - b.dist);
       const limit = Math.min(3, candidates.length);
       for (let k = 0; k < limit; k++) {
+        const targetIdx = candidates[k].j;
         edgeFrom.push(i);
-        edgeTo.push(candidates[k].j);
+        edgeTo.push(targetIdx);
         edgeCurveSign.push((i + k) % 2 === 0 ? 1 : -1);
+        nodeDegree[i]++;
+        nodeDegree[targetIdx]++;
       }
     }
 
@@ -697,8 +708,9 @@ function initNeuroCanvas(audioApi) {
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (glShader) {
-      glShader.canvas.width = Math.round(width * 0.5);
-      glShader.canvas.height = Math.round(height * 0.5);
+      const glScale = Math.min(1, dpr * 0.5);
+      glShader.canvas.width = Math.max(160, Math.round(width * glScale));
+      glShader.canvas.height = Math.max(120, Math.round(height * glScale));
     }
     if (prefersReduced || userPaused) {
       renderFrame();
@@ -853,6 +865,22 @@ function initNeuroCanvas(audioApi) {
       const by = nodeY[b] * height;
       const cp = curveControlPoint(ax, ay, bx, by, edgeCurveSign[e]);
       const severed = nodeSevered[a] || nodeSevered[b];
+      const energy = Math.max(nodeVm[a], nodeVm[b]);
+
+      if (!severed && energy > 0.42) {
+        ctx.beginPath();
+        if (typeof ctx.quadraticCurveTo === 'function') {
+          ctx.moveTo(ax, ay);
+          ctx.quadraticCurveTo(cp.cx, cp.cy, bx, by);
+        } else {
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+        }
+        ctx.strokeStyle = severedNodeIdx >= 0 && energy > 0.55 ? '#f59e0b' : '#22d3ee';
+        ctx.lineWidth = 3.8 + energy * 2.2;
+        ctx.globalAlpha = 0.045 + energy * 0.085;
+        ctx.stroke();
+      }
 
       ctx.beginPath();
       if (typeof ctx.quadraticCurveTo === 'function') {
@@ -865,40 +893,47 @@ function initNeuroCanvas(audioApi) {
 
       if (severed) {
         ctx.strokeStyle = '#ef4444';
-        ctx.lineWidth = 1.6;
-        ctx.globalAlpha = 0.52;
+        ctx.lineWidth = 1.65;
+        ctx.globalAlpha = 0.54;
       } else {
-        const energy = Math.max(nodeVm[a], nodeVm[b]);
-        ctx.strokeStyle = severedNodeIdx >= 0 && energy > 0.55 ? '#f59e0b' : '#06b6d4';
-        ctx.lineWidth = 1.2 + energy * 1.1;
-        ctx.globalAlpha = 0.18 + energy * 0.28;
+        ctx.strokeStyle = severedNodeIdx >= 0 && energy > 0.55 ? '#fde047' : '#06b6d4';
+        ctx.lineWidth = 1.15 + energy * 1.15;
+        ctx.globalAlpha = 0.19 + energy * 0.31;
       }
       ctx.stroke();
     }
 
-    // Expanding visceral shockwave ring on fault injection
+    // Multi-ring optical shockwave diffraction on fault injection / self-healing reroute
     if (shockwaveProgress > 0) {
       const ox = shockwaveOriginX * width;
       const oy = shockwaveOriginY * height;
       const maxR = Math.max(width, height) * 0.46;
       const r = 18 + shockwaveProgress * maxR;
+      const fade = 1 - shockwaveProgress;
 
       ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 3.2 * (1 - shockwaveProgress * 0.65);
-      ctx.globalAlpha = (1 - shockwaveProgress) * 0.85;
+      ctx.lineWidth = 3.4 * (1 - shockwaveProgress * 0.65);
+      ctx.globalAlpha = fade * 0.88;
       ctx.beginPath();
       ctx.arc(ox, oy, r, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 1.5;
-      ctx.globalAlpha = (1 - shockwaveProgress) * 0.55;
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 1.6;
+      ctx.globalAlpha = fade * 0.48;
       ctx.beginPath();
-      ctx.arc(ox, oy, r * 0.72, 0, Math.PI * 2);
+      ctx.arc(ox, oy, r * 0.85, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1.4;
+      ctx.globalAlpha = fade * 0.58;
+      ctx.beginPath();
+      ctx.arc(ox, oy, r * 0.68, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    // Multi-layer HDR light-packet comets along curved axons
+    // Multi-layer HDR light-packet comets + tapering Bezier wake trails along curved axons
     for (let s = 0; s < MAX_SPIKES; s++) {
       if (!spikeActive[s]) continue;
       const e = spikeEdge[s];
@@ -923,38 +958,77 @@ function initNeuroCanvas(audioApi) {
       const sy = invT * invT * ay + 2 * invT * t * cp.cy + t * t * by;
       const rerouted = spikeRerouted[s] === 1;
 
-      // Outer volumetric corona
+      // Trailing Bezier comet wake droplets
+      if (t > 0.04) {
+        const t1 = t - 0.045;
+        const inv1 = 1 - t1;
+        const wx1 = inv1 * inv1 * ax + 2 * inv1 * t1 * cp.cx + t1 * t1 * bx;
+        const wy1 = inv1 * inv1 * ay + 2 * inv1 * t1 * cp.cy + t1 * t1 * by;
+        ctx.fillStyle = rerouted ? '#f59e0b' : '#22d3ee';
+        ctx.globalAlpha = rerouted ? 0.44 : 0.34;
+        ctx.beginPath();
+        ctx.arc(wx1, wy1, rerouted ? 4.2 : 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (t > 0.088) {
+          const t2 = t - 0.088;
+          const inv2 = 1 - t2;
+          const wx2 = inv2 * inv2 * ax + 2 * inv2 * t2 * cp.cx + t2 * t2 * bx;
+          const wy2 = inv2 * inv2 * ay + 2 * inv2 * t2 * cp.cy + t2 * t2 * by;
+          ctx.globalAlpha = rerouted ? 0.24 : 0.18;
+          ctx.beginPath();
+          ctx.arc(wx2, wy2, rerouted ? 2.6 : 2.0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Outer volumetric caustic bloom
       ctx.fillStyle = rerouted ? '#f59e0b' : '#22d3ee';
       ctx.globalAlpha = rerouted ? 0.34 : 0.24;
       ctx.beginPath();
-      ctx.arc(sx, sy, rerouted ? 13 : 9.5, 0, Math.PI * 2);
+      ctx.arc(sx, sy, rerouted ? 14.5 : 10.6, 0, Math.PI * 2);
       ctx.fill();
 
-      // Hot filament core
-      ctx.fillStyle = rerouted ? '#fde047' : '#e0f2fe';
-      ctx.globalAlpha = 0.96;
+      // Mid optical corona
+      ctx.fillStyle = rerouted ? '#fde047' : '#67e8f9';
+      ctx.globalAlpha = rerouted ? 0.56 : 0.44;
       ctx.beginPath();
-      ctx.arc(sx, sy, rerouted ? 3.8 : 2.9, 0, Math.PI * 2);
+      ctx.arc(sx, sy, rerouted ? 6.2 : 4.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hot incandescent filament head
+      ctx.fillStyle = rerouted ? '#ffffff' : '#e0f2fe';
+      ctx.globalAlpha = 0.97;
+      ctx.beginPath();
+      ctx.arc(sx, sy, rerouted ? 3.5 : 2.7, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Render cortical / router nodes with volumetric halos
+    // Render cortical / router nodes with multi-ring optical hub halos
     for (let i = 0; i < NODE_COUNT; i++) {
       const nx = nodeX[i] * width;
       const ny = nodeY[i] * height;
       if (nodeSevered[i]) {
-        // Severed fault beacon + target ring
+        // Severed fault beacon + precision target reticle
         ctx.fillStyle = '#ef4444';
-        ctx.globalAlpha = 0.32;
+        ctx.globalAlpha = 0.34;
         ctx.beginPath();
-        ctx.arc(nx, ny, 22, 0, Math.PI * 2);
+        ctx.arc(nx, ny, 23, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.strokeStyle = '#f87171';
         ctx.lineWidth = 2;
         ctx.globalAlpha = 0.92;
         ctx.beginPath();
-        ctx.arc(nx, ny, 11, 0, Math.PI * 2);
+        ctx.arc(nx, ny, 11.5, 0, Math.PI * 2);
+        ctx.moveTo(nx - 17, ny);
+        ctx.lineTo(nx - 13, ny);
+        ctx.moveTo(nx + 13, ny);
+        ctx.lineTo(nx + 17, ny);
+        ctx.moveTo(nx, ny - 17);
+        ctx.lineTo(nx, ny - 13);
+        ctx.moveTo(nx, ny + 13);
+        ctx.lineTo(nx, ny + 17);
         ctx.stroke();
 
         ctx.fillStyle = '#ef4444';
@@ -963,16 +1037,34 @@ function initNeuroCanvas(audioApi) {
         ctx.fill();
       } else {
         const vm = Math.min(1, nodeVm[i]);
-        ctx.fillStyle = vm > 0.68 ? '#f59e0b' : '#06b6d4';
+        const isWarm = vm > 0.68;
+        const isHub = nodeDegree[i] >= 3;
+
+        ctx.fillStyle = isWarm ? '#f59e0b' : '#06b6d4';
         ctx.globalAlpha = 0.14 + vm * 0.28;
         ctx.beginPath();
-        ctx.arc(nx, ny, 7 + vm * 9, 0, Math.PI * 2);
+        ctx.arc(nx, ny, (isHub ? 8.5 : 6.8) + vm * 9.5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = vm > 0.68 ? '#fde047' : '#67e8f9';
-        ctx.globalAlpha = 0.6 + vm * 0.4;
+        if (isHub) {
+          ctx.strokeStyle = isWarm ? '#fde047' : '#22d3ee';
+          ctx.lineWidth = 1.1;
+          ctx.globalAlpha = 0.16 + vm * 0.3;
+          ctx.beginPath();
+          ctx.arc(nx, ny, 10.5 + vm * 5.2, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = isWarm ? '#fde047' : '#67e8f9';
+        ctx.globalAlpha = 0.64 + vm * 0.36;
         ctx.beginPath();
-        ctx.arc(nx, ny, 2.6 + vm * 2.2, 0, Math.PI * 2);
+        ctx.arc(nx, ny, (isHub ? 3.1 : 2.5) + vm * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.globalAlpha = 0.5 + vm * 0.45;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 1.25, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -1283,24 +1375,81 @@ function initScaleInstrument(audioApi) {
     const h = canvas.height || 400;
     const cx = w * 0.5;
     const cy = h * 0.52;
+    const minDim = Math.min(w, h);
 
     ctx.clearRect(0, 0, w, h);
 
-    // Deep silicon obsidian backdrop + logarithmic polar range rings
+    // Deep silicon obsidian backdrop + soft optical core glow
     ctx.fillStyle = '#050a14';
     ctx.fillRect(0, 0, w, h);
 
+    ctx.fillStyle = '#082036';
+    ctx.globalAlpha = 0.34;
+    ctx.beginPath();
+    ctx.arc(cx, cy, minDim * 0.42, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#164e63';
+    ctx.globalAlpha = 0.14;
+    ctx.beginPath();
+    ctx.arc(cx, cy, minDim * 0.24, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Concentric logarithmic optical lens rings
     const zoomCycle = (norm * 3) % 1;
-    for (let ring = 1; ring <= 5; ring++) {
-      const r = ((ring - zoomCycle) / 5) * Math.min(w, h) * 0.56;
-      if (r <= 4) continue;
-      ctx.strokeStyle = '#164e63';
-      ctx.lineWidth = 1;
-      ctx.globalAlpha = 0.22 + (1 - r / (w * 0.4)) * 0.2;
+    for (let ring = 1; ring <= 7; ring++) {
+      const r = ((ring - zoomCycle) / 7) * minDim * 0.62;
+      if (r <= 6) continue;
+      const isFocal = ring === 3 || ring === 5;
+      ctx.strokeStyle = isFocal ? '#22d3ee' : '#164e63';
+      ctx.lineWidth = isFocal ? 1.25 : 0.9;
+      ctx.globalAlpha = (isFocal ? 0.28 : 0.18) + (1 - r / (w * 0.44)) * 0.16;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.stroke();
     }
+
+    // Outer calibrated optical bezel ring + 48-tick Polar Vernier reticle
+    const dialR = minDim * 0.455;
+    ctx.strokeStyle = '#22d3ee';
+    ctx.lineWidth = 1.1;
+    ctx.globalAlpha = 0.26;
+    ctx.beginPath();
+    ctx.arc(cx, cy, dialR, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const dialOffset = norm * Math.PI * 0.5;
+    for (let tIdx = 0; tIdx < 48; tIdx++) {
+      const isMajor = tIdx % 6 === 0;
+      const ang = (tIdx / 48) * Math.PI * 2 + dialOffset;
+      const cosA = Math.cos(ang);
+      const sinA = Math.sin(ang);
+      const innerTick = dialR - (isMajor ? 10 : 5);
+      const outerTick = dialR + (isMajor ? 3 : 0);
+      ctx.strokeStyle = isMajor ? '#fde047' : '#22d3ee';
+      ctx.lineWidth = isMajor ? 1.5 : 0.9;
+      ctx.globalAlpha = isMajor ? 0.46 : 0.22;
+      ctx.beginPath();
+      ctx.moveTo(cx + cosA * innerTick, cy + sinA * innerTick);
+      ctx.lineTo(cx + cosA * outerTick, cy + sinA * outerTick);
+      ctx.stroke();
+    }
+
+    // Split optical rangefinder crosshair (clear center aperture)
+    const apertureGap = 32;
+    ctx.strokeStyle = '#22d3ee';
+    ctx.lineWidth = 0.85;
+    ctx.globalAlpha = 0.2;
+    ctx.beginPath();
+    ctx.moveTo(cx - dialR + 14, cy);
+    ctx.lineTo(cx - apertureGap, cy);
+    ctx.moveTo(cx + apertureGap, cy);
+    ctx.lineTo(cx + dialR - 14, cy);
+    ctx.moveTo(cx, cy - dialR + 14);
+    ctx.lineTo(cx, cy - apertureGap);
+    ctx.moveTo(cx, cy + apertureGap);
+    ctx.lineTo(cx, cy + dialR - 14);
+    ctx.stroke();
 
     // Layer 1 (0.00 .. 0.38): MIPS Allegrex ALU + 4x4 VFPU SIMD Register Matrix
     const w1 = Math.max(0, 1 - norm * 2.7);
@@ -1320,6 +1469,14 @@ function initScaleInstrument(audioApi) {
           const x = start + c * (cell + gap);
           const y = start + r * (cell + gap);
           const hot = (r + c + Math.floor(phase * 4)) % 4 === 0;
+          if (hot) {
+            ctx.fillStyle = '#f59e0b';
+            ctx.globalAlpha = w1 * 0.2;
+            ctx.beginPath();
+            ctx.arc(x + cell * 0.5, y + cell * 0.5, 22, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = w1;
+          }
           ctx.fillStyle = hot ? '#1e3a5f' : '#0b192c';
           ctx.strokeStyle = hot ? '#fde047' : '#22d3ee';
           ctx.lineWidth = hot ? 2.2 : 1.3;
@@ -1330,11 +1487,11 @@ function initScaleInstrument(audioApi) {
 
           ctx.fillStyle = hot ? '#fde047' : '#67e8f9';
           ctx.beginPath();
-          ctx.arc(x + cell * 0.5, y + cell * 0.5, hot ? 5 : 2.6, 0, Math.PI * 2);
+          ctx.arc(x + cell * 0.5, y + cell * 0.5, hot ? 5.2 : 2.6, 0, Math.PI * 2);
           ctx.fill();
         }
       }
-      // Silicon bus traces radiating from VFPU matrix
+      // Silicon bus traces + optical packet pips radiating from VFPU matrix
       ctx.strokeStyle = '#22d3ee';
       ctx.lineWidth = 1.8;
       for (let b = -2; b <= 2; b++) {
@@ -1345,6 +1502,13 @@ function initScaleInstrument(audioApi) {
         ctx.moveTo(-start + 14, offset);
         ctx.lineTo(290, offset);
         ctx.stroke();
+
+        const pulseX = 115 + ((Math.abs(b) * 44 + phase * 60) % 150);
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(pulseX, offset, 2.8, 0, Math.PI * 2);
+        ctx.arc(-pulseX, offset, 2.8, 0, Math.PI * 2);
+        ctx.fill();
       }
       ctx.restore();
     }
@@ -1366,6 +1530,18 @@ function initScaleInstrument(audioApi) {
       ctx.fill();
       ctx.stroke();
 
+      // Silicon die perimeter bonding ticks
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 1.6;
+      for (let px = -168; px <= 168; px += 28) {
+        ctx.beginPath();
+        ctx.moveTo(px, -118);
+        ctx.lineTo(px, -110);
+        ctx.moveTo(px, 110);
+        ctx.lineTo(px, 118);
+        ctx.stroke();
+      }
+
       // eDRAM 8x4 memory banks
       for (let br = 0; br < 4; br++) {
         for (let bc = 0; bc < 8; bc++) {
@@ -1374,11 +1550,18 @@ function initScaleInstrument(audioApi) {
           const activeTile = (bc + br * 2 + Math.floor(phase * 3)) % 5 === 0;
           ctx.fillStyle = activeTile ? '#134e4a' : '#0a1e34';
           ctx.strokeStyle = activeTile ? '#fde047' : '#22d3ee';
-          ctx.lineWidth = 1.2;
+          ctx.lineWidth = activeTile ? 1.6 : 1.15;
           ctx.beginPath();
           ctx.rect(bx, by, 37, 39);
           ctx.fill();
           ctx.stroke();
+
+          if (activeTile) {
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(bx + 18.5, by + 19.5, 3.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       }
       ctx.restore();
@@ -1408,7 +1591,7 @@ function initScaleInstrument(audioApi) {
         ctx.lineTo(fin, 24);
         ctx.stroke();
       }
-      // Thermal equilibrium curve on right half
+      // Thermal equilibrium curve on right half + glowing equilibrium lock beacon
       ctx.strokeStyle = '#10b981';
       ctx.lineWidth = 2.8;
       ctx.beginPath();
@@ -1416,6 +1599,17 @@ function initScaleInstrument(audioApi) {
       ctx.quadraticCurveTo(64, -46, 128, -48);
       ctx.lineTo(206, -48);
       ctx.stroke();
+
+      ctx.fillStyle = '#10b981';
+      ctx.globalAlpha = w3 * 0.28;
+      ctx.beginPath();
+      ctx.arc(168, -48, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = w3 * 0.96;
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(168, -48, 4.2, 0, Math.PI * 2);
+      ctx.fill();
 
       // PCIe Gen5 x16 lane bar at bottom
       ctx.fillStyle = '#0f2942';
@@ -1431,9 +1625,10 @@ function initScaleInstrument(audioApi) {
     // Layer 4 (0.72 .. 1.00): 174-Node Multi-Site Enterprise Dual-WAN Ring
     const w4 = Math.max(0, (norm - 0.7) / 0.3);
     if (w4 > 0.01) {
+      const alpha4 = Math.min(1, w4);
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.globalAlpha = Math.min(1, w4);
+      ctx.globalAlpha = alpha4;
 
       const sites = [
         { x: 0, y: -112, r: 22, color: '#fde047' },
@@ -1451,6 +1646,25 @@ function initScaleInstrument(audioApi) {
       ctx.closePath();
       ctx.stroke();
 
+      // Optical BGP packet beacons traveling along the 3 redundant fiber legs
+      const legT = (phase * 0.55) % 1;
+      for (let leg = 0; leg < 3; leg++) {
+        const sA = sites[leg];
+        const sB = sites[(leg + 1) % 3];
+        const px = sA.x + (sB.x - sA.x) * legT;
+        const py = sA.y + (sB.y - sA.y) * legT;
+        ctx.fillStyle = '#fde047';
+        ctx.globalAlpha = alpha4 * 0.32;
+        ctx.beginPath();
+        ctx.arc(px, py, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.globalAlpha = alpha4 * 0.95;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       // Satellite endpoint clusters around each site (representing 174 hardened machines)
       for (let sIdx = 0; sIdx < sites.length; sIdx++) {
         const site = sites[sIdx];
@@ -1460,20 +1674,27 @@ function initScaleInstrument(audioApi) {
           const sy = site.y + Math.sin(ang) * 38;
           ctx.strokeStyle = site.color;
           ctx.lineWidth = 1;
-          ctx.globalAlpha = Math.min(1, w4) * 0.45;
+          ctx.globalAlpha = alpha4 * 0.45;
           ctx.beginPath();
           ctx.moveTo(site.x, site.y);
           ctx.lineTo(sx, sy);
           ctx.stroke();
 
           ctx.fillStyle = site.color;
-          ctx.globalAlpha = Math.min(1, w4) * 0.9;
+          ctx.globalAlpha = alpha4 * 0.9;
           ctx.beginPath();
           ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        ctx.globalAlpha = Math.min(1, w4);
+        // Outer optical beacon halo around each core site
+        ctx.fillStyle = site.color;
+        ctx.globalAlpha = alpha4 * 0.16;
+        ctx.beginPath();
+        ctx.arc(site.x, site.y, site.r + 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = alpha4;
         ctx.fillStyle = '#071426';
         ctx.strokeStyle = site.color;
         ctx.lineWidth = 2.6;
@@ -1484,6 +1705,27 @@ function initScaleInstrument(audioApi) {
       }
       ctx.restore();
     }
+
+    // 4 Machined Optical Aperture Corner Reticle Brackets
+    const pad = 16;
+    const arm = 18;
+    ctx.strokeStyle = '#22d3ee';
+    ctx.lineWidth = 1.5;
+    ctx.globalAlpha = 0.42;
+    ctx.beginPath();
+    ctx.moveTo(pad, pad + arm);
+    ctx.lineTo(pad, pad);
+    ctx.lineTo(pad + arm, pad);
+    ctx.moveTo(w - pad - arm, pad);
+    ctx.lineTo(w - pad, pad);
+    ctx.lineTo(w - pad, pad + arm);
+    ctx.moveTo(pad, h - pad - arm);
+    ctx.lineTo(pad, h - pad);
+    ctx.lineTo(pad + arm, h - pad);
+    ctx.moveTo(w - pad - arm, h - pad);
+    ctx.lineTo(w - pad, h - pad);
+    ctx.lineTo(w - pad, h - pad - arm);
+    ctx.stroke();
 
     ctx.globalAlpha = 1;
   }
