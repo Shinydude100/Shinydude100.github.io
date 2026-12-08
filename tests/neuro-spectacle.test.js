@@ -19,6 +19,8 @@ describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle Engine', () => 
     mockCtx = {
       clearRect: jest.fn(),
       fillRect: jest.fn(),
+      fillText: jest.fn(),
+      setLineDash: jest.fn(),
       beginPath: jest.fn(),
       moveTo: jest.fn(),
       lineTo: jest.fn(),
@@ -35,6 +37,8 @@ describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle Engine', () => 
       setTransform: jest.fn(),
       strokeStyle: '',
       fillStyle: '',
+      font: '',
+      textAlign: 'center',
       globalAlpha: 1,
       globalCompositeOperation: 'source-over',
       lineWidth: 1
@@ -149,7 +153,7 @@ describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle Engine', () => 
     expect(btns[0].hasAttribute('aria-current')).toBe(false);
   });
 
-  it('supports WCAG 2.2.2 Pause/Resume without aria-pressed collision and renders curved HDR conduits + shockwave fault rerouting', () => {
+  it('supports WCAG 2.2.2 Pause/Resume without aria-pressed collision and renders curved 4-tier Dual-WAN fiber trunks + 1.42s BGP failover rerouting', () => {
     const hero = document.createElement('section');
     hero.id = 'hero';
     hero.getBoundingClientRect = () => ({ width: 1280, height: 720, left: 0, top: 0 });
@@ -168,18 +172,23 @@ describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle Engine', () => 
 
     const api = initNeuroCanvas();
     expect(mockCtx.quadraticCurveTo).toHaveBeenCalled();
+    expect(mockCtx.fillText).toHaveBeenCalledWith('WAN-A 10G', expect.any(Number), expect.any(Number));
+    expect(mockCtx.fillText).toHaveBeenCalledWith('CORE-02', expect.any(Number), expect.any(Number));
 
     faultBtn.click();
     expect(api.getSeveredNode()).toBeGreaterThanOrEqual(0);
-    expect(readout.textContent).toContain('SYNAPTIC REROUTE IN 14ms');
+    expect(readout.textContent).toContain('BGP/VRRP FAILOVER REROUTE IN 1.42s');
 
     jest.advanceTimersByTime(4300);
     expect(api.getSeveredNode()).toBe(-1);
     expect(readout.textContent).toContain('HEALED');
+    expect(readout.textContent).toContain('174/174 NODES ONLINE');
 
     pauseBtn.click();
     expect(api.isPaused()).toBe(true);
+    expect(pauseBtn.textContent).toBe('▶ Resume Topology');
     expect(pauseBtn.hasAttribute('aria-pressed')).toBe(false);
+    expect(readout.textContent).toContain('DUAL-WAN TOPOLOGY // PAUSED BY OPERATOR');
   });
 
   it('keeps Web Audio muted by default and separates WebKit & Firefox slider pseudo-selectors in CSS', () => {

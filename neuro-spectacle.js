@@ -565,6 +565,117 @@ function initWebglBackdropShader(gl) {
   };
 }
 
+const EMPTY_DASH = [];
+const STANDBY_DASH = [5, 6];
+const VRRP_DASH = [3, 4];
+
+const ROLE_PRIMARY_UPLINK = 0;
+const ROLE_PRIMARY_DIST = 1;
+const ROLE_STANDBY_UPLINK = 2;
+const ROLE_STANDBY_DIST = 3;
+const ROLE_HA_VRRP = 4;
+const ROLE_VLAN_RING = 5;
+const ROLE_ACCESS_LEAF = 6;
+
+const WAN_TOPOLOGY_NODES = [
+  // Tier 0: Dual-ISP Optical Uplinks (Gateway Diamond/Octagon Glyphs)
+  { x: 0.49, y: 0.165, tier: 0, label: 'WAN-A 10G', sub: 'PRIMARY SFP+' },
+  { x: 0.80, y: 0.165, tier: 0, label: 'WAN-B BACKUP', sub: '2.5G BGP STANDBY' },
+  // Tier 1: Redundant HA Core Routers / Firewalls (Multi-Ring Optical Halo + Hex ASIC)
+  { x: 0.49, y: 0.34, tier: 1, label: 'CORE-01', sub: 'AS65101 BGP' },
+  { x: 0.80, y: 0.34, tier: 1, label: 'CORE-02', sub: 'CORE VRRP' },
+  // Tier 2: 802.1Q VLAN Distribution Switches (Machined Chamfered Switch Glyphs)
+  { x: 0.31, y: 0.56, tier: 2, label: 'VLAN-10', sub: 'CORE · 44 NODES' },
+  { x: 0.50, y: 0.535, tier: 2, label: 'VLAN-20', sub: 'STUDIO · 52 NODES' },
+  { x: 0.71, y: 0.535, tier: 2, label: 'VLAN-30', sub: 'COMPUTE · 46 NODES' },
+  { x: 0.90, y: 0.56, tier: 2, label: 'VLAN-40', sub: 'AV/IOT · 32 NODES' },
+  // Tier 3: Enterprise Endpoint & Workstation Clusters (174 Nodes across 4 isolated VLAN enclaves)
+  // VLAN-10 enclave (indices 8..12)
+  { x: 0.16, y: 0.73, tier: 3, label: '', sub: '' },
+  { x: 0.21, y: 0.81, tier: 3, label: '', sub: '' },
+  { x: 0.27, y: 0.74, tier: 3, label: '', sub: '' },
+  { x: 0.33, y: 0.82, tier: 3, label: '', sub: '' },
+  { x: 0.38, y: 0.73, tier: 3, label: '', sub: '' },
+  // VLAN-20 enclave (indices 13..18)
+  { x: 0.43, y: 0.72, tier: 3, label: '', sub: '' },
+  { x: 0.46, y: 0.81, tier: 3, label: '', sub: '' },
+  { x: 0.495, y: 0.74, tier: 3, label: '', sub: '' },
+  { x: 0.53, y: 0.82, tier: 3, label: '', sub: '' },
+  { x: 0.565, y: 0.73, tier: 3, label: '', sub: '' },
+  { x: 0.60, y: 0.80, tier: 3, label: '', sub: '' },
+  // VLAN-30 enclave (indices 19..24)
+  { x: 0.645, y: 0.73, tier: 3, label: '', sub: '' },
+  { x: 0.675, y: 0.81, tier: 3, label: '', sub: '' },
+  { x: 0.705, y: 0.74, tier: 3, label: '', sub: '' },
+  { x: 0.735, y: 0.82, tier: 3, label: '', sub: '' },
+  { x: 0.765, y: 0.725, tier: 3, label: '', sub: '' },
+  { x: 0.795, y: 0.805, tier: 3, label: '', sub: '' },
+  // VLAN-40 enclave (indices 25..29)
+  { x: 0.835, y: 0.73, tier: 3, label: '', sub: '' },
+  { x: 0.865, y: 0.81, tier: 3, label: '', sub: '' },
+  { x: 0.90, y: 0.74, tier: 3, label: '', sub: '' },
+  { x: 0.93, y: 0.815, tier: 3, label: '', sub: '' },
+  { x: 0.955, y: 0.725, tier: 3, label: '', sub: '' }
+];
+
+const WAN_TOPOLOGY_EDGES = [
+  // Tier 0 -> Tier 1: Dual-WAN Optical Uplinks
+  [0, 2, ROLE_PRIMARY_UPLINK, -1],
+  [0, 3, ROLE_PRIMARY_UPLINK, 1],
+  [1, 3, ROLE_STANDBY_UPLINK, 1],
+  [1, 2, ROLE_STANDBY_UPLINK, -1],
+  // Tier 1 <-> Tier 1: HA VRRP Heartbeat Sync Cross-Link
+  [2, 3, ROLE_HA_VRRP, -1],
+  // Tier 1 -> Tier 2: Primary 802.1Q Fiber Trunks (CORE-01 -> VLAN 10..40)
+  [2, 4, ROLE_PRIMARY_DIST, -1],
+  [2, 5, ROLE_PRIMARY_DIST, -1],
+  [2, 6, ROLE_PRIMARY_DIST, 1],
+  [2, 7, ROLE_PRIMARY_DIST, 1],
+  // Tier 1 -> Tier 2: Redundant Failover Trunks (CORE-02 -> VLAN 10..40)
+  [3, 4, ROLE_STANDBY_DIST, -1],
+  [3, 5, ROLE_STANDBY_DIST, -1],
+  [3, 6, ROLE_STANDBY_DIST, 1],
+  [3, 7, ROLE_STANDBY_DIST, 1],
+  // Tier 2 <-> Tier 2: East-West LACP / ECMP Ring
+  [4, 5, ROLE_VLAN_RING, 1],
+  [5, 6, ROLE_VLAN_RING, -1],
+  [6, 7, ROLE_VLAN_RING, 1],
+  // Tier 2 -> Tier 3: VLAN-10 Endpoint Cluster Drops (44 Nodes)
+  [4, 8, ROLE_ACCESS_LEAF, -1],
+  [4, 9, ROLE_ACCESS_LEAF, -1],
+  [4, 10, ROLE_ACCESS_LEAF, 1],
+  [4, 11, ROLE_ACCESS_LEAF, 1],
+  [4, 12, ROLE_ACCESS_LEAF, 1],
+  [8, 9, ROLE_ACCESS_LEAF, 1],
+  [10, 11, ROLE_ACCESS_LEAF, -1],
+  // Tier 2 -> Tier 3: VLAN-20 Workstation Cluster Drops (52 Nodes)
+  [5, 13, ROLE_ACCESS_LEAF, -1],
+  [5, 14, ROLE_ACCESS_LEAF, -1],
+  [5, 15, ROLE_ACCESS_LEAF, -1],
+  [5, 16, ROLE_ACCESS_LEAF, 1],
+  [5, 17, ROLE_ACCESS_LEAF, 1],
+  [5, 18, ROLE_ACCESS_LEAF, 1],
+  [14, 16, ROLE_ACCESS_LEAF, 1],
+  [17, 18, ROLE_ACCESS_LEAF, -1],
+  // Tier 2 -> Tier 3: VLAN-30 Compute / AI Cluster Drops (46 Nodes)
+  [6, 19, ROLE_ACCESS_LEAF, -1],
+  [6, 20, ROLE_ACCESS_LEAF, -1],
+  [6, 21, ROLE_ACCESS_LEAF, -1],
+  [6, 22, ROLE_ACCESS_LEAF, 1],
+  [6, 23, ROLE_ACCESS_LEAF, 1],
+  [6, 24, ROLE_ACCESS_LEAF, 1],
+  [20, 22, ROLE_ACCESS_LEAF, 1],
+  [23, 24, ROLE_ACCESS_LEAF, -1],
+  // Tier 2 -> Tier 3: VLAN-40 Isolated AV / IoT Enclave Drops (32 Nodes)
+  [7, 25, ROLE_ACCESS_LEAF, -1],
+  [7, 26, ROLE_ACCESS_LEAF, -1],
+  [7, 27, ROLE_ACCESS_LEAF, 1],
+  [7, 28, ROLE_ACCESS_LEAF, 1],
+  [7, 29, ROLE_ACCESS_LEAF, 1],
+  [25, 26, ROLE_ACCESS_LEAF, 1],
+  [27, 28, ROLE_ACCESS_LEAF, -1]
+];
+
 function initNeuroCanvas(audioApi) {
   const canvas = document.getElementById('neuro-synapse-canvas');
   const heroSection = document.getElementById('hero');
@@ -574,7 +685,7 @@ function initNeuroCanvas(audioApi) {
 
   if (!canvas || typeof canvas.getContext !== 'function') return null;
 
-  // High-luminance curved arterial light-transport stage on primary canvas (with optional WebGL2 shader companion)
+  // High-luminance 4-tier Dual-WAN / 802.1Q VLAN light-transport stage (with optional WebGL2 shader companion)
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
 
@@ -602,13 +713,15 @@ function initNeuroCanvas(audioApi) {
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const NODE_COUNT = 28;
-  const MAX_SPIKES = 64;
+  const NODE_COUNT = WAN_TOPOLOGY_NODES.length;
+  const MAX_SPIKES = 72;
 
+  const anchorX = new Float32Array(NODE_COUNT);
+  const anchorY = new Float32Array(NODE_COUNT);
   const nodeX = new Float32Array(NODE_COUNT);
   const nodeY = new Float32Array(NODE_COUNT);
-  const nodeVx = new Float32Array(NODE_COUNT);
-  const nodeVy = new Float32Array(NODE_COUNT);
+  const nodePhase = new Float32Array(NODE_COUNT);
+  const nodeTier = new Uint8Array(NODE_COUNT);
   const nodeVm = new Float32Array(NODE_COUNT);
   const nodeRefractory = new Int16Array(NODE_COUNT);
   const nodeSevered = new Uint8Array(NODE_COUNT);
@@ -616,6 +729,7 @@ function initNeuroCanvas(audioApi) {
 
   const edgeFrom = [];
   const edgeTo = [];
+  const edgeRole = [];
   const edgeCurveSign = [];
 
   const spikeActive = new Uint8Array(MAX_SPIKES);
@@ -635,65 +749,72 @@ function initNeuroCanvas(audioApi) {
   let rafId = 0;
   let faultTimerId = 0;
   let severedNodeIdx = -1;
+  let faultCycle = 0;
   let shockwaveProgress = 0;
-  let shockwaveOriginX = 0.55;
-  let shockwaveOriginY = 0.48;
+  let shockwaveOriginX = 0.49;
+  let shockwaveOriginY = 0.165;
   let tickCount = 0;
 
+  function isEdgeSevered(eIdx) {
+    const a = edgeFrom[eIdx];
+    const b = edgeTo[eIdx];
+    if (nodeSevered[a] || nodeSevered[b]) return true;
+    // If primary WAN-A or CORE-01 is severed, primary WAN-A uplinks lose carrier
+    if (severedNodeIdx >= 0 && edgeRole[eIdx] === ROLE_PRIMARY_UPLINK) return true;
+    return false;
+  }
+
+  function isStandbyRole(role) {
+    return role === ROLE_STANDBY_UPLINK || role === ROLE_STANDBY_DIST;
+  }
+
+  function isFailoverTrunk(eIdx) {
+    if (severedNodeIdx < 0 || isEdgeSevered(eIdx)) return false;
+    const role = edgeRole[eIdx];
+    return role === ROLE_STANDBY_UPLINK || role === ROLE_STANDBY_DIST || role === ROLE_HA_VRRP;
+  }
+
   function buildTopology() {
-    const cols = 7;
-    const rows = 4;
-    let idx = 0;
-    for (let r = 0; r < rows && idx < NODE_COUNT; r++) {
-      for (let c = 0; c < cols && idx < NODE_COUNT; c++) {
-        const jitterX = (neuroSecureRandom() - 0.5) * 0.09;
-        const jitterY = (neuroSecureRandom() - 0.5) * 0.12;
-        nodeX[idx] = Math.max(0.06, Math.min(0.95, (c + 0.5) / cols + jitterX));
-        nodeY[idx] = Math.max(0.1, Math.min(0.9, (r + 0.5) / rows + jitterY));
-        nodeVx[idx] = (neuroSecureRandom() - 0.5) * 0.00022;
-        nodeVy[idx] = (neuroSecureRandom() - 0.5) * 0.00022;
-        nodeVm[idx] = 0.35 + neuroSecureRandom() * 0.55;
-        nodeRefractory[idx] = 0;
-        nodeSevered[idx] = 0;
-        nodeDegree[idx] = 0;
-        idx++;
-      }
+    for (let i = 0; i < NODE_COUNT; i++) {
+      const spec = WAN_TOPOLOGY_NODES[i];
+      const microJitterX = spec.tier === 3 ? (neuroSecureRandom() - 0.5) * 0.012 : 0;
+      const microJitterY = spec.tier === 3 ? (neuroSecureRandom() - 0.5) * 0.014 : 0;
+      anchorX[i] = spec.x + microJitterX;
+      anchorY[i] = spec.y + microJitterY;
+      nodeX[i] = anchorX[i];
+      nodeY[i] = anchorY[i];
+      nodePhase[i] = neuroSecureRandom() * Math.PI * 2;
+      nodeTier[i] = spec.tier;
+      nodeVm[i] = spec.tier <= 2 ? 0.58 + neuroSecureRandom() * 0.25 : 0.32 + neuroSecureRandom() * 0.38;
+      nodeRefractory[i] = 0;
+      nodeSevered[i] = 0;
+      nodeDegree[i] = 0;
     }
 
     edgeFrom.length = 0;
     edgeTo.length = 0;
+    edgeRole.length = 0;
     edgeCurveSign.length = 0;
-    for (let i = 0; i < NODE_COUNT; i++) {
-      const ix = nodeX[i];
-      const iy = nodeY[i];
-      const candidates = [];
-      for (let j = i + 1; j < NODE_COUNT; j++) {
-        const dx = ix - nodeX[j];
-        const dy = iy - nodeY[j];
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 0.34) {
-          candidates.push({ j, dist });
-        }
-      }
-      candidates.sort((a, b) => a.dist - b.dist);
-      const limit = Math.min(3, candidates.length);
-      for (let k = 0; k < limit; k++) {
-        const targetIdx = candidates[k].j;
-        edgeFrom.push(i);
-        edgeTo.push(targetIdx);
-        edgeCurveSign.push((i + k) % 2 === 0 ? 1 : -1);
-        nodeDegree[i]++;
-        nodeDegree[targetIdx]++;
-      }
+
+    for (let e = 0; e < WAN_TOPOLOGY_EDGES.length; e++) {
+      const def = WAN_TOPOLOGY_EDGES[e];
+      edgeFrom.push(def[0]);
+      edgeTo.push(def[1]);
+      edgeRole.push(def[2]);
+      edgeCurveSign.push(def[3]);
+      nodeDegree[def[0]]++;
+      nodeDegree[def[1]]++;
     }
 
-    // Seed initial luminous action-potential wave so frame 0 is immediately alive
-    for (let n = 3; n < NODE_COUNT; n += 5) {
-      fireNode(n, false);
+    // Seed initial steady-state WAN-A -> CORE-01 -> VLAN packets so frame 0 is immediately alive
+    fireNode(0, false);
+    fireNode(2, false);
+    for (let v = 4; v <= 7; v++) {
+      fireNode(v, false);
     }
     for (let s = 0; s < MAX_SPIKES; s++) {
       if (spikeActive[s]) {
-        spikeProgress[s] = neuroSecureRandom() * 0.75;
+        spikeProgress[s] = neuroSecureRandom() * 0.78;
       }
     }
   }
@@ -724,7 +845,7 @@ function initNeuroCanvas(audioApi) {
         spikeEdge[s] = edgeIdx;
         spikeDir[s] = dir;
         spikeProgress[s] = 0;
-        spikeSpeed[s] = isRerouted ? 0.042 : 0.022 + neuroSecureRandom() * 0.014;
+        spikeSpeed[s] = isRerouted ? 0.044 : 0.021 + neuroSecureRandom() * 0.013;
         spikeRerouted[s] = isRerouted ? 1 : 0;
         return;
       }
@@ -732,18 +853,26 @@ function initNeuroCanvas(audioApi) {
   }
 
   function fireNode(nIdx, isReroutedBurst) {
+    if (nodeSevered[nIdx]) return;
     nodeVm[nIdx] = 1.0;
-    // Biological refractory cap (~26 frames @ 60fps < 2.4 Hz, safely below WCAG 2.3.1 3Hz flash threshold)
-    nodeRefractory[nIdx] = 26;
+    // Refractory cap (~24 frames @ 60fps < 2.5 Hz, safely below WCAG 2.3.1 3Hz flash threshold)
+    nodeRefractory[nIdx] = 24;
     const edgeTotal = edgeFrom.length;
     let emitted = 0;
-    for (let e = 0; e < edgeTotal && emitted < 4; e++) {
+    const maxEmit = nodeTier[nIdx] <= 2 ? 5 : 2;
+
+    for (let e = 0; e < edgeTotal && emitted < maxEmit; e++) {
+      if (isEdgeSevered(e)) continue;
+      const role = edgeRole[e];
+      // Keep WAN-B standby trunks quiet during healthy primary WAN-A operation
+      if (severedNodeIdx < 0 && isStandbyRole(role)) continue;
+
       const a = edgeFrom[e];
       const b = edgeTo[e];
       if (a === nIdx && !nodeSevered[b]) {
         spawnSpike(e, 1, isReroutedBurst);
         emitted++;
-      } else if (b === nIdx && !nodeSevered[a]) {
+      } else if (b === nIdx && !nodeSevered[a] && (role === ROLE_HA_VRRP || role === ROLE_VLAN_RING || nodeTier[nIdx] === 3)) {
         spawnSpike(e, -1, isReroutedBurst);
         emitted++;
       }
@@ -755,50 +884,86 @@ function initNeuroCanvas(audioApi) {
     const my = (ay + by) * 0.5;
     const dx = bx - ax;
     const dy = by - ay;
-    const invLen = 1 / (Math.sqrt(dx * dx + dy * dy) || 1);
-    const bend = 26 * sign;
+    const len = Math.sqrt(dx * dx + dy * dy) || 1;
+    const invLen = 1 / len;
+    const bend = Math.min(24, len * 0.13) * sign;
     return {
       cx: mx - dy * invLen * bend,
       cy: my + dx * invLen * bend
     };
   }
 
+  function drawGatewayDiamond(cx, cy, r) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r);
+    ctx.lineTo(cx + r, cy);
+    ctx.lineTo(cx, cy + r);
+    ctx.lineTo(cx - r, cy);
+    ctx.closePath();
+  }
+
+  function drawCoreHexagon(cx, cy, r) {
+    const rx = r * 0.866;
+    const ry = r * 0.5;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r);
+    ctx.lineTo(cx + rx, cy - ry);
+    ctx.lineTo(cx + rx, cy + ry);
+    ctx.lineTo(cx, cy + r);
+    ctx.lineTo(cx - rx, cy + ry);
+    ctx.lineTo(cx - rx, cy - ry);
+    ctx.closePath();
+  }
+
+  function drawVlanSwitchChassis(cx, cy, halfW, chamfer) {
+    ctx.beginPath();
+    ctx.moveTo(cx - halfW + chamfer, cy - halfW);
+    ctx.lineTo(cx + halfW - chamfer, cy - halfW);
+    ctx.lineTo(cx + halfW, cy - halfW + chamfer);
+    ctx.lineTo(cx + halfW, cy + halfW - chamfer);
+    ctx.lineTo(cx + halfW - chamfer, cy + halfW);
+    ctx.lineTo(cx - halfW + chamfer, cy + halfW);
+    ctx.lineTo(cx - halfW, cy + halfW - chamfer);
+    ctx.lineTo(cx - halfW, cy - halfW + chamfer);
+    ctx.closePath();
+  }
+
   function stepSimulation() {
     tickCount++;
     if (shockwaveProgress > 0) {
-      shockwaveProgress += 0.026;
+      shockwaveProgress += 0.025;
       if (shockwaveProgress >= 1) {
         shockwaveProgress = 0;
       }
     }
 
+    const phaseTime = tickCount * 0.018;
     for (let i = 0; i < NODE_COUNT; i++) {
       if (nodeSevered[i]) {
         nodeVm[i] *= 0.85;
         continue;
       }
 
-      let nx = nodeX[i] + nodeVx[i];
-      let ny = nodeY[i] + nodeVy[i];
-      if (nx < 0.05 || nx > 0.95) nodeVx[i] = -nodeVx[i];
-      if (ny < 0.08 || ny > 0.92) nodeVy[i] = -nodeVy[i];
-      nodeX[i] = Math.max(0.05, Math.min(0.95, nx));
-      nodeY[i] = Math.max(0.08, Math.min(0.92, ny));
+      // Gentle anchored harmonic breathing so 4-tier enterprise hierarchy stays crisp
+      const amp = nodeTier[i] === 3 ? 0.0032 : 0.0014;
+      nodeX[i] = anchorX[i] + Math.sin(phaseTime + nodePhase[i]) * amp;
+      nodeY[i] = anchorY[i] + Math.cos(phaseTime * 0.85 + nodePhase[i]) * amp;
 
       if (nodeRefractory[i] > 0) {
         nodeRefractory[i]--;
-        nodeVm[i] *= 0.9;
+        nodeVm[i] *= 0.91;
         continue;
       }
 
-      nodeVm[i] *= 0.976;
+      const floorVm = nodeTier[i] <= 2 ? 0.28 : 0.14;
+      nodeVm[i] = Math.max(floorVm, nodeVm[i] * 0.978);
 
       if (pointerX > 0) {
         const dx = nodeX[i] * width - pointerX;
         const dy = nodeY[i] * height - pointerY;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 175) {
-          nodeVm[i] += (1 - dist / 175) * 0.045;
+        if (dist < 165) {
+          nodeVm[i] += (1 - dist / 165) * 0.05;
         }
       }
 
@@ -807,30 +972,42 @@ function initNeuroCanvas(audioApi) {
       }
     }
 
-    if (tickCount % 12 === 0) {
-      const seed = Math.floor(neuroSecureRandom() * NODE_COUNT);
-      if (!nodeSevered[seed] && nodeRefractory[seed] === 0) {
-        fireNode(seed, severedNodeIdx >= 0);
+    // Continuous North-South WAN ingress + BFD 150ms HA heartbeat
+    if (tickCount % 11 === 0) {
+      if (severedNodeIdx >= 0) {
+        // Active BGP/VRRP Failover: drive WAN-B (1) -> CORE-02 (3) -> 4 VLAN switches
+        fireNode(1, true);
+        if (!nodeSevered[3]) fireNode(3, true);
+      } else {
+        // Normal Primary SFP+ Carrier: drive WAN-A (0) -> CORE-01 (2)
+        fireNode(0, false);
       }
+    }
+
+    if (severedNodeIdx < 0 && tickCount % 42 === 0) {
+      // Calm BFD 150ms standby heartbeat pulse on WAN-B -> CORE-02 and VRRP cross-link
+      spawnSpike(2, 1, false);
+      spawnSpike(4, 1, false);
     }
 
     for (let s = 0; s < MAX_SPIKES; s++) {
       if (!spikeActive[s]) continue;
       const e = spikeEdge[s];
-      const a = edgeFrom[e];
-      const b = edgeTo[e];
-      if (nodeSevered[a] || nodeSevered[b]) {
+      if (isEdgeSevered(e)) {
         spikeActive[s] = 0;
         continue;
       }
+      const a = edgeFrom[e];
+      const b = edgeTo[e];
       spikeProgress[s] += spikeSpeed[s];
       if (spikeProgress[s] >= 1) {
         const target = spikeDir[s] === 1 ? b : a;
+        const wasRerouted = spikeRerouted[s] === 1 || severedNodeIdx >= 0;
         spikeActive[s] = 0;
-        if (!nodeSevered[target] && nodeRefractory[target] === 0) {
-          nodeVm[target] += 0.62;
-          if (nodeVm[target] >= 1.0) {
-            fireNode(target, spikeRerouted[s] === 1 || severedNodeIdx >= 0);
+        if (!nodeSevered[target]) {
+          nodeVm[target] = Math.min(1.0, nodeVm[target] + 0.68);
+          if (nodeRefractory[target] === 0 && nodeVm[target] >= 0.92) {
+            fireNode(target, wasRerouted);
           }
         }
       }
@@ -855,19 +1032,26 @@ function initNeuroCanvas(audioApi) {
       ctx.globalCompositeOperation = 'lighter';
     }
 
+    const canDash = typeof ctx.setLineDash === 'function';
     const edgeTotal = edgeFrom.length;
+
     for (let e = 0; e < edgeTotal; e++) {
       const a = edgeFrom[e];
       const b = edgeTo[e];
+      const role = edgeRole[e];
       const ax = nodeX[a] * width;
       const ay = nodeY[a] * height;
       const bx = nodeX[b] * width;
       const by = nodeY[b] * height;
       const cp = curveControlPoint(ax, ay, bx, by, edgeCurveSign[e]);
-      const severed = nodeSevered[a] || nodeSevered[b];
+      const severed = isEdgeSevered(e);
+      const failoverActive = isFailoverTrunk(e);
+      const standbyIdle = severedNodeIdx < 0 && isStandbyRole(role);
       const energy = Math.max(nodeVm[a], nodeVm[b]);
 
-      if (!severed && energy > 0.42) {
+      // Outer optical fiber bloom on active primary or warm golden BGP failover trunks
+      if (!severed && !standbyIdle && (failoverActive || energy > 0.42)) {
+        if (canDash) ctx.setLineDash(EMPTY_DASH);
         ctx.beginPath();
         if (typeof ctx.quadraticCurveTo === 'function') {
           ctx.moveTo(ax, ay);
@@ -876,10 +1060,20 @@ function initNeuroCanvas(audioApi) {
           ctx.moveTo(ax, ay);
           ctx.lineTo(bx, by);
         }
-        ctx.strokeStyle = severedNodeIdx >= 0 && energy > 0.55 ? '#f59e0b' : '#22d3ee';
-        ctx.lineWidth = 3.8 + energy * 2.2;
-        ctx.globalAlpha = 0.045 + energy * 0.085;
+        ctx.strokeStyle = failoverActive || severedNodeIdx >= 0 ? '#f59e0b' : '#22d3ee';
+        ctx.lineWidth = failoverActive ? 5.6 : 3.6 + energy * 2.1;
+        ctx.globalAlpha = failoverActive ? 0.19 : 0.045 + energy * 0.085;
         ctx.stroke();
+      }
+
+      if (canDash) {
+        if (standbyIdle) {
+          ctx.setLineDash(STANDBY_DASH);
+        } else if (role === ROLE_HA_VRRP && !failoverActive) {
+          ctx.setLineDash(VRRP_DASH);
+        } else {
+          ctx.setLineDash(EMPTY_DASH);
+        }
       }
 
       ctx.beginPath();
@@ -893,17 +1087,33 @@ function initNeuroCanvas(audioApi) {
 
       if (severed) {
         ctx.strokeStyle = '#ef4444';
-        ctx.lineWidth = 1.65;
-        ctx.globalAlpha = 0.54;
+        ctx.lineWidth = 1.75;
+        ctx.globalAlpha = 0.56;
+      } else if (failoverActive) {
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 2.35;
+        ctx.globalAlpha = 0.78;
+      } else if (standbyIdle) {
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 1.25;
+        ctx.globalAlpha = 0.28;
+      } else if (role === ROLE_HA_VRRP) {
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = 0.42;
       } else {
-        ctx.strokeStyle = severedNodeIdx >= 0 && energy > 0.55 ? '#fde047' : '#06b6d4';
-        ctx.lineWidth = 1.15 + energy * 1.15;
-        ctx.globalAlpha = 0.19 + energy * 0.31;
+        ctx.strokeStyle = severedNodeIdx >= 0 ? '#fde047' : '#06b6d4';
+        ctx.lineWidth = (role <= ROLE_STANDBY_DIST ? 1.55 : 1.1) + energy * 0.95;
+        ctx.globalAlpha = (role <= ROLE_STANDBY_DIST ? 0.28 : 0.18) + energy * 0.28;
       }
       ctx.stroke();
     }
 
-    // Multi-ring optical shockwave diffraction on fault injection / self-healing reroute
+    if (canDash) {
+      ctx.setLineDash(EMPTY_DASH);
+    }
+
+    // Multi-ring optical shockwave diffraction on WAN-A fiber cut / BGP failover reroute
     if (shockwaveProgress > 0) {
       const ox = shockwaveOriginX * width;
       const oy = shockwaveOriginY * height;
@@ -933,7 +1143,7 @@ function initNeuroCanvas(audioApi) {
       ctx.stroke();
     }
 
-    // Multi-layer HDR light-packet comets + tapering Bezier wake trails along curved axons
+    // Multi-layer HDR telemetry packets + tapering Bezier comet wakes along curved fiber trunks
     for (let s = 0; s < MAX_SPIKES; s++) {
       if (!spikeActive[s]) continue;
       const e = spikeEdge[s];
@@ -958,7 +1168,6 @@ function initNeuroCanvas(audioApi) {
       const sy = invT * invT * ay + 2 * invT * t * cp.cy + t * t * by;
       const rerouted = spikeRerouted[s] === 1;
 
-      // Trailing Bezier comet wake droplets
       if (t > 0.04) {
         const t1 = t - 0.045;
         const inv1 = 1 - t1;
@@ -967,7 +1176,7 @@ function initNeuroCanvas(audioApi) {
         ctx.fillStyle = rerouted ? '#f59e0b' : '#22d3ee';
         ctx.globalAlpha = rerouted ? 0.44 : 0.34;
         ctx.beginPath();
-        ctx.arc(wx1, wy1, rerouted ? 4.2 : 3.2, 0, Math.PI * 2);
+        ctx.arc(wx1, wy1, rerouted ? 4.2 : 3.1, 0, Math.PI * 2);
         ctx.fill();
 
         if (t > 0.088) {
@@ -982,97 +1191,175 @@ function initNeuroCanvas(audioApi) {
         }
       }
 
-      // Outer volumetric caustic bloom
       ctx.fillStyle = rerouted ? '#f59e0b' : '#22d3ee';
-      ctx.globalAlpha = rerouted ? 0.34 : 0.24;
+      ctx.globalAlpha = rerouted ? 0.34 : 0.23;
       ctx.beginPath();
-      ctx.arc(sx, sy, rerouted ? 14.5 : 10.6, 0, Math.PI * 2);
+      ctx.arc(sx, sy, rerouted ? 14.0 : 10.2, 0, Math.PI * 2);
       ctx.fill();
 
-      // Mid optical corona
       ctx.fillStyle = rerouted ? '#fde047' : '#67e8f9';
       ctx.globalAlpha = rerouted ? 0.56 : 0.44;
       ctx.beginPath();
-      ctx.arc(sx, sy, rerouted ? 6.2 : 4.8, 0, Math.PI * 2);
+      ctx.arc(sx, sy, rerouted ? 6.0 : 4.6, 0, Math.PI * 2);
       ctx.fill();
 
-      // Hot incandescent filament head
       ctx.fillStyle = rerouted ? '#ffffff' : '#e0f2fe';
       ctx.globalAlpha = 0.97;
       ctx.beginPath();
-      ctx.arc(sx, sy, rerouted ? 3.5 : 2.7, 0, Math.PI * 2);
+      ctx.arc(sx, sy, rerouted ? 3.4 : 2.6, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Render cortical / router nodes with multi-ring optical hub halos
+    // Render 4-Tier Hardware Chassis Glyphs (ISP Gateways, HA Core Routers, 802.1Q VLAN Switches, 174 Endpoints)
     for (let i = 0; i < NODE_COUNT; i++) {
       const nx = nodeX[i] * width;
       const ny = nodeY[i] * height;
+      const tier = nodeTier[i];
+
       if (nodeSevered[i]) {
-        // Severed fault beacon + precision target reticle
+        // Severed WAN-A / Core fiber fault beacon + precision target reticle
         ctx.fillStyle = '#ef4444';
         ctx.globalAlpha = 0.34;
         ctx.beginPath();
-        ctx.arc(nx, ny, 23, 0, Math.PI * 2);
+        ctx.arc(nx, ny, 24, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.strokeStyle = '#f87171';
         ctx.lineWidth = 2;
-        ctx.globalAlpha = 0.92;
+        ctx.globalAlpha = 0.94;
         ctx.beginPath();
-        ctx.arc(nx, ny, 11.5, 0, Math.PI * 2);
-        ctx.moveTo(nx - 17, ny);
-        ctx.lineTo(nx - 13, ny);
-        ctx.moveTo(nx + 13, ny);
-        ctx.lineTo(nx + 17, ny);
-        ctx.moveTo(nx, ny - 17);
-        ctx.lineTo(nx, ny - 13);
-        ctx.moveTo(nx, ny + 13);
-        ctx.lineTo(nx, ny + 17);
+        ctx.arc(nx, ny, 12, 0, Math.PI * 2);
+        ctx.moveTo(nx - 18, ny);
+        ctx.lineTo(nx - 13.5, ny);
+        ctx.moveTo(nx + 13.5, ny);
+        ctx.lineTo(nx + 18, ny);
+        ctx.moveTo(nx, ny - 18);
+        ctx.lineTo(nx, ny - 13.5);
+        ctx.moveTo(nx, ny + 13.5);
+        ctx.lineTo(nx, ny + 18);
         ctx.stroke();
 
         ctx.fillStyle = '#ef4444';
-        ctx.beginPath();
-        ctx.arc(nx, ny, 5, 0, Math.PI * 2);
+        drawGatewayDiamond(nx, ny, 6.5);
         ctx.fill();
-      } else {
-        const vm = Math.min(1, nodeVm[i]);
-        const isWarm = vm > 0.68;
-        const isHub = nodeDegree[i] >= 3;
+        continue;
+      }
 
+      const vm = Math.min(1, nodeVm[i]);
+      const isStandbyGateway = severedNodeIdx < 0 && (i === 1 || i === 3);
+      const isFailoverHero = severedNodeIdx >= 0 && (i === 1 || i === 3 || tier === 2);
+      const isWarm = isFailoverHero || vm > 0.72;
+
+      if (tier === 0) {
+        // Tier 0: Dual-ISP Optical Uplink Gateway (Machined Diamond + Outer Ring)
+        ctx.fillStyle = isFailoverHero ? '#f59e0b' : isStandbyGateway ? '#10b981' : '#06b6d4';
+        ctx.globalAlpha = isFailoverHero ? 0.34 : 0.18 + vm * 0.22;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 15 + vm * 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = isFailoverHero ? '#fde047' : isStandbyGateway ? '#10b981' : '#22d3ee';
+        ctx.lineWidth = 1.6;
+        ctx.globalAlpha = isFailoverHero ? 0.92 : 0.65;
+        drawGatewayDiamond(nx, ny, 10.5);
+        ctx.stroke();
+
+        ctx.fillStyle = isFailoverHero ? '#fde047' : isStandbyGateway ? '#34d399' : '#67e8f9';
+        ctx.globalAlpha = 0.88;
+        drawGatewayDiamond(nx, ny, 5.2);
+        ctx.fill();
+      } else if (tier === 1) {
+        // Tier 1: Redundant HA Core Router / Firewall (Multi-Ring Optical Halo + Hex ASIC)
+        ctx.fillStyle = isFailoverHero ? '#f59e0b' : isStandbyGateway ? '#10b981' : '#06b6d4';
+        ctx.globalAlpha = isFailoverHero ? 0.32 : 0.16 + vm * 0.24;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 16 + vm * 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = isFailoverHero ? '#fde047' : isStandbyGateway ? '#10b981' : '#22d3ee';
+        ctx.lineWidth = 1.25;
+        ctx.globalAlpha = isFailoverHero ? 0.78 : 0.38 + vm * 0.25;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 14.5 + vm * 2.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.lineWidth = 1.65;
+        ctx.globalAlpha = 0.88;
+        drawCoreHexagon(nx, ny, 9.5);
+        ctx.stroke();
+
+        ctx.fillStyle = isFailoverHero ? '#fde047' : '#ffffff';
+        ctx.globalAlpha = 0.9;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (tier === 2) {
+        // Tier 2: 802.1Q VLAN Distribution Switch (Chamfered Machined Square Switch Chassis)
         ctx.fillStyle = isWarm ? '#f59e0b' : '#06b6d4';
-        ctx.globalAlpha = 0.14 + vm * 0.28;
+        ctx.globalAlpha = 0.15 + vm * 0.24;
         ctx.beginPath();
-        ctx.arc(nx, ny, (isHub ? 8.5 : 6.8) + vm * 9.5, 0, Math.PI * 2);
+        ctx.arc(nx, ny, 12 + vm * 6, 0, Math.PI * 2);
         ctx.fill();
 
-        if (isHub) {
-          ctx.strokeStyle = isWarm ? '#fde047' : '#22d3ee';
-          ctx.lineWidth = 1.1;
-          ctx.globalAlpha = 0.16 + vm * 0.3;
-          ctx.beginPath();
-          ctx.arc(nx, ny, 10.5 + vm * 5.2, 0, Math.PI * 2);
-          ctx.stroke();
-        }
+        ctx.strokeStyle = isWarm ? '#fde047' : '#22d3ee';
+        ctx.lineWidth = 1.45;
+        ctx.globalAlpha = 0.62 + vm * 0.3;
+        drawVlanSwitchChassis(nx, ny, 7.2, 2.4);
+        ctx.stroke();
 
         ctx.fillStyle = isWarm ? '#fde047' : '#67e8f9';
-        ctx.globalAlpha = 0.64 + vm * 0.36;
+        ctx.globalAlpha = 0.82;
+        ctx.fillRect(nx - 2.6, ny - 2.6, 5.2, 5.2);
+      } else {
+        // Tier 3: Enterprise Endpoint / Workstation Cluster Node
+        ctx.fillStyle = isWarm ? '#f59e0b' : '#06b6d4';
+        ctx.globalAlpha = 0.12 + vm * 0.24;
         ctx.beginPath();
-        ctx.arc(nx, ny, (isHub ? 3.1 : 2.5) + vm * 2.2, 0, Math.PI * 2);
+        ctx.arc(nx, ny, 5.8 + vm * 6.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = isWarm ? '#fde047' : '#67e8f9';
+        ctx.globalAlpha = 0.62 + vm * 0.36;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 2.4 + vm * 1.6, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = '#ffffff';
-        ctx.globalAlpha = 0.5 + vm * 0.45;
+        ctx.globalAlpha = 0.55 + vm * 0.4;
         ctx.beginPath();
-        ctx.arc(nx, ny, 1.25, 0, Math.PI * 2);
+        ctx.arc(nx, ny, 1.15, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    ctx.globalAlpha = 1;
+    // Subtle crisp monospace architectural callouts on desktop/tablet (guarded for unit test mocks)
     if (typeof prevComp === 'string') {
       ctx.globalCompositeOperation = prevComp;
     }
+    if (width >= 680 && typeof ctx.fillText === 'function') {
+      ctx.textAlign = 'center';
+      for (let i = 0; i < 8; i++) {
+        const spec = WAN_TOPOLOGY_NODES[i];
+        const nx = nodeX[i] * width;
+        const ny = nodeY[i] * height;
+        const severed = nodeSevered[i] === 1;
+        const activeStandby = severedNodeIdx >= 0 && (i === 1 || i === 3);
+
+        ctx.font = '600 9.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = severed ? '#f87171' : activeStandby ? '#fde047' : i === 0 || i === 2 ? '#e2e8f0' : '#94a3b8';
+        ctx.globalAlpha = severed || activeStandby ? 0.94 : 0.74;
+        ctx.fillText(severed ? 'FIBER CUT' : spec.label, nx, ny - 16);
+
+        if (width >= 960 && spec.sub) {
+          ctx.font = '600 8px "JetBrains Mono", monospace';
+          ctx.fillStyle = severed ? '#ef4444' : activeStandby ? '#f59e0b' : '#67e8f9';
+          ctx.globalAlpha = severed || activeStandby ? 0.88 : 0.54;
+          ctx.fillText(activeStandby ? 'FAILOVER ACTIVE' : spec.sub, nx, ny + 23);
+        }
+      }
+    }
+
+    ctx.globalAlpha = 1;
   }
 
   function shouldAnimate() {
@@ -1103,27 +1390,28 @@ function initNeuroCanvas(audioApi) {
     }
     for (let i = 0; i < NODE_COUNT; i++) nodeSevered[i] = 0;
 
-    // Select a prominent mid-right hub node so the shockwave and golden arterial bypass are unmistakable
-    const hubIdx = 10 + Math.floor(neuroSecureRandom() * 10);
+    // Alternate / select between primary WAN-A optical uplink (0) and primary CORE-01 BGP router (2)
+    const hubIdx = faultCycle++ % 2 === 0 ? 0 : 2;
     severedNodeIdx = hubIdx;
     nodeSevered[hubIdx] = 1;
     shockwaveOriginX = nodeX[hubIdx];
     shockwaveOriginY = nodeY[hubIdx];
     shockwaveProgress = 0.14;
 
-    let excited = 0;
-    for (let e = 0; e < edgeFrom.length && excited < 8; e++) {
-      if (edgeFrom[e] === hubIdx && !nodeSevered[edgeTo[e]]) {
-        fireNode(edgeTo[e], true);
-        excited++;
-      } else if (edgeTo[e] === hubIdx && !nodeSevered[edgeFrom[e]]) {
-        fireNode(edgeFrom[e], true);
-        excited++;
+    // Clear in-flight primary spikes and immediately burst golden BGP/VRRP failover telemetry via WAN-B -> CORE-02
+    for (let s = 0; s < MAX_SPIKES; s++) {
+      if (spikeActive[s] && isEdgeSevered(spikeEdge[s])) {
+        spikeActive[s] = 0;
       }
+    }
+    fireNode(1, true);
+    fireNode(3, true);
+    for (let v = 4; v <= 7; v++) {
+      fireNode(v, true);
     }
 
     if (readoutEl) {
-      readoutEl.textContent = `NODE-${String(hubIdx).padStart(2, '0')} SEVERED // SYNAPTIC REROUTE IN 14ms · 0 PACKETS DROPPED`;
+      readoutEl.textContent = `WAN-A FIBER CUT (NODE-${String(hubIdx).padStart(2, '0')}) // BGP/VRRP FAILOVER REROUTE IN 1.42s · 0 SESSIONS DROPPED`;
     }
     if (audioApi && typeof audioApi.playRerouteLock === 'function') {
       audioApi.playRerouteLock();
@@ -1136,7 +1424,8 @@ function initNeuroCanvas(audioApi) {
       shockwaveProgress = 0;
       faultTimerId = 0;
       if (readoutEl) {
-        readoutEl.textContent = 'SYNAPTIC MESH // HEALED · 28/28 ARTERIAL NODES ONLINE (99.992% SLA)';
+        readoutEl.textContent =
+          'DUAL-WAN TOPOLOGY // HEALED · PRIMARY FIBER RESTORED · 174/174 NODES ONLINE (99.992% SLA)';
       }
       if (prefersReduced || userPaused) {
         renderFrame();
@@ -1157,25 +1446,26 @@ function initNeuroCanvas(audioApi) {
   if (pauseBtn) {
     if (prefersReduced) {
       userPaused = true;
-      pauseBtn.textContent = '▶ Resume Mesh';
-      pauseBtn.setAttribute('aria-label', 'Resume neural network background animation');
-      pauseBtn.setAttribute('title', 'Resume neural network background animation');
+      pauseBtn.textContent = '▶ Resume Topology';
+      pauseBtn.setAttribute('aria-label', 'Resume Topology — Dual-WAN network background animation');
+      pauseBtn.setAttribute('title', 'Resume Topology — Dual-WAN network background animation');
     }
     pauseBtn.addEventListener('click', () => {
       userPaused = !userPaused;
       if (userPaused) {
-        pauseBtn.textContent = '▶ Resume Mesh';
-        pauseBtn.setAttribute('aria-label', 'Resume neural network background animation');
-        pauseBtn.setAttribute('title', 'Resume neural network background animation');
+        pauseBtn.textContent = '▶ Resume Topology';
+        pauseBtn.setAttribute('aria-label', 'Resume Topology — Dual-WAN network background animation');
+        pauseBtn.setAttribute('title', 'Resume Topology — Dual-WAN network background animation');
         if (readoutEl) {
-          readoutEl.textContent = 'SYNAPTIC MESH // PAUSED BY OPERATOR';
+          readoutEl.textContent = 'DUAL-WAN TOPOLOGY // PAUSED BY OPERATOR';
         }
       } else {
-        pauseBtn.textContent = '⏸ Pause Mesh';
-        pauseBtn.setAttribute('aria-label', 'Pause neural network background animation');
-        pauseBtn.setAttribute('title', 'Pause neural network background animation');
+        pauseBtn.textContent = '⏸ Pause Topology';
+        pauseBtn.setAttribute('aria-label', 'Pause Topology — Dual-WAN network background animation');
+        pauseBtn.setAttribute('title', 'Pause Topology — Dual-WAN network background animation');
         if (readoutEl) {
-          readoutEl.textContent = 'SYNAPTIC MESH // 28 CORTICAL NODES · HDR LIGHT-TRANSPORT ACTIVE';
+          readoutEl.textContent =
+            'DUAL-WAN TOPOLOGY // AS65101 · BFD 150ms HEARTBEAT & 802.1Q VLAN ROUTING ACTIVE';
         }
       }
       syncLoop();

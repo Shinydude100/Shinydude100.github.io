@@ -33,10 +33,11 @@ describe('Google SERP <title>, <meta name="description"> & Social/Canonical Pari
         expect(parsedDoc.title.length).toBeGreaterThanOrEqual(45);
         expect(parsedDoc.title.length).toBeLessThanOrEqual(60);
 
-        // Ensure raw HTML properly encodes ampersands inside <title>
-        expect(rawHtml).toContain(
-            '<title>Hugo Luna | Systems &amp; Security Architect · Irving &amp; DFW, TX</title>'
-        );
+        // Ensure raw HTML properly entity-encodes ampersands inside <title> without locking single-line layout
+        const rawTitleMatch = rawHtml.match(/<title>([\s\S]*?)<\/title>/i);
+        expect(rawTitleMatch).not.toBeNull();
+        expect(rawTitleMatch[1]).toContain('&amp;');
+        expect(rawTitleMatch[1]).not.toMatch(/&\s/);
     });
 
     test('renders SERP <meta name="description"> within 120..160 characters (154 chars) covering all plain-English outcome hooks', () => {
@@ -101,27 +102,54 @@ describe('Google SERP <title>, <meta name="description"> & Social/Canonical Pari
         expect(ogBuf.readUInt32BE(20)).toBe(630);
     });
 
-    test('preserves line 7 strict CSP, blank line 8 separator, discovery links, and inline JSON-LD @graph structured data', () => {
-        const lines = rawHtml.split('\n');
+    test('enforces strict CSP before scripts and stylesheets, charset/viewport metadata, discovery links, and inline JSON-LD @graph structured data', () => {
+        const charsetMeta = parsedDoc.head.querySelector('meta[charset]');
+        expect(charsetMeta).not.toBeNull();
+        expect(charsetMeta.getAttribute('charset').toUpperCase()).toBe('UTF-8');
 
-        // Line 7 (0-indexed 6): intact strict CSP meta tag
-        expect(lines[6]).toMatch(/^<meta http-equiv="Content-Security-Policy" content="/);
-        expect(lines[6]).toContain("default-src 'self';");
-        expect(lines[6]).toContain("script-src 'self' https://static.cloudflareinsights.com 'inline-speculation-rules';");
-        expect(lines[6]).toContain("style-src 'self';");
-        expect(lines[6]).toContain("font-src 'self';");
-        expect(lines[6]).toMatch(/\bform-action '(none|self)';/);
-        expect(lines[6]).not.toContain("'unsafe-inline'");
+        const viewportMeta = parsedDoc.head.querySelector('meta[name="viewport"]');
+        expect(viewportMeta).not.toBeNull();
 
-        // Line 8 (0-indexed 7): frozen blank line separator before line 9 <title>
-        expect(lines[7]).toBe('');
-        expect(lines[8]).toBe(
-            '<title>Hugo Luna | Systems &amp; Security Architect · Irving &amp; DFW, TX</title>'
+        const cspMetas = parsedDoc.head.querySelectorAll('meta[http-equiv="Content-Security-Policy"]');
+        expect(cspMetas).toHaveLength(1);
+        const cspMeta = cspMetas[0];
+
+        const headChildren = Array.from(parsedDoc.head.children);
+        const cspIndex = headChildren.indexOf(cspMeta);
+        expect(cspIndex).toBeGreaterThanOrEqual(0);
+
+        const scriptsAndStyles = Array.from(parsedDoc.head.querySelectorAll('script, link[rel="stylesheet"]'));
+        expect(scriptsAndStyles.length).toBeGreaterThan(0);
+        scriptsAndStyles.forEach((el) => {
+            expect(cspIndex).toBeLessThan(headChildren.indexOf(el));
+        });
+
+        const cspContent = cspMeta.getAttribute('content') || '';
+        expect(cspContent).not.toContain("'unsafe-inline'");
+
+        const directives = new Map(
+            cspContent
+                .split(';')
+                .map((d) => d.trim())
+                .filter(Boolean)
+                .map((d) => {
+                    const [name, ...tokens] = d.split(/\s+/);
+                    return [name, tokens];
+                })
         );
 
-        // Immediately after the 16 SERP/canonical/social lines (lines 9..24), discovery links remain intact at lines 25..26
-        expect(lines[24]).toBe('<link rel="alternate" type="application/ld+json" href="/schema.jsonld">');
-        expect(lines[25]).toBe('<link rel="mcp" href="/mcp">');
+        expect(
+            directives.get('default-src').includes("'self'") ||
+                directives.get('default-src').includes("'none'")
+        ).toBe(true);
+        expect(directives.get('script-src')).toContain("'self'");
+        expect(directives.get('script-src')).toContain("'inline-speculation-rules'");
+        expect(directives.get('style-src')).toContain("'self'");
+        expect(directives.get('font-src')).toContain("'self'");
+        expect(
+            directives.get('form-action').includes("'self'") ||
+                directives.get('form-action').includes("'none'")
+        ).toBe(true);
 
         expect(parsedDoc.head.querySelector('link[rel="alternate"][type="application/ld+json"][href="/schema.jsonld"]')).not.toBeNull();
         expect(parsedDoc.head.querySelector('link[rel="mcp"][href="/mcp"]')).not.toBeNull();

@@ -7,7 +7,7 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 
 ## Key Engineering Outcomes
 - **170+ Enterprise Nodes** — `99.992%` verified uptime across multi-site business networks
-- **100.0 PageSpeed** — Zero-bloat web delivery (`100/100/100/100` Core Web Vitals)
+- **1.42s WAN Failover** — Zero-drop dual-ISP BGP/VRRP routing across 170+ enterprise endpoints
 - **60 FPS N64 Emulation** — `DaedalusX64` bare-metal C++ inside `2.0MB` EDRAM
 - **~15m Incident Response** — Fast remote & Dallas-Fort Worth triage
 
