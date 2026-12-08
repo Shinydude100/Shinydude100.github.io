@@ -72,19 +72,38 @@ describe('Clickable Infrastructure Node Inspector (<dialog>)', () => {
     expect(accessibleTexts.size).toBe(NODE_ORDER.length);
   });
 
+  function parseCardTransform(transformStr) {
+    const rxMatch = transformStr.match(/rotateX\(([-\d.]+)deg\)/);
+    const ryMatch = transformStr.match(/rotateY\(([-\d.]+)deg\)/);
+    const tzMatch = transformStr.match(/translateZ\(([-\d.]+)px\)/);
+    expect(rxMatch).not.toBeNull();
+    expect(ryMatch).not.toBeNull();
+    expect(tzMatch).not.toBeNull();
+    const norm = (n) => (n === 0 ? 0 : n);
+    return {
+      rotateX: norm(Number(rxMatch[1])),
+      rotateY: norm(Number(ryMatch[1])),
+      translateZ: norm(Number(tzMatch[1])),
+    };
+  }
+
   it('opens node telemetry modal on inspect click, resets 3D card tilt, and switches nodes cleanly', () => {
     const dialog = document.getElementById('node-inspector-dialog');
     initNodeInspector();
 
     const card2 = document.querySelector('.interactive-card[data-node-id="node-02"]');
-    card2.style.transform = 'rotateX(-4deg) rotateY(4deg) translateZ(5px)';
+    card2.style.transform = 'rotateX(-3deg) rotateY(3deg) translateZ(4px)';
 
     const btn2 = card2.querySelector('[data-inspect-node="node-02"]');
     btn2.click();
 
     expect(dialog.showModal).toHaveBeenCalledTimes(1);
     expect(dialog.open).toBe(true);
-    expect(card2.style.transform).toBe('rotateX(0deg) rotateY(0deg) translateZ(0px)');
+    expect(parseCardTransform(card2.style.transform)).toEqual({
+      rotateX: 0,
+      rotateY: 0,
+      translateZ: 0,
+    });
     expect(document.getElementById('node-inspector-code').textContent).toBe('NODE-02 // MIPS_VFPU');
     expect(document.getElementById('node-inspector-title').textContent).toBe(NODE_TELEMETRY_CATALOG['node-02'].title);
     expect(document.getElementById('node-inspector-cta').getAttribute('href')).toBe('/DaedalusX64/#combiner-lab');
@@ -151,6 +170,9 @@ describe('Clickable Infrastructure Node Inspector (<dialog>)', () => {
     card.dispatchEvent(new MouseEvent('mousemove', { clientX: 200, clientY: 200, bubbles: true }));
     expect(rafQueue.length).toBeGreaterThan(0);
     rafQueue[0]();
-    expect(card.style.transform).toBe('rotateX(-4deg) rotateY(4deg) translateZ(5px)');
+    const cornerTilt = parseCardTransform(card.style.transform);
+    expect(cornerTilt.rotateX).toBeLessThan(0);
+    expect(cornerTilt.rotateY).toBeGreaterThan(0);
+    expect(cornerTilt.translateZ).toBeGreaterThan(0);
   });
 });

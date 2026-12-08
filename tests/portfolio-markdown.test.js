@@ -32,7 +32,7 @@ describe('Markdown Content Negotiation (portfolio.md) & Post-PR #102 README Sync
         it('includes all 4 Hero KPIs matching index.html verbatim', () => {
             expect(portfolioMd).toContain('170+ Enterprise Nodes');
             expect(portfolioMd).toContain('99.992%');
-            expect(portfolioMd).toContain('100.0 PageSpeed');
+            expect(portfolioMd).toContain('1.42s WAN Failover');
             expect(portfolioMd).toContain('60 FPS N64 Emulation');
             expect(portfolioMd).toContain('~15m Incident Response');
         });

@@ -71,28 +71,67 @@ describe('PR #2 — Inline B2B Contact Form (toolname="contactForm") & Worker /a
     jest.useRealTimers();
   });
 
-  describe('HTML, CSP Line-Separation Contract & CSS Architecture', () => {
-    it('updates ONLY line 7 CSP form-action to self while keeping line 8 blank and lines 9-79 untouched', () => {
+  describe('HTML, CSP Head-Ordering Contract & CSS Architecture', () => {
+    it('enforces strict CSP before all scripts and stylesheets and preserves SEO, canonical, and MCP discovery tags', () => {
       const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-      const lines = html.split('\n');
+      const doc = new DOMParser().parseFromString(html, 'text/html');
 
-      // Line 7 (index 6): strict CSP with form-action 'self'
-      expect(lines[6]).toContain('<meta http-equiv="Content-Security-Policy"');
-      expect(lines[6]).toContain("form-action 'self';");
-      expect(lines[6]).not.toContain("form-action 'none'");
-      expect(lines[6]).toContain("script-src 'self'");
-      expect(lines[6]).toContain("style-src 'self';");
-      expect(lines[6]).not.toContain("'unsafe-inline'");
+      // Single CSP meta tag in <head>, positioned before every <script> and <link rel="stylesheet">
+      const cspMetas = doc.head.querySelectorAll('meta[http-equiv="Content-Security-Policy"]');
+      expect(cspMetas).toHaveLength(1);
+      const cspMeta = cspMetas[0];
 
-      // Line 8 (index 7): frozen blank separator line for zero-conflict merge with PR #3
-      expect(lines[7]).toBe('');
+      const headChildren = Array.from(doc.head.children);
+      const cspIndex = headChildren.indexOf(cspMeta);
+      expect(cspIndex).toBeGreaterThanOrEqual(0);
 
-      // Lines 9-26 (indices 8-25): preserved SERP SEO, canonical, OG/Twitter preview card & MCP discovery tags
-      expect(lines[8]).toBe('<title>Hugo Luna | Systems &amp; Security Architect · Irving &amp; DFW, TX</title>');
-      expect(lines[9]).toBe('<meta name="description" content="Eliminate network downtime and hardware bottlenecks. Zero-downtime business networks, 24h stress-tested custom workstations, and Irving/DFW IT consulting.">');
-      expect(lines[10]).toBe('<link rel="canonical" href="https://daca.me/">');
-      expect(lines[24]).toBe('<link rel="alternate" type="application/ld+json" href="/schema.jsonld">');
-      expect(lines[25]).toBe('<link rel="mcp" href="/mcp">');
+      const scriptsAndStyles = Array.from(doc.head.querySelectorAll('script, link[rel="stylesheet"]'));
+      expect(scriptsAndStyles.length).toBeGreaterThan(0);
+      scriptsAndStyles.forEach((el) => {
+        expect(cspIndex).toBeLessThan(headChildren.indexOf(el));
+      });
+
+      // Semantic CSP directive validation
+      const cspContent = cspMeta.getAttribute('content') || '';
+      expect(cspContent).not.toContain("'unsafe-inline'");
+      expect(cspContent).not.toContain("form-action 'none'");
+
+      const directives = new Map(
+        cspContent
+          .split(';')
+          .map((d) => d.trim())
+          .filter(Boolean)
+          .map((d) => {
+            const [name, ...tokens] = d.split(/\s+/);
+            return [name, tokens];
+          })
+      );
+
+      expect(directives.has('default-src')).toBe(true);
+      expect(
+        directives.get('default-src').includes("'self'") ||
+          directives.get('default-src').includes("'none'")
+      ).toBe(true);
+      expect(directives.get('script-src')).toContain("'self'");
+      expect(directives.get('style-src')).toContain("'self'");
+      expect(directives.get('form-action')).toContain("'self'");
+      expect(directives.get('form-action')).not.toContain("'none'");
+
+      // Semantic DOM checks for SERP SEO, canonical, and agentic discovery links
+      expect(doc.head.querySelectorAll('title')).toHaveLength(1);
+      expect(doc.title).toBe('Hugo Luna | Systems & Security Architect · Irving & DFW, TX');
+
+      const descMeta = doc.head.querySelector('meta[name="description"]');
+      expect(descMeta).not.toBeNull();
+      expect(descMeta.getAttribute('content')).toBe(
+        'Eliminate network downtime and hardware bottlenecks. Zero-downtime business networks, 24h stress-tested custom workstations, and Irving/DFW IT consulting.'
+      );
+
+      expect(doc.head.querySelector('link[rel="canonical"][href="https://daca.me/"]')).not.toBeNull();
+      expect(
+        doc.head.querySelector('link[rel="alternate"][type="application/ld+json"][href="/schema.jsonld"]')
+      ).not.toBeNull();
+      expect(doc.head.querySelector('link[rel="mcp"][href="/mcp"]')).not.toBeNull();
 
       // Zero inline styles or inline event handlers
       expect(html).not.toMatch(/<style\b/i);

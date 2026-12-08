@@ -43,6 +43,16 @@ describe('DaedalusX64 cross-route header, mobile menu focus restore, View Transi
     expect(doc.querySelectorAll('.hero-solutions-panel, .dispatch-hud, .hud-status-bar')).toHaveLength(1);
   });
 
+  it('test_hud_status_bar_displays_psp_hardware_budget_without_agent_rating', () => {
+    const hudBar = doc.querySelector('.hud-status-bar');
+    expect(hudBar).not.toBeNull();
+    const hudText = hudBar.textContent.replace(/\s+/g, ' ').trim();
+    expect(hudText).toContain('CPU / VRAM Budget');
+    expect(hudText).toContain('333 MHz · 2MB eDRAM');
+    expect(hudText).not.toContain('Agent Rating');
+    expect(hudText).not.toContain('Level 5');
+  });
+
   it('test_semantic_header_logo_portfolio_link_and_cross_route_targets_exist', () => {
     const header = doc.getElementById('site-header');
     expect(header).not.toBeNull();

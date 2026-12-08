@@ -21,10 +21,10 @@ test.describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle E2E', () =
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
 
-    // 1. Hero HDR Light-Transport & Shockwave Fault Injection
+    // 1. Hero 4-Tier Dual-WAN Light-Transport & BGP/VRRP Failover Fiber Cut
     await expect(page.locator('#neuro-synapse-canvas')).toBeVisible();
     await page.locator('#neuro-fault-btn').click();
-    await expect(page.locator('#neuro-readout')).toContainText('SYNAPTIC REROUTE IN 14ms');
+    await expect(page.locator('#neuro-readout')).toContainText('BGP/VRRP FAILOVER REROUTE IN 1.42s');
 
     // 2. Interactive "Nine Orders of Magnitude" Zoom Scrubber (#scale-instrument)
     const scrubber = page.locator('#scale-scrubber');

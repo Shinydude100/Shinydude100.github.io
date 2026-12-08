@@ -160,9 +160,10 @@ describe('N64 RDP -> Sony PSP GU Color Combiner Playground', () => {
       }));
 
       const html = fs.readFileSync(path.join(__dirname, '../DaedalusX64/index.html'), 'utf8');
-      const labMatch = html.match(/<article class="exhibit-card combiner-lab-card"[\s\S]*?<\/article>/);
-      expect(labMatch).not.toBeNull();
-      document.body.innerHTML = labMatch[0];
+      const parsedDoc = new DOMParser().parseFromString(html, 'text/html');
+      const labArticle = parsedDoc.getElementById('combiner-lab');
+      expect(labArticle).not.toBeNull();
+      document.body.replaceChildren(labArticle);
 
       const api = initCombinerPlayground();
       expect(api).not.toBeNull();
