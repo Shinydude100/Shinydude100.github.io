@@ -210,6 +210,154 @@
                         <button type="button" class="lab-preset-btn" data-combiner-preset="ssb_bomb" aria-pressed="false">04 // SSB Bomb Pulse</button>
                     </div>
 
+                    <!-- LIVE 2-CYCLE N64 RDP -> SONY PSP GU HARDWARE SIGNAL-FLOW SCHEMATIC -->
+                    <div class="lab-signal-schematic" id="lab-signal-schematic" data-parity-state="approx" aria-hidden="true">
+                        <div class="lab-schematic-bar">
+                            <span class="lab-schematic-title">
+                                <span class="lab-schematic-pip"></span>
+                                SILICON SIGNAL BUS // 2-CYCLE N64 RDP → SONY PSP GU TRANSLATION
+                            </span>
+                            <span class="lab-schematic-mode" id="lab-schematic-mode">2-CYCLE ACTIVE · GU_TFX_BLEND</span>
+                        </div>
+                        <svg class="lab-schematic-svg" viewBox="0 0 920 214" role="presentation" focusable="false" aria-hidden="true">
+                            <rect x="2" y="2" width="916" height="210" rx="10" class="schem-die-plate"/>
+
+                            <!-- Signal Buses -->
+                            <path d="M184 56 H200 V68 H216 M184 84 H204 V80 H216 M184 112 H216 M184 140 H204 V120 H216 M184 168 H200 V136 H216" class="schem-trace schem-trace--active"/>
+                            <path d="M422 106 H456" id="lab-svg-c1-feed" class="schem-trace schem-trace--combined is-active"/>
+                            <rect x="425" y="96" width="28" height="18" rx="3" class="schem-bus-pill"/>
+                            <text x="439" y="108" text-anchor="middle" class="schem-bus-text">CMB</text>
+
+                            <path d="M422 172 H439 V201 H679 V172 H696" id="lab-svg-bypass-bus" class="schem-trace schem-trace--bypass"/>
+
+                            <path d="M662 106 H696" class="schem-trace schem-trace--hle is-active"/>
+                            <rect x="665" y="96" width="28" height="18" rx="3" class="schem-bus-pill schem-bus-pill--hle"/>
+                            <text x="679" y="108" text-anchor="middle" class="schem-bus-text schem-bus-text--hle">HLE</text>
+
+                            <!-- Stage 1: RDP Register File -->
+                            <g class="schem-stage">
+                                <rect x="16" y="14" width="168" height="186" rx="7" class="schem-stage-box"/>
+                                <text x="26" y="31" class="schem-stage-heading">01 // RDP REGISTERS</text>
+
+                                <g class="schem-reg-node is-active" data-reg-node="Texel0">
+                                    <rect x="24" y="40" width="152" height="25" rx="4" class="schem-reg-chip"/>
+                                    <rect x="30" y="46" width="13" height="13" rx="2.5" class="schem-swatch schem-swatch--tex0"/>
+                                    <text x="49" y="56" class="schem-reg-name">Texel0</text>
+                                    <text x="169" y="56" text-anchor="end" id="lab-svg-sprite-tag" class="schem-reg-meta">KOKIRI</text>
+                                </g>
+
+                                <g class="schem-reg-node is-active" data-reg-node="Primitive">
+                                    <rect x="24" y="70" width="152" height="25" rx="4" class="schem-reg-chip"/>
+                                    <rect x="30" y="76" width="13" height="13" rx="2.5" class="schem-swatch schem-swatch--prim"/>
+                                    <text x="49" y="86" class="schem-reg-name">PrimColour</text>
+                                    <text x="169" y="86" text-anchor="end" id="lab-svg-prim-a" class="schem-reg-meta">A:1.00</text>
+                                </g>
+
+                                <g class="schem-reg-node is-active" data-reg-node="Env">
+                                    <rect x="24" y="100" width="152" height="25" rx="4" class="schem-reg-chip"/>
+                                    <rect x="30" y="106" width="13" height="13" rx="2.5" class="schem-swatch schem-swatch--env"/>
+                                    <text x="49" y="116" class="schem-reg-name">EnvColour</text>
+                                    <text x="169" y="116" text-anchor="end" id="lab-svg-env-a" class="schem-reg-meta">A:0.85</text>
+                                </g>
+
+                                <g class="schem-reg-node" data-reg-node="Shade">
+                                    <rect x="24" y="130" width="152" height="25" rx="4" class="schem-reg-chip"/>
+                                    <rect x="30" y="136" width="13" height="13" rx="2.5" class="schem-swatch schem-swatch--shade"/>
+                                    <text x="49" y="146" class="schem-reg-name">Shade</text>
+                                    <text x="169" y="146" text-anchor="end" class="schem-reg-meta">GOURAUD</text>
+                                </g>
+
+                                <g class="schem-reg-node is-active" data-reg-node="PrimLODFrac">
+                                    <rect x="24" y="160" width="152" height="25" rx="4" class="schem-reg-chip"/>
+                                    <rect x="30" y="166" width="13" height="13" rx="2.5" class="schem-swatch schem-swatch--lod"/>
+                                    <text x="49" y="176" class="schem-reg-name">PrimLOD</text>
+                                    <text x="169" y="176" text-anchor="end" id="lab-svg-lod-val" class="schem-reg-meta">0.35</text>
+                                </g>
+                            </g>
+
+                            <!-- Stage 2: N64 RDP Cycle 0 -->
+                            <g class="schem-stage">
+                                <rect x="216" y="14" width="206" height="186" rx="7" class="schem-stage-box schem-stage-box--c0"/>
+                                <text x="226" y="31" class="schem-stage-heading">02 // CYCLE 0: (A - B) × C + D</text>
+
+                                <rect x="225" y="42" width="91" height="32" rx="4" class="schem-mux-slot"/>
+                                <text x="232" y="55" class="schem-mux-op">A</text>
+                                <text x="232" y="68" id="lab-svg-c0-a" class="schem-mux-val">Texel0</text>
+
+                                <rect x="322" y="42" width="91" height="32" rx="4" class="schem-mux-slot"/>
+                                <text x="329" y="55" class="schem-mux-op">− B</text>
+                                <text x="329" y="68" id="lab-svg-c0-b" class="schem-mux-val">Prim</text>
+
+                                <rect x="225" y="80" width="91" height="32" rx="4" class="schem-mux-slot"/>
+                                <text x="232" y="93" class="schem-mux-op">× C</text>
+                                <text x="232" y="106" id="lab-svg-c0-c" class="schem-mux-val">PrimLOD</text>
+
+                                <rect x="322" y="80" width="91" height="32" rx="4" class="schem-mux-slot"/>
+                                <text x="329" y="93" class="schem-mux-op">+ D</text>
+                                <text x="329" y="106" id="lab-svg-c0-d" class="schem-mux-val">Texel0</text>
+
+                                <rect x="225" y="120" width="188" height="28" rx="4" class="schem-alpha-bar"/>
+                                <text x="233" y="138" id="lab-svg-c0-alpha" class="schem-alpha-val">aA0: (0 - 0) × 0 + 1</text>
+
+                                <rect x="225" y="156" width="188" height="32" rx="4" class="schem-latch-box"/>
+                                <rect x="233" y="165" width="14" height="14" rx="3" class="schem-swatch schem-swatch--c0"/>
+                                <text x="253" y="176" class="schem-latch-label">COMBINED LATCH →</text>
+                            </g>
+
+                            <!-- Stage 3: N64 RDP Cycle 1 -->
+                            <g class="schem-stage schem-c1-group" id="lab-svg-c1-group">
+                                <rect x="456" y="14" width="206" height="186" rx="7" class="schem-stage-box schem-stage-box--c1"/>
+                                <text x="466" y="31" id="lab-svg-c1-title" class="schem-stage-heading">03 // CYCLE 1: (A - B) × C + D</text>
+
+                                <rect x="465" y="42" width="91" height="32" rx="4" class="schem-mux-slot"/>
+                                <text x="472" y="55" class="schem-mux-op">A</text>
+                                <text x="472" y="68" id="lab-svg-c1-a" class="schem-mux-val">Prim</text>
+
+                                <rect x="562" y="42" width="91" height="32" rx="4" class="schem-mux-slot"/>
+                                <text x="569" y="55" class="schem-mux-op">− B</text>
+                                <text x="569" y="68" id="lab-svg-c1-b" class="schem-mux-val">Env</text>
+
+                                <rect x="465" y="80" width="91" height="32" rx="4" class="schem-mux-slot"/>
+                                <text x="472" y="93" class="schem-mux-op">× C</text>
+                                <text x="472" y="106" id="lab-svg-c1-c" class="schem-mux-val">Combined</text>
+
+                                <rect x="562" y="80" width="91" height="32" rx="4" class="schem-mux-slot"/>
+                                <text x="569" y="93" class="schem-mux-op">+ D</text>
+                                <text x="569" y="106" id="lab-svg-c1-d" class="schem-mux-val">Env</text>
+
+                                <rect x="465" y="120" width="188" height="28" rx="4" class="schem-alpha-bar"/>
+                                <text x="473" y="138" id="lab-svg-c1-alpha" class="schem-alpha-val">aA1: (0 - 0) × 0 + 1</text>
+
+                                <rect x="465" y="156" width="188" height="32" rx="4" class="schem-latch-box schem-latch-box--n64"/>
+                                <rect x="473" y="165" width="14" height="14" rx="3" class="schem-swatch schem-swatch--n64"/>
+                                <text x="493" y="176" id="lab-svg-n64-out" class="schem-latch-label">RDP REF: 203, 213, 225</text>
+                            </g>
+
+                            <!-- Stage 4: Sony PSP GU Fixed-Function Unit -->
+                            <g class="schem-stage">
+                                <rect x="696" y="14" width="208" height="186" rx="7" class="schem-stage-box schem-stage-box--psp"/>
+                                <text x="706" y="31" class="schem-stage-heading schem-stage-heading--psp">04 // SONY PSP GU HLE</text>
+
+                                <rect x="705" y="42" width="190" height="33" rx="4" class="schem-gu-row"/>
+                                <rect x="712" y="51" width="14" height="14" rx="3" class="schem-swatch schem-swatch--cf"/>
+                                <text x="732" y="56" class="schem-gu-key">ColourAdjuster (Cf)</text>
+                                <text x="732" y="69" id="lab-svg-gu-cf" class="schem-gu-val">SetRGBA(EnvColour)</text>
+
+                                <rect x="705" y="81" width="190" height="33" rx="4" class="schem-gu-row"/>
+                                <rect x="712" y="90" width="14" height="14" rx="3" class="schem-swatch schem-swatch--cc"/>
+                                <text x="732" y="95" class="schem-gu-key">sceGuTexEnvColor (Cc)</text>
+                                <text x="732" y="108" id="lab-svg-gu-cc" class="schem-gu-val">details.PrimColour</text>
+
+                                <rect x="705" y="120" width="190" height="30" rx="4" class="schem-gu-row schem-gu-row--tfx"/>
+                                <text x="713" y="139" id="lab-svg-gu-tfx" class="schem-gu-func">GU_TFX_BLEND · TCC_RGBA</text>
+
+                                <rect x="705" y="156" width="190" height="32" rx="4" class="schem-latch-box schem-latch-box--parity"/>
+                                <rect x="713" y="165" width="14" height="14" rx="3" class="schem-swatch schem-swatch--psp"/>
+                                <text x="733" y="176" id="lab-svg-parity" class="schem-parity-val">PARITY: 92.4%</text>
+                            </g>
+                        </svg>
+                    </div>
+
                     <div class="combiner-grid">
                         <!-- LEFT COLUMN: RDP + REGISTER + PSP GU CONTROLS -->
                         <div class="lab-panel">
@@ -574,7 +722,7 @@
                             <h4>02 // Real-Time Shader Simulation &amp; Hardware Parity</h4>
 
                             <figure class="lab-viewport-figure">
-                                <div class="lab-canvas-stage">
+                                <div class="lab-canvas-stage" id="lab-canvas-stage">
                                     <div class="lab-canvas-card">
                                         <div class="lab-canvas-head">
                                             <span>N64 RDP (2-CYCLE)</span>
@@ -582,6 +730,7 @@
                                         </div>
                                         <div class="lab-canvas-wrap">
                                             <canvas id="lab-canvas-n64" width="64" height="64" role="img" aria-label="Simulated N64 RDP two-cycle combiner reference render"></canvas>
+                                            <div class="lab-loupe-reticle" aria-hidden="true"></div>
                                         </div>
                                         <div class="lab-pixel-sample" id="lab-sample-n64">Center RGBA: 0, 0, 0, 255</div>
                                     </div>
@@ -593,6 +742,7 @@
                                         </div>
                                         <div class="lab-canvas-wrap">
                                             <canvas id="lab-canvas-psp" width="64" height="64" role="img" aria-label="Simulated Sony PSP GU fixed-function hardware translation render"></canvas>
+                                            <div class="lab-loupe-reticle" aria-hidden="true"></div>
                                         </div>
                                         <div class="lab-pixel-sample" id="lab-sample-psp">Center RGBA: 0, 0, 0, 255</div>
                                     </div>
@@ -604,12 +754,13 @@
                                         </div>
                                         <div class="lab-canvas-wrap">
                                             <canvas id="lab-canvas-diff" width="64" height="64" role="img" aria-label="Amplified RGB and alpha difference heatmap between N64 RDP and Sony PSP GU"></canvas>
+                                            <div class="lab-loupe-reticle" aria-hidden="true"></div>
                                         </div>
                                         <div class="lab-pixel-sample" id="lab-sample-diff">Max Δ: 0.0% · RMS: 0.0%</div>
                                     </div>
                                 </div>
                                 <figcaption class="lab-figcaption">
-                                    Side-by-side 64×64 N64 texel rasterization comparing exact 2-cycle RDP combiner math against Sony PSP GU hardware blend functions. Magenta regions in the Δ heatmap show RGB divergence; cyan tint indicates alpha channel mismatch.
+                                    Side-by-side 64×64 N64 texel rasterization comparing exact 2-cycle RDP combiner math against Sony PSP GU hardware blend functions. Hover or move across any aperture to inspect exact <code>(u,v)</code> texel RGBA values; magenta regions in Δ show RGB divergence and cyan indicates alpha mismatch.
                                 </figcaption>
                             </figure>
 

@@ -781,27 +781,27 @@ A one-click Windows recovery script that automatically diagnoses blue-screen cra
 
 <!-- 6-Stage Execution Pipeline -->
 <div class="pipeline-stages" aria-label="Six-Stage Remediation Pipeline">
-<div class="pipe-step">
+<div class="pipe-step is-active-stage" data-pipe-stage="1">
 <span class="pipe-step-num">STAGE 01</span>
 <span class="pipe-step-name">BugCheck Log Parse</span>
 </div>
-<div class="pipe-step">
+<div class="pipe-step" data-pipe-stage="2">
 <span class="pipe-step-num">STAGE 02</span>
 <span class="pipe-step-name">DISM Image Restore</span>
 </div>
-<div class="pipe-step">
+<div class="pipe-step" data-pipe-stage="3">
 <span class="pipe-step-num">STAGE 03</span>
 <span class="pipe-step-name">SFC WinSxS Verify</span>
 </div>
-<div class="pipe-step">
+<div class="pipe-step" data-pipe-stage="4">
 <span class="pipe-step-num">STAGE 04</span>
 <span class="pipe-step-name">PageFile Zero-Flush</span>
 </div>
-<div class="pipe-step">
+<div class="pipe-step" data-pipe-stage="5">
 <span class="pipe-step-num">STAGE 05</span>
 <span class="pipe-step-name">Minidump Extraction</span>
 </div>
-<div class="pipe-step">
+<div class="pipe-step" data-pipe-stage="6">
 <span class="pipe-step-num">STAGE 06</span>
 <span class="pipe-step-name">WMDT Pre-OS Test</span>
 </div>
@@ -955,28 +955,40 @@ Verify how this platform runs in production right now—test live Cloudflare Edg
 <span class="topo-node-name">01. CF_ANYCAST_EDGE [<span data-telemetry="colo">DFW</span>]</span>
 <span class="topo-node-desc">TLSv1.3 0-RTT Termination &amp; DDoS Mitigation</span>
 </div>
+<div class="topo-node-right">
+<span class="topo-signal-meter" aria-hidden="true"><span class="topo-signal-fill"></span></span>
 <span class="topo-node-stat telemetry-latency">12ms</span>
+</div>
 </div>
 <div class="topo-node" data-topo-node="1">
 <div class="topo-node-left">
 <span class="topo-node-name">02. DACA_MCP_WORKER_BUS</span>
 <span class="topo-node-desc">JSON-RPC 2.0 Agentic Discovery &amp; D1 Dispatch</span>
 </div>
+<div class="topo-node-right">
+<span class="topo-signal-meter" aria-hidden="true"><span class="topo-signal-fill"></span></span>
 <span class="topo-node-stat">200 OK</span>
+</div>
 </div>
 <div class="topo-node" data-topo-node="2">
 <div class="topo-node-left">
 <span class="topo-node-name">03. ENTERPRISE_FLEET_MESH</span>
 <span class="topo-node-desc">170+ Hardened Nodes · Zero-Trust VLAN Segmentation</span>
 </div>
+<div class="topo-node-right">
+<span class="topo-signal-meter" aria-hidden="true"><span class="topo-signal-fill"></span></span>
 <span class="topo-node-stat">99.992%</span>
+</div>
 </div>
 <div class="topo-node" data-topo-node="3">
 <div class="topo-node-left">
 <span class="topo-node-name">04. BARE_METAL_WORKSTATIONS</span>
 <span class="topo-node-desc">ECC Memory · NVMe RAID · Custom Thermal Profiles</span>
 </div>
+<div class="topo-node-right">
+<span class="topo-signal-meter" aria-hidden="true"><span class="topo-signal-fill"></span></span>
 <span class="topo-node-stat">ONLINE</span>
+</div>
 </div>
 </div>
 <div class="hud-action-row">

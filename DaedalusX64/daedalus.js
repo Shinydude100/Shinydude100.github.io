@@ -542,10 +542,18 @@ function updateComparisonSlider(id, val) {
   const patchedLayer = document.getElementById(`layer-patched-${id}`);
   const divider = document.getElementById(`divider-${id}`);
   const readout = document.getElementById(`readout-${id}`);
+  const sliderBox = document.getElementById(`slider-${id}`);
 
   if (patchedLayer && divider) {
     patchedLayer.style.clipPath = `inset(0 0 0 ${numericVal}%)`;
     divider.style.left = `${numericVal}%`;
+  }
+
+  const hwFrame = (sliderBox && typeof sliderBox.closest === 'function' && sliderBox.closest('.psp-hardware-frame'))
+    || (patchedLayer && typeof patchedLayer.closest === 'function' && patchedLayer.closest('.psp-hardware-frame'));
+  if (hwFrame) {
+    hwFrame.style.setProperty('--split-pct', `${numericVal}%`);
+    hwFrame.style.setProperty('--split-ratio', (numericVal / 100).toFixed(3));
   }
 
   if (readout) {
@@ -569,6 +577,34 @@ function setComparisonPreset(id, val) {
     input.value = String(val);
     updateComparisonSlider(id, val);
   }
+}
+
+const SHORT_MUX_LABELS = {
+  Texel0: 'Texel0',
+  Texel1: 'Texel1',
+  Primitive: 'Prim',
+  Env: 'Env',
+  Shade: 'Shade',
+  PrimLODFrac: 'PrimLOD',
+  EnvAlpha: 'Env.A',
+  Texel0Alpha: 'Tex0.A',
+  Combined: 'Combined',
+  1: '1.0',
+  0: '0.0',
+};
+
+const SPRITE_SHORT_TAGS = {
+  kokiri: 'KOKIRI',
+  cucco: 'CUCCO',
+  alpha_fairy: 'FAIRY_A',
+  ssb_bomb: 'BOMB',
+};
+
+function rgbNormToCss(rgbArr) {
+  const r = Math.round(clamp01(rgbArr[0]) * 255);
+  const g = Math.round(clamp01(rgbArr[1]) * 255);
+  const b = Math.round(clamp01(rgbArr[2]) * 255);
+  return `rgb(${r}, ${g}, ${b})`;
 }
 
 function initCombinerPlayground() {
@@ -599,12 +635,40 @@ function initCombinerPlayground() {
   const envAlphaValEl = document.getElementById('lab-env-alpha-val');
   const primAlphaValEl = document.getElementById('lab-prim-alpha-val');
 
+  const canvasStageEl = document.getElementById('lab-canvas-stage');
   const n64Canvas = document.getElementById('lab-canvas-n64');
   const pspCanvas = document.getElementById('lab-canvas-psp');
   const diffCanvas = document.getElementById('lab-canvas-diff');
   const sampleN64El = document.getElementById('lab-sample-n64');
   const samplePspEl = document.getElementById('lab-sample-psp');
   const sampleDiffEl = document.getElementById('lab-sample-diff');
+
+  const schematicEl = document.getElementById('lab-signal-schematic');
+  const schematicModeEl = document.getElementById('lab-schematic-mode');
+  const regNodeEls = Array.from(labRoot.querySelectorAll('[data-reg-node]'));
+  const svgSpriteTagEl = document.getElementById('lab-svg-sprite-tag');
+  const svgPrimAEl = document.getElementById('lab-svg-prim-a');
+  const svgEnvAEl = document.getElementById('lab-svg-env-a');
+  const svgLodValEl = document.getElementById('lab-svg-lod-val');
+  const svgC0AEl = document.getElementById('lab-svg-c0-a');
+  const svgC0BEl = document.getElementById('lab-svg-c0-b');
+  const svgC0CEl = document.getElementById('lab-svg-c0-c');
+  const svgC0DEl = document.getElementById('lab-svg-c0-d');
+  const svgC0AlphaEl = document.getElementById('lab-svg-c0-alpha');
+  const svgC1GroupEl = document.getElementById('lab-svg-c1-group');
+  const svgC1FeedEl = document.getElementById('lab-svg-c1-feed');
+  const svgBypassBusEl = document.getElementById('lab-svg-bypass-bus');
+  const svgC1TitleEl = document.getElementById('lab-svg-c1-title');
+  const svgC1AEl = document.getElementById('lab-svg-c1-a');
+  const svgC1BEl = document.getElementById('lab-svg-c1-b');
+  const svgC1CEl = document.getElementById('lab-svg-c1-c');
+  const svgC1DEl = document.getElementById('lab-svg-c1-d');
+  const svgC1AlphaEl = document.getElementById('lab-svg-c1-alpha');
+  const svgN64OutEl = document.getElementById('lab-svg-n64-out');
+  const svgGuCfEl = document.getElementById('lab-svg-gu-cf');
+  const svgGuCcEl = document.getElementById('lab-svg-gu-cc');
+  const svgGuTfxEl = document.getElementById('lab-svg-gu-tfx');
+  const svgParityEl = document.getElementById('lab-svg-parity');
 
   const parityBannerEl = document.getElementById('lab-parity-banner');
   const parityVerdictEl = document.getElementById('lab-parity-verdict');
@@ -621,6 +685,11 @@ function initCombinerPlayground() {
   const size = 64;
   let activePresetId = 'kokiri';
   let pulseRafId = 0;
+  let lastN64Pixels = new Uint8ClampedArray(size * size * 4);
+  let lastPspPixels = new Uint8ClampedArray(size * size * 4);
+  let lastCenterN64 = [0, 0, 0, 255];
+  let lastCenterPsp = [0, 0, 0, 255];
+  let activeLoupeCoord = null;
 
   function syncRangeVars(slider, readoutEl) {
     if (!slider) return;
@@ -724,6 +793,8 @@ function initCombinerPlayground() {
     const pspPixels = new Uint8ClampedArray(size * size * 4);
     const diffPixels = new Uint8ClampedArray(size * size * 4);
 
+    let centerTex0 = [0.5, 0.7, 0.9];
+    let centerC0 = [0, 0, 0];
     let centerN64 = [0, 0, 0, 255];
     let centerPsp = [0, 0, 0, 255];
     const centerCoord = Math.floor(size / 2);
@@ -773,11 +844,19 @@ function initCombinerPlayground() {
         diffPixels[idx + 3] = Math.round(clamp01(Math.max(rgbDiff, alphaDiff) + 0.15) * 255);
 
         if (x === centerCoord && y === centerCoord) {
+          centerTex0 = [tex.texel0[0], tex.texel0[1], tex.texel0[2]];
+          const c0Sample = evalRdpCycle(c0, { ...sampleCtx, combined: [0, 0, 0, 1] });
+          centerC0 = [c0Sample[0], c0Sample[1], c0Sample[2]];
           centerN64 = [n64Pixels[idx], n64Pixels[idx + 1], n64Pixels[idx + 2], n64Pixels[idx + 3]];
           centerPsp = [pspPixels[idx], pspPixels[idx + 1], pspPixels[idx + 2], pspPixels[idx + 3]];
         }
       }
     }
+
+    lastN64Pixels = n64Pixels;
+    lastPspPixels = pspPixels;
+    lastCenterN64 = centerN64;
+    lastCenterPsp = centerPsp;
 
     const drawToCanvas = (canvas, rgbaBytes) => {
       if (!canvas) return;
@@ -804,8 +883,7 @@ function initCombinerPlayground() {
     drawToCanvas(pspCanvas, pspPixels);
     drawToCanvas(diffCanvas, diffPixels);
 
-    if (sampleN64El) sampleN64El.textContent = `Center RGBA: ${centerN64.join(', ')}`;
-    if (samplePspEl) samplePspEl.textContent = `Center RGBA: ${centerPsp.join(', ')}`;
+    updateSampleReadouts();
 
     const metrics = comparePixelsMetrics(n64Pixels, pspPixels);
     if (sampleDiffEl) {
@@ -852,11 +930,132 @@ function initCombinerPlayground() {
       tblCcEl.textContent = ccMap[psp.texEnvSrc] || psp.texEnvSrc;
     }
 
+    updateSignalSchematic(state, metrics, parityState, centerTex0, centerC0, centerN64, centerPsp);
+
     if (cppOutputEl) {
       cppOutputEl.textContent = generateGuCpp(state);
     }
 
     return { state, metrics };
+  }
+
+  function updateSampleReadouts() {
+    if (activeLoupeCoord) {
+      const { u, v } = activeLoupeCoord;
+      const idx = (v * size + u) * 4;
+      if (sampleN64El) {
+        sampleN64El.textContent = `Texel (${u},${v}) RGBA: ${lastN64Pixels[idx]}, ${lastN64Pixels[idx + 1]}, ${lastN64Pixels[idx + 2]}, ${lastN64Pixels[idx + 3]}`;
+      }
+      if (samplePspEl) {
+        samplePspEl.textContent = `Texel (${u},${v}) RGBA: ${lastPspPixels[idx]}, ${lastPspPixels[idx + 1]}, ${lastPspPixels[idx + 2]}, ${lastPspPixels[idx + 3]}`;
+      }
+      return;
+    }
+    if (sampleN64El) sampleN64El.textContent = `Center RGBA: ${lastCenterN64.join(', ')}`;
+    if (samplePspEl) samplePspEl.textContent = `Center RGBA: ${lastCenterPsp.join(', ')}`;
+  }
+
+  function updateSignalSchematic(state, metrics, parityState, centerTex0, centerC0, centerN64, centerPsp) {
+    if (!schematicEl) return;
+    const { c0, c1, registers, psp } = state;
+
+    schematicEl.setAttribute('data-parity-state', parityState);
+    schematicEl.classList.toggle('is-first-cycle', Boolean(psp.firstCycle));
+
+    schematicEl.style.setProperty('--reg-tex0', rgbNormToCss(centerTex0));
+    schematicEl.style.setProperty('--reg-prim', rgbNormToCss(registers.primRgb));
+    schematicEl.style.setProperty('--reg-env', rgbNormToCss(registers.envRgb));
+    schematicEl.style.setProperty('--reg-shade', rgbNormToCss(registers.shadeRgb));
+    schematicEl.style.setProperty('--reg-c0', rgbNormToCss(centerC0));
+    schematicEl.style.setProperty('--out-n64', `rgb(${centerN64[0]}, ${centerN64[1]}, ${centerN64[2]})`);
+    schematicEl.style.setProperty('--out-psp', `rgb(${centerPsp[0]}, ${centerPsp[1]}, ${centerPsp[2]})`);
+
+    let cfColor = registers.shadeRgb;
+    if (psp.adjuster === 'set_rgba_env' || psp.adjuster === 'set_rgb_env') {
+      cfColor = registers.envRgb;
+    } else if (psp.adjuster === 'set_rgba_prim' || psp.adjuster === 'set_rgb_prim') {
+      cfColor = registers.primRgb;
+    }
+    let ccColor = [1, 1, 1];
+    if (psp.texEnvSrc === 'prim') ccColor = registers.primRgb;
+    else if (psp.texEnvSrc === 'env') ccColor = registers.envRgb;
+
+    schematicEl.style.setProperty('--reg-cf', rgbNormToCss(cfColor));
+    schematicEl.style.setProperty('--reg-cc', rgbNormToCss(ccColor));
+
+    const activeSources = new Set([c0.rgbA, c0.rgbB, c0.rgbC, c0.rgbD, c0.aA, c0.aB, c0.aC, c0.aD]);
+    if (!psp.firstCycle) {
+      [c1.rgbA, c1.rgbB, c1.rgbC, c1.rgbD, c1.aA, c1.aB, c1.aC, c1.aD].forEach((s) => activeSources.add(s));
+    }
+    if (activeSources.has('Texel0Alpha') || activeSources.has('Texel1')) activeSources.add('Texel0');
+    if (activeSources.has('EnvAlpha')) activeSources.add('Env');
+
+    regNodeEls.forEach((node) => {
+      const regName = node.getAttribute('data-reg-node');
+      node.classList.toggle('is-active', activeSources.has(regName));
+    });
+
+    const shortMux = (val) => SHORT_MUX_LABELS[val] || val;
+    if (svgSpriteTagEl) svgSpriteTagEl.textContent = SPRITE_SHORT_TAGS[state.sprite] || 'TEX0';
+    if (svgPrimAEl) svgPrimAEl.textContent = `A:${registers.primAlpha.toFixed(2)}`;
+    if (svgEnvAEl) svgEnvAEl.textContent = `A:${registers.envAlpha.toFixed(2)}`;
+    if (svgLodValEl) svgLodValEl.textContent = registers.primLodFrac.toFixed(2);
+
+    if (svgC0AEl) svgC0AEl.textContent = shortMux(c0.rgbA);
+    if (svgC0BEl) svgC0BEl.textContent = shortMux(c0.rgbB);
+    if (svgC0CEl) svgC0CEl.textContent = shortMux(c0.rgbC);
+    if (svgC0DEl) svgC0DEl.textContent = shortMux(c0.rgbD);
+    if (svgC0AlphaEl) {
+      svgC0AlphaEl.textContent = `aA0: (${shortMux(c0.aA)} - ${shortMux(c0.aB)}) × ${shortMux(c0.aC)} + ${shortMux(c0.aD)}`;
+    }
+
+    if (svgC1GroupEl) svgC1GroupEl.classList.toggle('is-bypassed', Boolean(psp.firstCycle));
+    if (svgC1FeedEl) svgC1FeedEl.classList.toggle('is-active', !psp.firstCycle);
+    if (svgBypassBusEl) svgBypassBusEl.classList.toggle('is-active', Boolean(psp.firstCycle));
+
+    if (svgC1TitleEl) {
+      svgC1TitleEl.textContent = psp.firstCycle
+        ? '03 // CYCLE 1 BYPASSED (1-CYCLE)'
+        : '03 // CYCLE 1: (A - B) × C + D';
+    }
+    if (svgC1AEl) svgC1AEl.textContent = shortMux(c1.rgbA);
+    if (svgC1BEl) svgC1BEl.textContent = shortMux(c1.rgbB);
+    if (svgC1CEl) svgC1CEl.textContent = shortMux(c1.rgbC);
+    if (svgC1DEl) svgC1DEl.textContent = shortMux(c1.rgbD);
+    if (svgC1AlphaEl) {
+      svgC1AlphaEl.textContent = psp.firstCycle
+        ? 'CHECK_FIRST_CYCLE -> C0 OUT'
+        : `aA1: (${shortMux(c1.aA)} - ${shortMux(c1.aB)}) × ${shortMux(c1.aC)} + ${shortMux(c1.aD)}`;
+    }
+    if (svgN64OutEl) {
+      svgN64OutEl.textContent = `RDP REF: ${centerN64[0]}, ${centerN64[1]}, ${centerN64[2]}`;
+    }
+
+    const cfShortMap = {
+      set_rgba_env: 'SetRGBA(EnvColour)',
+      set_rgb_env: 'SetRGB(EnvColour)',
+      set_rgba_prim: 'SetRGBA(PrimColour)',
+      set_rgb_prim: 'SetRGB(PrimColour)',
+      passthrough: 'Shade Passthrough',
+    };
+    const cfBase = cfShortMap[psp.adjuster] || psp.adjuster;
+    if (svgGuCfEl) svgGuCfEl.textContent = psp.setAOpaque ? `${cfBase} + AOpaque` : cfBase;
+
+    const ccShortMap = {
+      prim: 'details.PrimColour',
+      env: 'details.EnvColour',
+      none: '0xFFFFFFFF (Default)',
+    };
+    if (svgGuCcEl) svgGuCcEl.textContent = ccShortMap[psp.texEnvSrc] || psp.texEnvSrc;
+
+    const tccShort = psp.tcc === 'GU_TCC_RGB' ? 'TCC_RGB' : 'TCC_RGBA';
+    if (svgGuTfxEl) svgGuTfxEl.textContent = `${psp.tfx} · ${tccShort}`;
+    if (svgParityEl) svgParityEl.textContent = `PARITY: ${metrics.totalParity.toFixed(1)}%`;
+
+    if (schematicModeEl) {
+      const cycleTag = psp.firstCycle ? '1-CYCLE BYPASS' : '2-CYCLE ACTIVE';
+      schematicModeEl.textContent = `${cycleTag} · ${psp.tfx}`;
+    }
   }
 
   function applyPreset(presetId) {
@@ -928,13 +1127,47 @@ function initCombinerPlayground() {
       stopPulse();
       return;
     }
-    const pulsePct = Math.round(50 + 50 * Math.sin((ts || 0) * 0.005));
-    envAlphaInput.value = String(pulsePct);
-    renderSimulation();
+    if (typeof document === 'undefined' || document.visibilityState !== 'hidden') {
+      const pulsePct = Math.round(50 + 50 * Math.sin((ts || 0) * 0.005));
+      envAlphaInput.value = String(pulsePct);
+      renderSimulation();
+    }
     if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
       pulseRafId = window.requestAnimationFrame(stepPulse);
     }
   }
+
+  const inspectLoupeAtEvent = (e) => {
+    const canvas = e.currentTarget;
+    if (!canvas || typeof canvas.getBoundingClientRect !== 'function') return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const u = Math.max(0, Math.min(size - 1, Math.floor(((e.clientX - rect.left) / rect.width) * size)));
+    const v = Math.max(0, Math.min(size - 1, Math.floor(((e.clientY - rect.top) / rect.height) * size)));
+    activeLoupeCoord = { u, v };
+    if (canvasStageEl) {
+      canvasStageEl.setAttribute('data-loupe-active', 'true');
+      canvasStageEl.style.setProperty('--loupe-x', `${(((u + 0.5) / size) * 100).toFixed(2)}%`);
+      canvasStageEl.style.setProperty('--loupe-y', `${(((v + 0.5) / size) * 100).toFixed(2)}%`);
+    }
+    updateSampleReadouts();
+  };
+
+  const resetLoupeInspection = () => {
+    activeLoupeCoord = null;
+    if (canvasStageEl) {
+      canvasStageEl.removeAttribute('data-loupe-active');
+    }
+    updateSampleReadouts();
+  };
+
+  [n64Canvas, pspCanvas, diffCanvas].forEach((canvas) => {
+    if (!canvas) return;
+    canvas.addEventListener('pointermove', inspectLoupeAtEvent);
+    canvas.addEventListener('pointerdown', inspectLoupeAtEvent);
+    canvas.addEventListener('pointerleave', resetLoupeInspection);
+    canvas.addEventListener('pointercancel', resetLoupeInspection);
+  });
 
   presetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1129,10 +1362,16 @@ function initDaedalusExhibits() {
     }
   });
 
-  // Bind range sliders via data-slider-id
+  // Bind range sliders via data-slider-id and prime studio backlight custom properties
   const sliders = document.querySelectorAll('.comparison-range-input[data-slider-id]');
   sliders.forEach((input) => {
     const sliderId = input.getAttribute('data-slider-id');
+    const hwFrame = typeof input.closest === 'function' ? input.closest('.psp-hardware-frame') : null;
+    if (hwFrame) {
+      const initVal = Math.max(0, Math.min(100, Number(input.value) || 50));
+      hwFrame.style.setProperty('--split-pct', `${initVal}%`);
+      hwFrame.style.setProperty('--split-ratio', (initVal / 100).toFixed(3));
+    }
     input.addEventListener('input', () => {
       updateComparisonSlider(sliderId, input.value);
     });

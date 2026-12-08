@@ -60,6 +60,17 @@ function initRescueVisualizer() {
     const wmdtBar = document.getElementById('wmdt-bar');
     const passPct = document.getElementById('wmdt-pass-pct');
     const overallPct = document.getElementById('wmdt-overall-pct');
+    const toolsSection = document.getElementById('tools');
+    const pipeSteps = Array.from(document.querySelectorAll('#tools .pipeline-stages .pipe-step'));
+
+    function setActivePipeStage(stageIndex) {
+        pipeSteps.forEach((step, idx) => {
+            step.classList.toggle('is-active-stage', idx === stageIndex);
+            step.classList.toggle('is-complete-stage', idx < stageIndex);
+        });
+    }
+
+    setActivePipeStage(0);
 
     if (!grid || !statusTxt || !logArea || !wmdtScreen || window.sysPrefersReducedMotion) return;
 
@@ -75,6 +86,31 @@ function initRescueVisualizer() {
     }
     grid.appendChild(fragment);
 
+    const pendingTimeouts = new Set();
+    let activeInterval = 0;
+    let isSectionRendered = true;
+    let isDocVisible = typeof document === 'undefined' || document.visibilityState === 'visible';
+    let isLoopActive = false;
+
+    function scheduleTimeout(fn, delayMs) {
+        const id = setTimeout(() => {
+            pendingTimeouts.delete(id);
+            if (!isLoopActive) return;
+            fn();
+        }, delayMs);
+        pendingTimeouts.add(id);
+        return id;
+    }
+
+    function clearAllTimers() {
+        pendingTimeouts.forEach((id) => clearTimeout(id));
+        pendingTimeouts.clear();
+        if (activeInterval) {
+            clearInterval(activeInterval);
+            activeInterval = 0;
+        }
+    }
+
     function appendLog(text, className = '') {
         const p = document.createElement('p');
         p.textContent = text;
@@ -84,75 +120,146 @@ function initRescueVisualizer() {
     }
 
     function runSimulation() {
+        if (!isLoopActive) return;
+        clearAllTimers();
+        wmdtScreen.classList.remove('active');
+        for (let i = 0; i < totalNodes; i++) {
+            nodes[i].className = 'memory-node safe';
+        }
+
         logArea.textContent = '';
         appendLog('Launching System Rescue Utility...');
         logArea.appendChild(document.createElement('br'));
-        progressBar.classList.add('active');
+        if (progressBar) progressBar.classList.add('active');
 
+        setActivePipeStage(0);
         statusTxt.textContent = "Stage 1 of 6: Extracting BSOD Crash Logs";
         appendLog("Scanning Event Viewer for recent system crashes...");
 
         const corruptIndices = [];
-        for(let i=0; i < 7; i++) {
+        for (let i = 0; i < 7; i++) {
             corruptIndices.push(Math.floor(getSecureRandom() * totalNodes));
         }
 
-        setTimeout(() => {
+        scheduleTimeout(() => {
             appendLog("CRITICAL: BugCheck (BSOD) events found. Page Faults Detected.", "log-critical");
-            corruptIndices.forEach(idx => nodes[idx].className = 'memory-node corrupt');
-        }, 1500);
+            corruptIndices.forEach(idx => { nodes[idx].className = 'memory-node corrupt'; });
+        }, 1400);
 
-        setTimeout(() => {
+        scheduleTimeout(() => {
+            setActivePipeStage(1);
             statusTxt.textContent = "Stage 2 of 6: Repairing Windows OS image";
             appendLog("Deployment Image Servicing and Management tool initialized.");
             appendLog("[==========================62.6%====                  ]");
-            corruptIndices.forEach(idx => nodes[idx].className = 'memory-node scan');
-        }, 3500);
+            corruptIndices.forEach(idx => { nodes[idx].className = 'memory-node scan'; });
+        }, 3100);
 
-        setTimeout(() => {
+        scheduleTimeout(() => {
+            setActivePipeStage(2);
             statusTxt.textContent = "Stage 3 of 6: Scanning and repairing system files";
             appendLog("Overwriting corrupted clusters with verified WinSxS payloads...");
 
             let repaired = 0;
-            const repairInterval = setInterval(() => {
-                if(repaired >= corruptIndices.length) {
-                    clearInterval(repairInterval);
+            const midPoint = Math.ceil(corruptIndices.length / 2);
+            activeInterval = setInterval(() => {
+                if (!isLoopActive) {
+                    clearAllTimers();
+                    return;
+                }
+                if (repaired === midPoint) {
+                    setActivePipeStage(3);
+                    statusTxt.textContent = "Stage 4 of 6: Flushing Nonpaged PageFile Clusters";
+                    appendLog("Zero-flushing pagefile.sys to clear Nonpaged Area faults...");
+                }
+                if (repaired >= corruptIndices.length) {
+                    clearInterval(activeInterval);
+                    activeInterval = 0;
 
-                    statusTxt.textContent = "Stage 6 of 6: Maintenance Complete";
-                    appendLog("Rescue operations complete! Rebooting into Diagnostics...", "log-success");
-                    progressBar.classList.remove('active');
+                    setActivePipeStage(4);
+                    statusTxt.textContent = "Stage 5 of 6: Isolating Minidump (.dmp) Symbols";
+                    appendLog("Minidump symbols archived. Queueing Pre-OS Memory Test...", "log-success");
 
-                    setTimeout(triggerMemoryDiagnostics, 1500);
+                    scheduleTimeout(() => {
+                        setActivePipeStage(5);
+                        statusTxt.textContent = "Stage 6 of 6: Maintenance Complete";
+                        if (progressBar) progressBar.classList.remove('active');
+                        triggerMemoryDiagnostics();
+                    }, 1100);
                 } else {
                     nodes[corruptIndices[repaired]].className = 'memory-node safe';
                     repaired++;
                 }
-            }, 350);
-        }, 6000);
+            }, 340);
+        }, 5200);
     }
 
     function triggerMemoryDiagnostics() {
+        if (!isLoopActive) return;
         wmdtScreen.classList.add('active');
         let wmdtProgress = 0;
 
-        const memTestInterval = setInterval(() => {
+        activeInterval = setInterval(() => {
+            if (!isLoopActive) {
+                clearAllTimers();
+                return;
+            }
             wmdtProgress += 2;
-            wmdtBar.style.width = wmdtProgress + '%';
-            passPct.textContent = wmdtProgress;
+            if (wmdtBar) wmdtBar.style.width = wmdtProgress + '%';
+            if (passPct) passPct.textContent = wmdtProgress;
+            if (overallPct) {
+                overallPct.textContent = Math.floor(wmdtProgress / 2).toString().padStart(2, '0');
+            }
 
-            overallPct.textContent = Math.floor(wmdtProgress / 2).toString().padStart(2, '0');
-
-            if(wmdtProgress >= 100) {
-                clearInterval(memTestInterval);
-                setTimeout(() => {
+            if (wmdtProgress >= 100) {
+                clearInterval(activeInterval);
+                activeInterval = 0;
+                scheduleTimeout(() => {
                     wmdtScreen.classList.remove('active');
-                    setTimeout(runSimulation, 1000);
-                }, 2000);
+                    scheduleTimeout(runSimulation, 1000);
+                }, 1800);
             }
         }, 100);
     }
 
-    setTimeout(runSimulation, 1000);
+    function syncLifecycle() {
+        const shouldRun = isSectionRendered && isDocVisible;
+        if (shouldRun && !isLoopActive) {
+            isLoopActive = true;
+            scheduleTimeout(runSimulation, 600);
+        } else if (!shouldRun && isLoopActive) {
+            isLoopActive = false;
+            clearAllTimers();
+        }
+    }
+
+    if (toolsSection) {
+        toolsSection.addEventListener('contentvisibilityautostatechange', (event) => {
+            isSectionRendered = !event.skipped;
+            syncLifecycle();
+        });
+
+        const hasContentVisibility = typeof document !== 'undefined' &&
+            document.documentElement &&
+            'contentVisibility' in document.documentElement.style;
+        if (!hasContentVisibility && typeof IntersectionObserver === 'function') {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    isSectionRendered = entry.isIntersecting;
+                    syncLifecycle();
+                });
+            }, { rootMargin: '200px' });
+            io.observe(toolsSection);
+        }
+    }
+
+    if (typeof document !== 'undefined') {
+        document.addEventListener('visibilitychange', () => {
+            isDocVisible = document.visibilityState === 'visible';
+            syncLifecycle();
+        });
+    }
+
+    syncLifecycle();
 }
 
 // =================================================================
@@ -206,6 +313,16 @@ async function runPipelineTelemetry() {
 // =================================================================
 // Real Edge Telemetry — Cloudflare Worker + Client-Side Hybrid
 // =================================================================
+function updateTopoSignalMeters(latency) {
+    const edgeQuality = Math.max(46, Math.min(98, Math.round(100 - Math.min(52, latency * 0.42))));
+    const tierQualities = [edgeQuality, 96, 100, 95];
+    document.querySelectorAll('.topo-node').forEach((node, idx) => {
+        const pct = tierQualities[idx] !== undefined ? tierQualities[idx] : edgeQuality;
+        node.style.setProperty('--signal-pct', `${pct}%`);
+        node.style.setProperty('--signal-scale', (pct / 100).toFixed(2));
+    });
+}
+
 function updateLatencyElements(latency) {
     document.querySelectorAll('.telemetry-latency, [data-telemetry-latency], [data-telemetry="latency"]').forEach(el => {
         if (el.firstChild && el.firstChild.nodeType === 3 && el.children.length > 0) {
@@ -214,6 +331,7 @@ function updateLatencyElements(latency) {
             el.textContent = `${latency}ms`;
         }
     });
+    updateTopoSignalMeters(latency);
 }
 
 function initDynamicTelemetry() {
@@ -334,7 +452,7 @@ function initWebMCP() {
     };
 
     if (typeof window !== 'undefined' && typeof window.requestIdleCallback !== 'undefined') {
-        window.requestIdleCallback(registerWebMCPTools);
+        window.requestIdleCallback(registerWebMCPTools, { timeout: 400 });
     } else {
         setTimeout(registerWebMCPTools, 0);
     }
@@ -402,10 +520,23 @@ function initHeroCommandDeck() {
 
             const topoNodes = document.querySelectorAll('.topo-node');
             topoNodes.forEach((node, i) => {
-                node.classList.remove('pulsing');
+                node.classList.remove('pulsing', 'is-ping-verified');
                 if (!window.sysPrefersReducedMotion) {
-                    setTimeout(() => node.classList.add('pulsing'), i * 110);
-                    setTimeout(() => node.classList.remove('pulsing'), i * 110 + 700);
+                    node.style.setProperty('--signal-pct', '24%');
+                    node.style.setProperty('--signal-scale', '0.24');
+                    setTimeout(() => {
+                        node.classList.add('pulsing');
+                        node.style.setProperty('--signal-pct', '100%');
+                        node.style.setProperty('--signal-scale', '1');
+                    }, i * 110);
+                    setTimeout(() => {
+                        node.classList.remove('pulsing');
+                        node.classList.add('is-ping-verified');
+                    }, i * 110 + 700);
+                } else {
+                    node.style.setProperty('--signal-pct', '100%');
+                    node.style.setProperty('--signal-scale', '1');
+                    node.classList.add('is-ping-verified');
                 }
             });
 
@@ -1439,7 +1570,7 @@ function initContactForm() {
 if (typeof document !== 'undefined') {
     document.addEventListener('DOMContentLoaded', () => {
         const supportsViewTimeline = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
-        if (!supportsViewTimeline) {
+        if (!supportsViewTimeline && !window.sysPrefersReducedMotion) {
             try {
                 const revealEngine = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
@@ -1449,7 +1580,17 @@ if (typeof document !== 'undefined') {
                         }
                     });
                 }, { threshold: 0.05 });
-                document.querySelectorAll('.reveal-element').forEach(el => revealEngine.observe(el));
+                document.querySelectorAll('.reveal-element').forEach(el => {
+                    if (
+                        el.id === 'case-studies-list' ||
+                        el.classList.contains('dispatch-console-grid') ||
+                        (typeof el.closest === 'function' && el.closest('#contact'))
+                    ) {
+                        el.classList.add('visible');
+                    } else {
+                        revealEngine.observe(el);
+                    }
+                });
             } catch {
                 document.querySelectorAll('.reveal-element').forEach(el => el.classList.add('visible'));
             }
