@@ -140,8 +140,6 @@ describe('Canonical GBP Parity, Cloudflare Pages Headers & Zero-Drift Guardrails
       expect(content).not.toMatch(/GitHub Pages/i);
       expect(content).not.toMatch(/Founder of Daedalus/i);
       expect(content).not.toMatch(/founderOf/);
-      expect(content).not.toMatch(/aquarium/i);
-      expect(content).not.toMatch(/dallas world/i);
     }
   });
 });

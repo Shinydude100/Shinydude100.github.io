@@ -1,9 +1,118 @@
 // Admin CRM — Irving Computer & Tech Support (daca.me/admin)
-// Sentinel Hardened: Safe DOM Node Construction (Stored DOM XSS Prevention), AbortController Timeouts, Accessible Status Banner
+// Sentinel Hardened: Safe DOM Node Construction (Zero innerHTML, Zero Inline Style Mutations),
+// AbortController Timeouts, Invoker Commands Copy Action, and 1-Click GBP Review Dispatch.
+
+const GBP_WRITE_REVIEW_URL =
+  'https://search.google.com/local/writereview?placeid=ChIJ1ceeQYJlWyARoo9PS0Bn71w';
 
 let allAppointments = [];
 let activeStatusFilter = 'ALL';
 let searchQuery = '';
+let lastAnnouncedCopyMsg = '';
+const copyTimers = new WeakMap();
+
+function buildGoogleReviewMessage(appointment) {
+  const rawName = String(appointment?.client_name || '').trim();
+  const firstName = rawName ? rawName.split(/\s+/)[0] : 'there';
+  const serviceLabel = String(appointment?.service_type || 'computer service').trim();
+  return `Hi ${firstName}, thank you for choosing Irving Computer & Tech Support! If your ${serviceLabel} is running smoothly, a quick Google review helps local Irving & DFW neighbors find us: ${GBP_WRITE_REVIEW_URL} — Gracias, Hugo`;
+}
+
+function reportCopyStatus(button, ok) {
+  if (!button) return;
+  const tip = button.nextElementSibling;
+  const iconEl = button.querySelector('.review-btn-icon');
+  clearTimeout(copyTimers.get(button));
+  button.removeAttribute('data-copied');
+  button.removeAttribute('data-failed');
+
+  let message = ok ? 'Copied' : 'Copy failed';
+  if (message === lastAnnouncedCopyMsg) {
+    message += '\u00A0';
+  }
+  lastAnnouncedCopyMsg = message;
+
+  if (iconEl) {
+    iconEl.textContent = ok ? '✓' : '!';
+  }
+  button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+
+  if (tip) {
+    tip.textContent = '';
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        tip.textContent = message;
+      });
+    } else {
+      tip.textContent = message;
+    }
+  }
+
+  showAdminBanner(
+    ok
+      ? 'Google Review request copied to clipboard — ready to text or email!'
+      : 'Clipboard access blocked by browser. Use the Send Review SMS link or copy manually.',
+    !ok
+  );
+
+  const timerId = setTimeout(() => {
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    if (iconEl) {
+      iconEl.textContent = '★';
+    }
+    if (tip) {
+      tip.textContent = '';
+    }
+  }, 2400);
+  copyTimers.set(button, timerId);
+}
+
+async function copyReviewFromTarget(button, targetEl) {
+  if (!button || !targetEl) return;
+  const text =
+    typeof targetEl.value === 'string'
+      ? targetEl.value.trim()
+      : (targetEl.textContent || '').trim();
+  if (!text) return;
+
+  try {
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+      throw new Error('Clipboard API unavailable');
+    }
+    await navigator.clipboard.writeText(text);
+    reportCopyStatus(button, true);
+  } catch {
+    reportCopyStatus(button, false);
+  }
+}
+
+function bindReviewCopyDelegation() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if ('CommandEvent' in window) {
+    document.addEventListener(
+      'command',
+      (event) => {
+        if (event.command === '--copy-review') {
+          copyReviewFromTarget(event.source, event.target);
+        }
+      },
+      true
+    );
+  } else {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
+      if (!event.target || typeof event.target.closest !== 'function') return;
+      const button = event.target.closest('button[command="--copy-review"]');
+      if (!button) return;
+      const targetId = button.getAttribute('commandfor');
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (targetEl) {
+        copyReviewFromTarget(button, targetEl);
+      }
+    });
+  }
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   // Global Security Delegation for external links
@@ -15,6 +124,8 @@ document.addEventListener('DOMContentLoaded', () => {
       link.setAttribute('referrerpolicy', 'no-referrer');
     }
   });
+
+  bindReviewCopyDelegation();
 
   // CRM Status Filter Pills
   const filterBtns = document.querySelectorAll('.filter-pill[data-status-filter]');
@@ -47,25 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Scroll progress bar JS fallback
-  const progressEl = document.getElementById('scroll-progress');
-  const supportsScrollTimeline = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline', 'scroll()');
-  const prefersReduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (progressEl && !supportsScrollTimeline && !prefersReduced) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-          const pct = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-          progressEl.style.transform = `scaleX(${pct})`;
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-  }
-
   loadData();
 });
 
@@ -86,7 +178,10 @@ function renderFilteredTickets() {
         a.device_model,
         a.service_type,
         a.issue_description
-      ].filter(Boolean).join(' ').toLowerCase();
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
       if (!haystack.includes(searchQuery)) return false;
     }
     return true;
@@ -94,12 +189,11 @@ function renderFilteredTickets() {
 
   if (filtered.length === 0) {
     const emptyEl = document.createElement('div');
-    emptyEl.style.color = 'var(--text-muted)';
-    emptyEl.style.padding = '20px';
-    emptyEl.style.fontFamily = 'var(--font-mono)';
-    emptyEl.textContent = allAppointments.length === 0
-      ? 'No appointments logged in D1 database yet.'
-      : 'No tickets match the current filter or search query.';
+    emptyEl.className = 'tickets-empty';
+    emptyEl.textContent =
+      allAppointments.length === 0
+        ? 'No appointments logged in D1 database yet.'
+        : 'No tickets match the current filter or search query.';
     container.appendChild(emptyEl);
     return;
   }
@@ -133,7 +227,7 @@ function formatTime(militaryTime) {
 }
 
 function sanitizePhoneHref(phone) {
-  if (!phone || typeof phone !== 'string') return '';
+  if (!phone || typeof phone !== 'string' || phone.startsWith('EMAIL:')) return '';
   return phone.replace(/[^0-9+*#-]/g, '');
 }
 
@@ -164,7 +258,10 @@ async function loadData() {
     const progPct = document.getElementById('progress-percent');
 
     if (revDisplay) revDisplay.textContent = `$${revenue.toFixed(2)} / $${goal.toFixed(2)}`;
-    if (progBar) progBar.style.width = `${pct}%`;
+    if (progBar) {
+      progBar.value = pct;
+      progBar.textContent = `${pct}%`;
+    }
     if (progPct) {
       const remainingGigs = Math.max(0, Math.ceil((goal - revenue) / 125));
       progPct.textContent = `${pct}% of USCIS legal & filing fees funded (${remainingGigs} avg gigs remaining)`;
@@ -177,17 +274,24 @@ async function loadData() {
     const statCompleted = document.getElementById('stat-completed');
 
     if (statTotal) statTotal.textContent = String(allAppointments.length);
-    if (statScheduled) statScheduled.textContent = String(allAppointments.filter((a) => a.status === 'SCHEDULED').length);
-    if (statCompleted) statCompleted.textContent = String(allAppointments.filter((a) => a.status === 'COMPLETED').length);
+    if (statScheduled) {
+      statScheduled.textContent = String(
+        allAppointments.filter((a) => a.status === 'SCHEDULED' || a.status === 'PENDING').length
+      );
+    }
+    if (statCompleted) {
+      statCompleted.textContent = String(
+        allAppointments.filter((a) => a.status === 'COMPLETED').length
+      );
+    }
 
     renderFilteredTickets();
-  } catch (err) {
+  } catch {
     clearTimeout(timeoutId);
     if (container) {
       container.textContent = '';
       const errEl = document.createElement('div');
-      errEl.style.color = 'var(--red)';
-      errEl.style.padding = '20px';
+      errEl.className = 'tickets-error';
       errEl.setAttribute('role', 'alert');
       errEl.textContent = 'Error loading database records. Ensure you are authenticated.';
       container.appendChild(errEl);
@@ -195,32 +299,107 @@ async function loadData() {
   }
 }
 
+function createReviewActionGroup(a, ticketNumber, safePhoneHref) {
+  const reviewBox = document.createElement('div');
+  reviewBox.className = 'review-actions-group';
+
+  const reviewMsg = buildGoogleReviewMessage(a);
+  const msgSourceId = `review-msg-${ticketNumber}`;
+
+  const msgTextarea = document.createElement('textarea');
+  msgTextarea.id = msgSourceId;
+  msgTextarea.className = 'visually-hidden';
+  msgTextarea.readOnly = true;
+  msgTextarea.tabIndex = -1;
+  msgTextarea.setAttribute('aria-hidden', 'true');
+  msgTextarea.value = reviewMsg;
+
+  const copyWrap = document.createElement('span');
+  copyWrap.className = 'review-copy-wrap';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'review-copy-btn';
+  copyBtn.setAttribute('command', '--copy-review');
+  copyBtn.setAttribute('commandfor', msgSourceId);
+
+  const iconSpan = document.createElement('span');
+  iconSpan.className = 'review-btn-icon';
+  iconSpan.setAttribute('aria-hidden', 'true');
+  iconSpan.textContent = '★';
+
+  const labelSpan = document.createElement('span');
+  labelSpan.textContent = ' Copy Google Review Request';
+
+  copyBtn.append(iconSpan, labelSpan);
+
+  // Live region outside the button per modern-web-guidance `copy-button`
+  const copyTip = document.createElement('span');
+  copyTip.className = 'review-copy-tip';
+  copyTip.setAttribute('role', 'status');
+
+  copyWrap.append(copyBtn, copyTip);
+  reviewBox.append(msgTextarea, copyWrap);
+
+  if (safePhoneHref) {
+    const smsReviewLink = document.createElement('a');
+    smsReviewLink.className = 'review-sms-link';
+    smsReviewLink.href = `sms:${safePhoneHref}?body=${encodeURIComponent(reviewMsg)}`;
+    smsReviewLink.textContent = '💬 Send Review SMS';
+    reviewBox.appendChild(smsReviewLink);
+  } else {
+    const directReviewLink = document.createElement('a');
+    directReviewLink.className = 'review-sms-link';
+    directReviewLink.href = GBP_WRITE_REVIEW_URL;
+    directReviewLink.target = '_blank';
+    directReviewLink.rel = 'noopener noreferrer';
+    directReviewLink.referrerPolicy = 'no-referrer';
+    directReviewLink.textContent = '↗ Open Review Link';
+    reviewBox.appendChild(directReviewLink);
+  }
+
+  return reviewBox;
+}
+
 function createTicketCard(a) {
   const ticketNumber = String(a.ticket_number || '');
+  const normalizedStatus = String(a.status || 'SCHEDULED').toUpperCase();
   const card = document.createElement('div');
-  card.className = 'ticket-card';
+  card.className =
+    normalizedStatus === 'COMPLETED'
+      ? 'ticket-card ticket-card--completed'
+      : normalizedStatus === 'PENDING'
+        ? 'ticket-card ticket-card--pending'
+        : 'ticket-card';
   card.id = `card-${ticketNumber}`;
 
   // Column 1: Ticket Metadata
   const colMeta = document.createElement('div');
 
+  const ticketIdRow = document.createElement('div');
+  ticketIdRow.className = 'ticket-id-row';
+
   const ticketIdEl = document.createElement('div');
   ticketIdEl.className = 'ticket-id';
   ticketIdEl.textContent = ticketNumber;
+  ticketIdRow.appendChild(ticketIdEl);
+
+  if (normalizedStatus === 'PENDING') {
+    const pendingBadge = document.createElement('span');
+    pendingBadge.className = 'status-badge status-badge--pending';
+    pendingBadge.textContent = 'MCP HOLD';
+    ticketIdRow.appendChild(pendingBadge);
+  }
 
   const ticketTimeEl = document.createElement('div');
   ticketTimeEl.className = 'ticket-time';
   ticketTimeEl.textContent = `📅 ${a.appointment_date || ''} @ ${formatTime(a.appointment_time)}`;
 
   const serviceEl = document.createElement('div');
-  serviceEl.style.fontSize = '0.8rem';
-  serviceEl.style.color = 'var(--accent)';
-  serviceEl.style.marginTop = '4px';
+  serviceEl.className = 'ticket-service';
   serviceEl.textContent = String(a.service_type || '');
 
-  colMeta.appendChild(ticketIdEl);
-  colMeta.appendChild(ticketTimeEl);
-  colMeta.appendChild(serviceEl);
+  colMeta.append(ticketIdRow, ticketTimeEl, serviceEl);
 
   // Column 2: Client Info (Untrusted fields rendered exclusively with textContent)
   const colClient = document.createElement('div');
@@ -234,22 +413,21 @@ function createTicketCard(a) {
   contactsDiv.className = 'client-contacts';
 
   const safePhoneHref = sanitizePhoneHref(a.client_phone);
-  const callLink = document.createElement('a');
-  callLink.href = `tel:${safePhoneHref}`;
-  callLink.textContent = '📞 Call';
+  if (safePhoneHref) {
+    const callLink = document.createElement('a');
+    callLink.href = `tel:${safePhoneHref}`;
+    callLink.textContent = '📞 Call';
 
-  const smsLink = document.createElement('a');
-  smsLink.href = `sms:${safePhoneHref}`;
-  smsLink.textContent = '💬 Text';
+    const smsLink = document.createElement('a');
+    smsLink.href = `sms:${safePhoneHref}`;
+    smsLink.textContent = '💬 Text';
+
+    contactsDiv.append(callLink, smsLink);
+  }
 
   const phoneSpan = document.createElement('span');
-  phoneSpan.style.fontFamily = 'var(--font-mono)';
-  phoneSpan.style.fontSize = '0.85rem';
-  phoneSpan.style.color = 'var(--text-muted)';
+  phoneSpan.className = 'client-phone-text';
   phoneSpan.textContent = String(a.client_phone || '');
-
-  contactsDiv.appendChild(callLink);
-  contactsDiv.appendChild(smsLink);
   contactsDiv.appendChild(phoneSpan);
   colClient.appendChild(contactsDiv);
 
@@ -257,26 +435,24 @@ function createTicketCard(a) {
   issueDiv.className = 'issue-text';
   const issueLabel = document.createElement('strong');
   issueLabel.textContent = 'Issue: ';
-  issueDiv.appendChild(issueLabel);
-  issueDiv.appendChild(document.createTextNode(String(a.issue_description || '')));
+  issueDiv.append(issueLabel, document.createTextNode(String(a.issue_description || '')));
   colClient.appendChild(issueDiv);
 
   if (a.device_model) {
     const deviceDiv = document.createElement('div');
-    deviceDiv.style.fontSize = '0.75rem';
-    deviceDiv.style.color = 'var(--text-muted)';
+    deviceDiv.className = 'device-text';
     deviceDiv.textContent = `Device: ${a.device_model}`;
     colClient.appendChild(deviceDiv);
   }
 
-  // Column 3: Actions
+  // Column 3: Actions + 1-Click Google Review Request on COMPLETED Tickets
   const colActions = document.createElement('div');
   colActions.className = 'ticket-actions';
 
   const statusWrap = document.createElement('div');
+  statusWrap.className = 'action-field-row';
   const statusLabel = document.createElement('label');
-  statusLabel.style.fontSize = '0.75rem';
-  statusLabel.style.color = 'var(--text-muted)';
+  statusLabel.className = 'action-field-label';
   statusLabel.htmlFor = `status-${ticketNumber}`;
   statusLabel.textContent = 'Status: ';
 
@@ -286,6 +462,7 @@ function createTicketCard(a) {
   statusSelect.name = `status-${ticketNumber}`;
 
   const statuses = [
+    { value: 'PENDING', label: 'PENDING (HOLD)' },
     { value: 'SCHEDULED', label: 'SCHEDULED' },
     { value: 'IN_PROGRESS', label: 'IN PROGRESS' },
     { value: 'COMPLETED', label: 'COMPLETED' },
@@ -295,17 +472,16 @@ function createTicketCard(a) {
     const opt = document.createElement('option');
     opt.value = s.value;
     opt.textContent = s.label;
-    if (a.status === s.value) opt.selected = true;
+    if (normalizedStatus === s.value) opt.selected = true;
     statusSelect.appendChild(opt);
   });
 
-  statusWrap.appendChild(statusLabel);
-  statusWrap.appendChild(statusSelect);
+  statusWrap.append(statusLabel, statusSelect);
 
   const paidWrap = document.createElement('div');
+  paidWrap.className = 'action-field-row';
   const paidLabel = document.createElement('label');
-  paidLabel.style.fontSize = '0.75rem';
-  paidLabel.style.color = 'var(--text-muted)';
+  paidLabel.className = 'action-field-label';
   paidLabel.htmlFor = `paid-${ticketNumber}`;
   paidLabel.textContent = 'Paid ($): ';
 
@@ -316,10 +492,8 @@ function createTicketCard(a) {
   paidInput.id = `paid-${ticketNumber}`;
   paidInput.name = `paid-${ticketNumber}`;
   paidInput.value = String(Number(a.paid_amount) || 0);
-  paidInput.style.width = '90px';
 
-  paidWrap.appendChild(paidLabel);
-  paidWrap.appendChild(paidInput);
+  paidWrap.append(paidLabel, paidInput);
 
   const saveBtn = document.createElement('button');
   saveBtn.type = 'button';
@@ -327,13 +501,13 @@ function createTicketCard(a) {
   saveBtn.textContent = 'Save Update';
   saveBtn.addEventListener('click', () => updateTicket(ticketNumber, saveBtn));
 
-  colActions.appendChild(statusWrap);
-  colActions.appendChild(paidWrap);
-  colActions.appendChild(saveBtn);
+  colActions.append(statusWrap, paidWrap, saveBtn);
 
-  card.appendChild(colMeta);
-  card.appendChild(colClient);
-  card.appendChild(colActions);
+  if (normalizedStatus === 'COMPLETED') {
+    colActions.appendChild(createReviewActionGroup(a, ticketNumber, safePhoneHref));
+  }
+
+  card.append(colMeta, colClient, colActions);
 
   return card;
 }
@@ -370,7 +544,7 @@ async function updateTicket(ticketNumber, btnEl) {
     } else {
       showAdminBanner(`Error: ${resData.error || 'Update failed'}`, true);
     }
-  } catch (err) {
+  } catch {
     clearTimeout(timeoutId);
     showAdminBanner('Network update error.', true);
   } finally {
@@ -382,5 +556,13 @@ async function updateTicket(ticketNumber, btnEl) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { formatTime, sanitizePhoneHref, createTicketCard };
+  module.exports = {
+    GBP_WRITE_REVIEW_URL,
+    formatTime,
+    sanitizePhoneHref,
+    buildGoogleReviewMessage,
+    copyReviewFromTarget,
+    bindReviewCopyDelegation,
+    createTicketCard
+  };
 }
