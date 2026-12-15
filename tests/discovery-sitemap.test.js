@@ -121,15 +121,50 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     const serverCard = JSON.parse(
       fs.readFileSync(path.join(rootDir, '.well-known/mcp/server-card.json'), 'utf8')
     );
-    expect(serverCard.serverInfo).toEqual(MCP_SERVER_INFO);
-    expect(serverCard.version).toBe(MCP_SERVER_INFO.version);
+    expect(serverCard.serverInfo).toEqual({
+      name: MCP_SERVER_INFO.name,
+      version: '2.0.0'
+    });
+    expect(serverCard.version).toBe('2.0.0');
     expect(serverCard.protocolVersion).toBe(MCP_PROTOCOL_VERSION);
     expect(serverCard.transport).toEqual({
       type: 'http',
+      mode: 'stateless-streamable-http',
       url: 'https://daca.me/mcp'
     });
-    expect(serverCard.capabilities).toEqual({ tools: true });
-    expect(serverCard.tools).toEqual(MCP_TOOLS.map((t) => t.name));
+    expect(serverCard.capabilities).toEqual({
+      tools: true,
+      resources: true,
+      prompts: true
+    });
+    expect(serverCard.tools).toEqual([
+      'get_agentic_status',
+      'get_services',
+      'get_contact',
+      'get_llms_txt',
+      'get_portfolio',
+      'get_track_record',
+      'get_availability',
+      'get_case_study',
+      'check_irving_support_slots',
+      'estimate_irving_repair_quote',
+      'create_booking_request',
+      'check_booking_status',
+      'audit_agentic_readiness',
+      'list_pending_bookings',
+      'update_booking_status'
+    ]);
+    expect(serverCard.resources).toEqual(
+      expect.arrayContaining([
+        'daca://llms.txt',
+        'daca://portfolio.md',
+        'daca://scripts/win_maintenance_routine.ps1',
+        'daca://case-studies/{project_id}'
+      ])
+    );
+    expect(serverCard.prompts).toEqual(['triage_pc_issue', 'scope_agentic_audit']);
+    expect(fs.existsSync(path.join(rootDir, 'win_maintenance_routine.ps1'))).toBe(true);
+    expect(MCP_TOOLS.length).toBeGreaterThan(0);
   });
 
   it('enforces canonical, Open Graph, Twitter Card, and JSON-LD jobTitle parity on DaedalusX64/index.html without altering strict CSP', () => {

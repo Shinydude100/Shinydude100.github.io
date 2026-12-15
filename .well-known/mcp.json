@@ -1,11 +1,14 @@
 {
   "name": "daca.me",
-  "description": "Live Model Context Protocol (MCP) Server for daca.me",
-  "version": "1.0.0",
+  "description": "Stateless Streamable HTTP Model Context Protocol (MCP) Server for daca.me & Irving Computer & Tech Support (Cloudflare Workers + D1)",
+  "version": "2.0.0",
+  "transport": "stateless-streamable-http",
   "endpoints": {
     "mcp": "https://daca.me/mcp",
+    "server_card": "https://daca.me/.well-known/mcp/server-card.json",
     "support": "https://daca.me/support/",
-    "support_booking": "https://daca.me/support/#book"
+    "support_booking": "https://daca.me/support/#book",
+    "quote_estimator": "https://daca.me/support/#quote-estimator"
   },
   "capabilities": {
     "resources": true,

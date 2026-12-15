@@ -63,11 +63,11 @@ The site implements machine-readable discovery surfaces across root paths and `/
 
 ## MCP & WebMCP Tools
 
-The live edge MCP server (`Shinydude100/remote-mcp-server`) at `https://daca.me/mcp` exposes canonical read-only and discovery tools backed by a typed single-source-of-truth module (`src/data/canonical.ts`):
+The live stateless Streamable HTTP MCP server (`Shinydude100/remote-mcp-server` `v2.0.0`) at `https://daca.me/mcp` exposes canonical discovery tools, D1-backed transactional booking/quoting tools, SSRF-hardened domain audits, `daca://...` Resources (`daca://llms.txt`, `daca://portfolio.md`, `daca://scripts/win_maintenance_routine.ps1`, `daca://case-studies/{project_id}`), and bilingual `EN / ES` Prompts (`triage_pc_issue`, `scope_agentic_audit`):
 
 | Tool | Description |
 | --- | --- |
-| `get_agentic_status` | Returns the agentic readiness status and discovery surfaces of `daca.me` |
+| `get_agentic_status` | Returns the agentic readiness status, Cloudflare Pages + Workers + D1 stack, and discovery surfaces of `daca.me` |
 | `get_services` | Lists B2B consulting and **Irving Computer & Tech Support** offerings, flat-rate pricing, symptoms, keywords, and entity boundaries |
 | `get_contact` | Returns contact information, verified GBP hours & holiday schedule, cached social proof (`5.0 ★`), and professional links |
 | `get_llms_txt` | Fetches and returns the `/llms.txt` content for LLM context ingestion |
@@ -75,6 +75,12 @@ The live edge MCP server (`Shinydude100/remote-mcp-server`) at `https://daca.me/
 | `get_track_record` | Returns track record including `DaedalusX64` (Core Contributor `Shinydude100`), 170-endpoint 24/7 commercial display fleet lifecycle, `daca.me`, and custom workstations |
 | `get_availability` | Returns current consulting & local DFW dispatch availability, hours, and verified holiday overrides |
 | `get_case_study` | Returns detailed case study by project name (`DaedalusX64`, `Zero-Trust` / `Fleet-Lifecycle`, `daca.me`, `Workstations`) |
+| `check_irving_support_slots` | Queries live `daca-crm` D1 appointments + GBP holiday `blackout_dates` in `America/Chicago` (up to 14 days) |
+| `estimate_irving_repair_quote` | Computes flat-rate labor + locked ZIP travel fees (`$0` Irving/Las Colinas/Valley Ranch, `+$20` extended DFW, `$49` remote) and rejects physical/forensic data recovery & Irving ISD inquiries |
+| `create_booking_request` | Records a `PENDING` appointment hold in D1, triggers the Google Calendar webhook, and returns an opaque `bh_<32-hex>` `booking_handle` |
+| `check_booking_status` | Returns sanitized booking status and `America/Chicago` time window by `booking_handle` with zero customer PII |
+| `audit_agentic_readiness` | SSRF-hardened live domain auditor checking `robots.txt`, `sitemap.xml`, `/llms.txt`, `/.well-known/*`, JSON-LD, `Accept: text/markdown`, and `CSP`/`HSTS`/`COOP`/`nosniff` |
+| `list_pending_bookings` / `update_booking_status` | Private D1 CRM administration tools gated behind cryptographic Cloudflare Zero Trust RS256 JWT validation |
 
 Client pages also register WebMCP tools (`get_portfolio_info`, `get_services_and_pricing` via `document.modelContext` / `navigator.modelContext`) and declarative/imperative WebMCP booking state feedback on `/support/`.
 

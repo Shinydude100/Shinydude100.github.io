@@ -1,25 +1,52 @@
 {
   "id": "daca.me",
   "name": "daca-mcp-server",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "protocolVersion": "2025-03-26",
-  "description": "Live Streamable HTTP MCP server for daca.me — portfolio overview, agentic web transformation scope, domain readiness audits, and B2B contact inquiry intake.",
+  "description": "Stateless Streamable HTTP MCP server for daca.me & Irving Computer & Tech Support — canonical GBP discovery, D1-backed Irving/DFW IT quoting & booking holds, SSRF-hardened domain agentic readiness audits, daca:// resources, and bilingual EN/ES prompts.",
   "serverInfo": {
     "name": "daca-mcp-server",
-    "version": "1.1.0"
+    "version": "2.0.0"
   },
   "transport": {
     "type": "http",
+    "mode": "stateless-streamable-http",
     "url": "https://daca.me/mcp"
   },
   "capabilities": {
-    "tools": true
+    "tools": true,
+    "resources": true,
+    "prompts": true
   },
   "tools": [
-    "get_portfolio_overview",
-    "get_transformation_scope",
-    "audit_domain_agent_readiness",
-    "submit_contact_inquiry"
+    "get_agentic_status",
+    "get_services",
+    "get_contact",
+    "get_llms_txt",
+    "get_portfolio",
+    "get_track_record",
+    "get_availability",
+    "get_case_study",
+    "check_irving_support_slots",
+    "estimate_irving_repair_quote",
+    "create_booking_request",
+    "check_booking_status",
+    "audit_agentic_readiness",
+    "list_pending_bookings",
+    "update_booking_status"
   ],
-  "authentication": "none"
+  "resources": [
+    "daca://llms.txt",
+    "daca://portfolio.md",
+    "daca://scripts/win_maintenance_routine.ps1",
+    "daca://case-studies/{project_id}"
+  ],
+  "prompts": [
+    "triage_pc_issue",
+    "scope_agentic_audit"
+  ],
+  "authentication": {
+    "public_tools": "none",
+    "private_admin_tools": "cloudflare-zero-trust-rs256-jwt"
+  }
 }
