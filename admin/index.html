@@ -18,7 +18,7 @@
   <main class="container">
     <header class="admin-header">
       <div class="brand">
-        <span>IRVING TECH SUPPORT</span> // ADMIN CRM
+        <span>IRVING COMPUTER &amp; TECH SUPPORT</span> // ADMIN CRM
       </div>
       <div class="header-actions">
         <button type="button" id="refresh-crm-btn" class="refresh-btn">↻ Sync D1</button>
@@ -30,12 +30,10 @@
 
     <div class="tracker-card">
       <div class="tracker-header">
-        <div class="tracker-title">// 245(i) &amp; ADJUSTMENT OF STATUS LEGAL FUND</div>
+        <label class="tracker-title" for="progress-bar">// 245(i) &amp; ADJUSTMENT OF STATUS LEGAL FUND</label>
         <div class="tracker-amount" id="revenue-display">$0.00 / $4,000.00</div>
       </div>
-      <div class="progress-bar-bg">
-        <div id="progress-bar" class="progress-bar-fill"></div>
-      </div>
+      <progress id="progress-bar" class="revenue-progress" max="100" value="0">0%</progress>
       <div class="tracker-sub" id="progress-percent">0% of filing fees funded</div>
     </div>
 
@@ -45,7 +43,7 @@
         <div class="stat-val" id="stat-total">0</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Scheduled</div>
+        <div class="stat-label">Pending / Scheduled</div>
         <div class="stat-val stat-val--warn" id="stat-scheduled">0</div>
       </div>
       <div class="stat-card">
@@ -58,6 +56,7 @@
     <div class="crm-toolbar" role="region" aria-label="Ticket Filter and Search Controls">
       <div class="filter-pills" role="group" aria-label="Filter by Ticket Status">
         <button type="button" class="filter-pill" data-status-filter="ALL" aria-pressed="true">ALL</button>
+        <button type="button" class="filter-pill" data-status-filter="PENDING" aria-pressed="false">PENDING</button>
         <button type="button" class="filter-pill" data-status-filter="SCHEDULED" aria-pressed="false">SCHEDULED</button>
         <button type="button" class="filter-pill" data-status-filter="IN_PROGRESS" aria-pressed="false">IN PROGRESS</button>
         <button type="button" class="filter-pill" data-status-filter="COMPLETED" aria-pressed="false">COMPLETED</button>
