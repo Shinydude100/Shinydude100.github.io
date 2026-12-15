@@ -91,7 +91,7 @@ test('Clickable Node Inspector <dialog> opens from cards/buttons, switches nodes
   // Clicking non-interactive card surface opens node-01 and Esc closes it
   await page.locator('[data-node-id="node-01"] .card-text').click();
   await expect(dialog).toBeVisible();
-  await expect(page.locator('#node-inspector-code')).toHaveText('NODE-01 // CLUSTER_HA');
+  await expect(page.locator('#node-inspector-code')).toHaveText('NODE-01 // FLEET_OPS');
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
 

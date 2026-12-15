@@ -1,29 +1,32 @@
 # daca.me
 
-Hugo Luna — AI Systems Architect, Security Engineer & Systems Specialist based in Irving/Dallas, TX.
-Specializing in agentic web transformations, Cloudflare Worker MCP deployments, web performance optimization, and local DFW IT infrastructure.
+Hugo Luna — Systems & Security Architect and AI Infrastructure Specialist based in Irving / Dallas-Fort Worth, TX.
+Specializing in agentic web transformations on Cloudflare Pages & Workers, Model Context Protocol (MCP) servers, strict CSP & Core Web Vitals optimization, 24/7 commercial display/kiosk fleet lifecycle engineering, and local Irving/DFW IT support.
 
 ## Capabilities
 - MCP Server (live at https://daca.me/mcp)
-- AI Agent Discovery & GEO
-- Systems Architecture & Security Engineering
-- PageSpeed CRP Optimization
-- Local DFW Tech Support & PC Workstation Builds
+- AI Agent Discovery & GEO Entity Disambiguation
+- Systems Architecture, Linux Endpoint Lifecycle & Browser/Edge Security Hardening
+- PageSpeed CRP Optimization (100/100/100/100 Core Web Vitals)
+- Irving Computer & Tech Support — Local DFW IT Support & Custom PC Workstations
 
 ## Irving IT Support & Laptop Repair
-- Canonical Page: [Irving IT Support & Laptop Repair](https://daca.me/support/)
+- Official Brand Name: Irving Computer & Tech Support
+- Entity Disambiguation: Independent local IT support and computer repair provider in Irving, TX — not affiliated with Irving ISD (Irving Independent School District) or school-district student device helpdesks.
+- Canonical Page: [Irving Computer & Tech Support](https://daca.me/support/)
 - Direct Booking: [Schedule Online](https://daca.me/support/#book)
 - Live Quote Estimator: [Instant Service Quote](https://daca.me/support/#quote-estimator)
-- Services: IT support Irving TX, laptop repair (cracked screens, batteries, overheating/thermal service, BSOD crash recovery), computer repair & diagnostics, NVMe/SATA SSD & RAM upgrades, home & small-business IT support, Windows 11 migrations, printer/NAS fixes, Wi-Fi 6/6E mesh setup, and custom workstations
-- Flat-Rate Labor Pricing: $49 remote IT consultation | $69–$99 laptop & computer repair/diagnostics | $99+ SSD/RAM upgrades (parts at cost) | $129 home & small-business IT support & Wi-Fi mesh setup | $149 custom workstation builds
-- Service Zones & Dispatch: Irving & Las Colinas ($0 travel fee) | Coppell, Valley Ranch, Dallas & extended DFW (+$20 travel) | Optional same-day priority dispatch (+$30)
-- Hours & Contact: Mon–Fri 9:00 AM – 8:00 PM, Sat 9:00 AM – 7:00 PM, Sun 10:00 AM – 6:00 PM | Call or SMS (972) 445-7413 | Bilingual English / Español (Se habla Español)
+- Services: IT support Irving TX, computer repair, laptop repair (cracked screens, swollen/weak batteries, overheating/thermal service, BSOD diagnostics), desktop PC repair, virus & malware removal, computer network & Wi-Fi 6/6E mesh setup/repair, printer & NAS troubleshooting/setup, NVMe/SATA SSD & RAM upgrades, Windows 11 & Ubuntu Linux migrations, healthy-drive OS cloning/backups, remote tech support, and custom PC workstations
+- Flat-Rate Labor Pricing: $49 remote IT consultation | $69–$99 laptop, desktop, virus & computer repair/diagnostics | $99+ SSD/RAM upgrades & healthy-drive OS cloning (parts at cost) | $129 home & small-business IT support & Wi-Fi 6/6E mesh setup | $149 custom workstation builds
+- Service Zones & Dispatch: Irving, Las Colinas & Valley Ranch — ZIPs 75038, 75039, 75060, 75061, 75062, 75063 ($0 travel fee) | Coppell, Dallas, Highland Park, Arlington, Fort Worth & extended DFW (+$20 travel) | Optional same-day priority dispatch (+$30)
+- Regular Hours & Contact (America/Chicago): Mon–Fri 9:00 AM – 8:00 PM, Sat 10:00 AM – 6:00 PM, Sun 10:00 AM – 6:00 PM | Call (972) 445-7413 or SMS sms:+19724457413 | Bilingual English / Español (Se habla Español)
+- Verified Holiday Hours (America/Chicago): Closed 2026-12-24, 2026-12-25, 2026-12-31, 2027-01-01 | Open 2027-01-18 (9:00 AM – 8:00 PM)
 - Service Boundary: Hardware diagnostics, component upgrades, healthy-drive OS cloning/backups & OS repair only; no physical or forensic data recovery on mechanically failed drives.
 
 ## Local Services
-- On-site and remote IT support, laptop repair, and computer diagnostics in Irving, Las Colinas, TX and the DFW Metroplex
-- Custom PC workstation assembly, hardware diagnostics, and IT services
-- Kiosk, A/V, and digital signage infrastructure management
+- On-site and remote IT support, laptop repair, and computer diagnostics in Irving, Las Colinas, Valley Ranch, TX and the DFW Metroplex
+- Custom PC workstation assembly (24h Prime95 + MemTest86 burn-in), hardware diagnostics, and home/small-business network setup
+- 24/7 commercial display, kiosk, and Linux/air-gapped endpoint lifecycle management
 
 ## Discovery
 - [Agent Card](https://daca.me/.well-known/agent-card.json)
@@ -36,4 +39,5 @@ Specializing in agentic web transformations, Cloudflare Worker MCP deployments, 
 - [Sitemap](https://daca.me/sitemap.xml)
 
 ## Local Business
-- [Hugo's DFW Tech Support & PC Builds (Google Maps)](https://maps.app.goo.gl/3ust8xsHGGhjncHv5)
+- [Irving Computer & Tech Support (Google Maps — 5.0 ★)](https://maps.app.goo.gl/od8rUAnA3K1s3oxe7)
+- [Leave a Google Review](https://search.google.com/local/writereview?placeid=ChIJ1ceeQYJlWyARoo9PS0Bn71w)

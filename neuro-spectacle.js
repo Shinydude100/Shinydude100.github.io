@@ -92,19 +92,19 @@ function buildGraphicalSchematicSvg(nodeId) {
   }
 
   if (nodeId === 'node-01') {
-    // Dual-WAN Fiber Transceivers -> BGP/VRRP Crossbar ASIC -> Multi-VLAN Bus + Live BFD Oscilloscope
-    svg.appendChild(svgLabel(18, 22, 'FLUOROSCOPE // DUAL-WAN BGP CROSSBAR & BFD HEARTBEAT', '#22d3ee', 9.5));
+    // Legacy EOL Endpoints -> Lifecycle Standardization -> 24/7 Commercial Display Fleet + Continuous Loop Heartbeat
+    svg.appendChild(svgLabel(18, 22, 'FLUOROSCOPE // 170-ENDPOINT 24/7 DISPLAY & LINUX KIOSK FLEET', '#22d3ee', 9.5));
 
-    // WAN-A & WAN-B optical cages
+    // Legacy & Air-Gapped source cages
     svg.appendChild(svgEl('rect', { x: 18, y: 42, width: 92, height: 46, rx: 4, fill: '#071322', stroke: '#22d3ee', 'stroke-width': 1.5 }));
-    svg.appendChild(svgLabel(64, 62, 'WAN-A 10G', '#fde047', 10, 'middle'));
-    svg.appendChild(svgLabel(64, 77, 'SFP+ PRIMARY', '#94a3b8', 8, 'middle'));
+    svg.appendChild(svgLabel(64, 62, 'UBUNTU 24.04', '#fde047', 10, 'middle'));
+    svg.appendChild(svgLabel(64, 77, 'EOL RESCUE', '#94a3b8', 8, 'middle'));
 
     svg.appendChild(svgEl('rect', { x: 18, y: 126, width: 92, height: 46, rx: 4, fill: '#071322', stroke: '#10b981', 'stroke-width': 1.5 }));
-    svg.appendChild(svgLabel(64, 146, 'WAN-B 2.5G', '#10b981', 10, 'middle'));
-    svg.appendChild(svgLabel(64, 161, 'VRRP STANDBY', '#94a3b8', 8, 'middle'));
+    svg.appendChild(svgLabel(64, 146, 'AIR-GAPPED', '#10b981', 10, 'middle'));
+    svg.appendChild(svgLabel(64, 161, 'WIN11 / KIOSK', '#94a3b8', 8, 'middle'));
 
-    // 45-degree differential pair PCB traces into central ASIC
+    // 45-degree differential pair PCB traces into central lifecycle controller
     const traces = [
       { d: 'M 110 58 L 154 58 L 182 86 L 214 86', color: '#22d3ee' },
       { d: 'M 110 72 L 148 72 L 176 98 L 214 98', color: '#22d3ee' },
@@ -119,22 +119,22 @@ function buildGraphicalSchematicSvg(nodeId) {
       svg.appendChild(svgEl('path', { d: tr.d, fill: 'none', stroke: '#ffffff', 'stroke-width': 2.2, 'stroke-dasharray': '6 44', class: `xray-signal-pulse pulse-${idx % 3}` }));
     });
 
-    // Central BGP/VRRP Silicon Die + Pin Pads
+    // Central 24/7 Display Fleet Controller Die + Pin Pads
     svg.appendChild(svgEl('rect', { x: 214, y: 60, width: 112, height: 96, rx: 6, fill: '#081526', stroke: '#fde047', 'stroke-width': 1.8 }));
     svg.appendChild(svgEl('rect', { x: 228, y: 74, width: 84, height: 68, rx: 3, fill: '#0c1f38', stroke: '#22d3ee', 'stroke-width': 1 }));
     for (let px = 226; px <= 314; px += 12) {
       svg.appendChild(svgEl('line', { x1: px, y1: 53, x2: px, y2: 60, stroke: '#fde047', 'stroke-width': 2 }));
       svg.appendChild(svgEl('line', { x1: px, y1: 156, x2: px, y2: 163, stroke: '#fde047', 'stroke-width': 2 }));
     }
-    svg.appendChild(svgLabel(270, 104, 'AS65101', '#fde047', 11, 'middle'));
-    svg.appendChild(svgLabel(270, 120, 'ECMP CORE', '#22d3ee', 8.5, 'middle'));
+    svg.appendChild(svgLabel(270, 104, '24/7 FLEET', '#fde047', 11, 'middle'));
+    svg.appendChild(svgLabel(270, 120, '170 SCREENS', '#22d3ee', 8.5, 'middle'));
 
-    // Right VLAN output bus labels
-    svg.appendChild(svgLabel(494, 55, 'VLAN10 · CORE (174 NODES)', '#fde047', 8.5, 'end'));
-    svg.appendChild(svgLabel(494, 101, 'VLAN20 · WORKSTATIONS', '#22d3ee', 8.5, 'end'));
-    svg.appendChild(svgLabel(494, 147, 'VLAN40 · ISOLATED AV/IOT', '#10b981', 8.5, 'end'));
+    // Right display fleet tier labels
+    svg.appendChild(svgLabel(494, 55, 'BEETRONICS 24/7 USB LOOP', '#fde047', 8.5, 'end'));
+    svg.appendChild(svgLabel(494, 101, 'SURFACE / ATOM -> UBUNTU', '#22d3ee', 8.5, 'end'));
+    svg.appendChild(svgLabel(494, 147, 'LOCKED ANDROID VLC KIOSKS', '#10b981', 8.5, 'end'));
 
-    // Bottom BFD Live Oscilloscope Waveform
+    // Bottom 24/7 Playback Heartbeat Waveform
     svg.appendChild(svgEl('rect', { x: 18, y: 184, width: 484, height: 34, rx: 4, fill: '#050c16', stroke: '#1e3a5f', 'stroke-width': 1 }));
     svg.appendChild(
       svgEl('path', {
@@ -145,17 +145,17 @@ function buildGraphicalSchematicSvg(nodeId) {
         class: 'xray-scope-wave'
       })
     );
-    svg.appendChild(svgLabel(492, 196, 'BFD 150ms · FAILOVER 1.42s', '#22d3ee', 8, 'end'));
+    svg.appendChild(svgLabel(492, 196, '169/170 ACTIVE · 99%+ 24/7 UPTIME', '#22d3ee', 8, 'end'));
   } else if (nodeId === 'node-03') {
     // Concentric Zero-Trust Firewall Ring Gates + Deflected Threat Vectors + Verified Enclave Core
-    svg.appendChild(svgLabel(18, 22, 'FLUOROSCOPE // ZERO-TRUST PERIMETER RINGS & CSP LATTICE', '#22d3ee', 9.5));
+    svg.appendChild(svgLabel(18, 22, 'FLUOROSCOPE // ENDPOINT ISOLATION & STRICT CSP LATTICE', '#22d3ee', 9.5));
 
     // Concentric security rings
     svg.appendChild(svgEl('circle', { cx: 260, cy: 122, r: 86, fill: 'none', stroke: '#22d3ee', 'stroke-width': 1.4, 'stroke-dasharray': '8 5', opacity: 0.7 }));
     svg.appendChild(svgEl('circle', { cx: 260, cy: 122, r: 60, fill: 'none', stroke: '#10b981', 'stroke-width': 1.5, opacity: 0.85 }));
     svg.appendChild(svgEl('circle', { cx: 260, cy: 122, r: 34, fill: '#091c2b', stroke: '#fde047', 'stroke-width': 2 }));
-    svg.appendChild(svgLabel(260, 120, 'CIS L2', '#fde047', 10, 'middle'));
-    svg.appendChild(svgLabel(260, 133, 'ENCLAVE', '#22d3ee', 7.5, 'middle'));
+    svg.appendChild(svgLabel(260, 120, "CSP 'SELF'", '#fde047', 9.5, 'middle'));
+    svg.appendChild(svgLabel(260, 133, 'AIR-GAPPED', '#22d3ee', 7.5, 'middle'));
 
     // Blocked rogue vectors deflecting off outer ring (crimson)
     const blocked = [
@@ -170,7 +170,7 @@ function buildGraphicalSchematicSvg(nodeId) {
     svg.appendChild(svgEl('circle', { cx: 179, cy: 148, r: 4.5, fill: '#f87171' }));
     svg.appendChild(svgEl('circle', { cx: 344, cy: 96, r: 4.5, fill: '#f87171' }));
     svg.appendChild(svgLabel(28, 52, 'XSS / INLINE BLOCKED', '#f87171', 8.5));
-    svg.appendChild(svgLabel(492, 52, 'LATERAL DRIFT = 0.00%', '#f87171', 8.5, 'end'));
+    svg.appendChild(svgLabel(492, 52, '0 INNERHTML SINKS', '#f87171', 8.5, 'end'));
 
     // Verified mTLS / signed tunnel piercing cleanly into core
     svg.appendChild(svgEl('path', { d: 'M 492 174 L 352 174 L 294 126', fill: 'none', stroke: '#10b981', 'stroke-width': 2.2 }));
@@ -578,18 +578,18 @@ const ROLE_VLAN_RING = 5;
 const ROLE_ACCESS_LEAF = 6;
 
 const WAN_TOPOLOGY_NODES = [
-  // Tier 0: Dual-ISP Optical Uplinks (Gateway Diamond/Octagon Glyphs)
-  { x: 0.49, y: 0.165, tier: 0, label: 'WAN-A 10G', sub: 'PRIMARY SFP+' },
-  { x: 0.80, y: 0.165, tier: 0, label: 'WAN-B BACKUP', sub: '2.5G BGP STANDBY' },
-  // Tier 1: Redundant HA Core Routers / Firewalls (Multi-Ring Optical Halo + Hex ASIC)
-  { x: 0.49, y: 0.34, tier: 1, label: 'CORE-01', sub: 'AS65101 BGP' },
-  { x: 0.80, y: 0.34, tier: 1, label: 'CORE-02', sub: 'CORE VRRP' },
-  // Tier 2: 802.1Q VLAN Distribution Switches (Machined Chamfered Switch Glyphs)
-  { x: 0.31, y: 0.56, tier: 2, label: 'VLAN-10', sub: 'CORE · 44 NODES' },
-  { x: 0.50, y: 0.535, tier: 2, label: 'VLAN-20', sub: 'STUDIO · 52 NODES' },
-  { x: 0.71, y: 0.535, tier: 2, label: 'VLAN-30', sub: 'COMPUTE · 46 NODES' },
-  { x: 0.90, y: 0.56, tier: 2, label: 'VLAN-40', sub: 'AV/IOT · 32 NODES' },
-  // Tier 3: Enterprise Endpoint & Workstation Clusters (174 Nodes across 4 isolated VLAN enclaves)
+  // Tier 0: Content Loop Sources (Legacy Kiosk Source vs Standardized 24/7 USB Loop)
+  { x: 0.49, y: 0.165, tier: 0, label: 'LEGACY EOL', sub: 'SURFACE / ATOM' },
+  { x: 0.80, y: 0.165, tier: 0, label: '24/7 USB LOOP', sub: 'BEETRONICS STD' },
+  // Tier 1: Fleet Lifecycle Controllers (Linux Rescue & Air-Gap Isolation)
+  { x: 0.49, y: 0.34, tier: 1, label: 'LINUX-24.04', sub: 'EOL RESCUE' },
+  { x: 0.80, y: 0.34, tier: 1, label: 'FLEET-STD', sub: '24/7 DISPLAYS' },
+  // Tier 2: 170-Endpoint Fleet Segments
+  { x: 0.31, y: 0.56, tier: 2, label: 'TIER-01', sub: '24/7 SCREENS' },
+  { x: 0.50, y: 0.535, tier: 2, label: 'TIER-02', sub: 'UBUNTU 24.04' },
+  { x: 0.71, y: 0.535, tier: 2, label: 'TIER-03', sub: 'AIRGAP WIN11' },
+  { x: 0.90, y: 0.56, tier: 2, label: 'TIER-04', sub: 'LOCKED KIOSKS' },
+  // Tier 3: 170 Commercial Display & Kiosk Endpoints across 4 lifecycle tiers
   // VLAN-10 enclave (indices 8..12)
   { x: 0.16, y: 0.73, tier: 3, label: '', sub: '' },
   { x: 0.21, y: 0.81, tier: 3, label: '', sub: '' },
@@ -1348,13 +1348,13 @@ function initNeuroCanvas(audioApi) {
         ctx.font = '600 9.5px "JetBrains Mono", monospace';
         ctx.fillStyle = severed ? '#f87171' : activeStandby ? '#fde047' : i === 0 || i === 2 ? '#e2e8f0' : '#94a3b8';
         ctx.globalAlpha = severed || activeStandby ? 0.94 : 0.74;
-        ctx.fillText(severed ? 'FIBER CUT' : spec.label, nx, ny - 16);
+        ctx.fillText(severed ? 'EOL FAULT' : spec.label, nx, ny - 16);
 
         if (width >= 960 && spec.sub) {
           ctx.font = '600 8px "JetBrains Mono", monospace';
           ctx.fillStyle = severed ? '#ef4444' : activeStandby ? '#f59e0b' : '#67e8f9';
           ctx.globalAlpha = severed || activeStandby ? 0.88 : 0.54;
-          ctx.fillText(activeStandby ? 'FAILOVER ACTIVE' : spec.sub, nx, ny + 23);
+          ctx.fillText(activeStandby ? '24/7 SWAP ACTIVE' : spec.sub, nx, ny + 23);
         }
       }
     }
@@ -1390,7 +1390,7 @@ function initNeuroCanvas(audioApi) {
     }
     for (let i = 0; i < NODE_COUNT; i++) nodeSevered[i] = 0;
 
-    // Alternate / select between primary WAN-A optical uplink (0) and primary CORE-01 BGP router (2)
+    // Alternate between legacy EOL tablet tier (0) and Linux rescue controller (2)
     const hubIdx = faultCycle++ % 2 === 0 ? 0 : 2;
     severedNodeIdx = hubIdx;
     nodeSevered[hubIdx] = 1;
@@ -1398,7 +1398,7 @@ function initNeuroCanvas(audioApi) {
     shockwaveOriginY = nodeY[hubIdx];
     shockwaveProgress = 0.14;
 
-    // Clear in-flight primary spikes and immediately burst golden BGP/VRRP failover telemetry via WAN-B -> CORE-02
+    // Clear retired node spikes and immediately burst standardized 24/7 USB loop telemetry
     for (let s = 0; s < MAX_SPIKES; s++) {
       if (spikeActive[s] && isEdgeSevered(spikeEdge[s])) {
         spikeActive[s] = 0;
@@ -1411,7 +1411,7 @@ function initNeuroCanvas(audioApi) {
     }
 
     if (readoutEl) {
-      readoutEl.textContent = `WAN-A FIBER CUT (NODE-${String(hubIdx).padStart(2, '0')}) // BGP/VRRP FAILOVER REROUTE IN 1.42s · 0 SESSIONS DROPPED`;
+      readoutEl.textContent = `LEGACY TABLET EOL FAULT (NODE-${String(hubIdx).padStart(2, '0')}) // SWAPPED TO 24/7 COMMERCIAL DISPLAY · 99%+ FLEET UPTIME`;
     }
     if (audioApi && typeof audioApi.playRerouteLock === 'function') {
       audioApi.playRerouteLock();
@@ -1425,7 +1425,7 @@ function initNeuroCanvas(audioApi) {
       faultTimerId = 0;
       if (readoutEl) {
         readoutEl.textContent =
-          'DUAL-WAN TOPOLOGY // HEALED · PRIMARY FIBER RESTORED · 174/174 NODES ONLINE (99.992% SLA)';
+          'FLEET TOPOLOGY // STANDARDIZED · 169/170 ENDPOINTS ACTIVE (99%+ 24/7 UPTIME)';
       }
       if (prefersReduced || userPaused) {
         renderFrame();
@@ -1447,25 +1447,25 @@ function initNeuroCanvas(audioApi) {
     if (prefersReduced) {
       userPaused = true;
       pauseBtn.textContent = '▶ Resume Topology';
-      pauseBtn.setAttribute('aria-label', 'Resume Topology — Dual-WAN network background animation');
-      pauseBtn.setAttribute('title', 'Resume Topology — Dual-WAN network background animation');
+      pauseBtn.setAttribute('aria-label', 'Resume Topology — 170-endpoint fleet background animation');
+      pauseBtn.setAttribute('title', 'Resume Topology — 170-endpoint fleet background animation');
     }
     pauseBtn.addEventListener('click', () => {
       userPaused = !userPaused;
       if (userPaused) {
         pauseBtn.textContent = '▶ Resume Topology';
-        pauseBtn.setAttribute('aria-label', 'Resume Topology — Dual-WAN network background animation');
-        pauseBtn.setAttribute('title', 'Resume Topology — Dual-WAN network background animation');
+        pauseBtn.setAttribute('aria-label', 'Resume Topology — 170-endpoint fleet background animation');
+        pauseBtn.setAttribute('title', 'Resume Topology — 170-endpoint fleet background animation');
         if (readoutEl) {
-          readoutEl.textContent = 'DUAL-WAN TOPOLOGY // PAUSED BY OPERATOR';
+          readoutEl.textContent = 'FLEET TOPOLOGY // PAUSED BY OPERATOR';
         }
       } else {
         pauseBtn.textContent = '⏸ Pause Topology';
-        pauseBtn.setAttribute('aria-label', 'Pause Topology — Dual-WAN network background animation');
-        pauseBtn.setAttribute('title', 'Pause Topology — Dual-WAN network background animation');
+        pauseBtn.setAttribute('aria-label', 'Pause Topology — 170-endpoint fleet background animation');
+        pauseBtn.setAttribute('title', 'Pause Topology — 170-endpoint fleet background animation');
         if (readoutEl) {
           readoutEl.textContent =
-            'DUAL-WAN TOPOLOGY // AS65101 · BFD 150ms HEARTBEAT & 802.1Q VLAN ROUTING ACTIVE';
+            'FLEET TOPOLOGY // 170 ENDPOINTS · UBUNTU 24.04 KIOSKS · AIR-GAPPED WIN11 · 24/7 COMMERCIAL DISPLAYS';
         }
       }
       syncLoop();
@@ -1538,7 +1538,7 @@ function initNeuroCanvas(audioApi) {
 }
 
 // =================================================================
-// 4. Interactive "Nine Orders of Magnitude" Zoom Instrument (3.0 ns -> 1.42 s)
+// 4. Interactive "Ten Orders of Magnitude" Zoom Instrument (3.0 ns -> 60.0 s)
 // =================================================================
 const SCALE_DOMAINS = [
   {
@@ -1586,24 +1586,40 @@ const SCALE_DOMAINS = [
   {
     maxVal: 1000,
     stopVal: 1000,
-    expText: '10⁰ s',
-    clockText: '1.42 s // 174-NODE MULTI-WAN RING',
-    badge: 'SCALE 04 / 04 · ENTERPRISE TOPOLOGY',
-    metric: '1.42 s',
-    liveShort: '1.42 s — 174-Node Dual-WAN Failover',
-    ariaText: '1.42 seconds — 174-Node Multi-Site Enterprise Dual-WAN Failover',
-    title: '174-Node Multi-Site Automatic Failover',
-    desc: 'Zooming out across an entire organization: each hardened workstation becomes one node in a segmented 802.1Q VLAN mesh where BGP/VRRP detects an ISP cut in 150 ms and fails over in 1.42 s.',
-    boundary: 'Dual-ISP Fiber · Strict RFC1918 VLAN ACLs · 99.992% Verified Uptime',
-    impact: 'An entire office survives a fiber cut mid-call without dropping active sessions or exposing internal data.'
+    expText: '10¹ s',
+    clockText: '60.0 s // 170-ENDPOINT 24/7 FLEET LOOP',
+    badge: 'SCALE 04 / 04 · 24/7 DISPLAY FLEET',
+    metric: '60.0 s',
+    liveShort: '60.0 s — 170-Endpoint 24/7 Fleet Loop',
+    ariaText: '60.0 seconds — 170-Endpoint 24/7 Commercial Display & Linux Kiosk Fleet',
+    title: '170-Endpoint 24/7 Commercial Display Fleet',
+    desc: 'Zooming out across a 365-day public venue: 170 commercial screens and kiosks run continuous 60-second USB media loops—combining 24/7 Beetronics displays, Ubuntu 24.04 EOL tablet/PC-stick rescues, and offline air-gapped Windows 11 nodes.',
+    boundary: 'High-Endurance USB Loops · Air-Gapped & Ubuntu 24.04 Nodes · 99%+ 24/7 Uptime',
+    impact: 'Practical lifecycle engineering keeps 169–170 endpoints running year-round without wasteful rip-and-replace budgets.'
   }
 ];
 
+const LOG_SCALE_KNOTS = [
+  [0.0, Math.log10(3e-9)],
+  [0.478, Math.log10(4.2e-5)],
+  [0.777, Math.log10(1.66e-2)],
+  [1.0, Math.log10(60.0)]
+];
+
 function formatLogTime(norm) {
-  // Maps 0..1 logarithmically from 3e-9 s (3.0 ns) to 1.42 s (~8.67 orders of magnitude)
-  const minLog = Math.log10(3e-9);
-  const maxLog = Math.log10(1.42);
-  const sec = Math.pow(10, minLog + norm * (maxLog - minLog));
+  // Piecewise-logarithmic interpolation calibrated to the 4 physical domain detents (3.0 ns -> 60.0 s)
+  const clamped = Math.max(0, Math.min(1, norm));
+  let logSec = LOG_SCALE_KNOTS[LOG_SCALE_KNOTS.length - 1][1];
+  for (let i = 0; i < LOG_SCALE_KNOTS.length - 1; i++) {
+    const [x0, y0] = LOG_SCALE_KNOTS[i];
+    const [x1, y1] = LOG_SCALE_KNOTS[i + 1];
+    if (clamped <= x1) {
+      const t = x1 > x0 ? (clamped - x0) / (x1 - x0) : 0;
+      logSec = y0 + t * (y1 - y0);
+      break;
+    }
+  }
+  const sec = Math.pow(10, logSec);
   const exp = Math.floor(Math.log10(sec));
   const supMap = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
   const expStr = String(exp)
@@ -1619,7 +1635,7 @@ function formatLogTime(norm) {
   } else if (sec < 1) {
     human = `${(sec * 1e3).toFixed(1)} ms`;
   } else {
-    human = `${sec.toFixed(2)} s`;
+    human = `${sec.toFixed(1)} s`;
   }
   return { expLabel: `10${expStr} s`, human };
 }
@@ -1912,7 +1928,7 @@ function initScaleInstrument(audioApi) {
       ctx.restore();
     }
 
-    // Layer 4 (0.72 .. 1.00): 174-Node Multi-Site Enterprise Dual-WAN Ring
+    // Layer 4 (0.72 .. 1.00): 170-Endpoint 24/7 Commercial Display & Kiosk Fleet Ring
     const w4 = Math.max(0, (norm - 0.7) / 0.3);
     if (w4 > 0.01) {
       const alpha4 = Math.min(1, w4);
@@ -1926,7 +1942,7 @@ function initScaleInstrument(audioApi) {
         { x: 176, y: 78, r: 18, color: '#10b981' }
       ];
 
-      // Dual-WAN redundant fiber ring
+      // 24/7 Fleet lifecycle loop ring
       ctx.strokeStyle = '#22d3ee';
       ctx.lineWidth = 2.4;
       ctx.beginPath();
@@ -1936,7 +1952,7 @@ function initScaleInstrument(audioApi) {
       ctx.closePath();
       ctx.stroke();
 
-      // Optical BGP packet beacons traveling along the 3 redundant fiber legs
+      // Optical USB loop telemetry beacons traveling along the 3 fleet tiers
       const legT = (phase * 0.55) % 1;
       for (let leg = 0; leg < 3; leg++) {
         const sA = sites[leg];
@@ -1955,7 +1971,7 @@ function initScaleInstrument(audioApi) {
         ctx.fill();
       }
 
-      // Satellite endpoint clusters around each site (representing 174 hardened machines)
+      // Satellite endpoint clusters around each tier (representing 170 hardened endpoints)
       for (let sIdx = 0; sIdx < sites.length; sIdx++) {
         const site = sites[sIdx];
         for (let k = 0; k < 8; k++) {

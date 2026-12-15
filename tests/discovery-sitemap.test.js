@@ -100,7 +100,7 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     );
     expect(agentCard.name).toBe('daca.me');
     expect(agentCard.description).toContain('Hugo Luna');
-    expect(agentCard.description).toMatch(/zero-downtime business networks/i);
+    expect(agentCard.description).toMatch(/24\/7 endpoint & network infrastructure/i);
     expect(agentCard.description).toMatch(/workstations/i);
     expect(agentCard.description).toMatch(/Irving & DFW/i);
     expect(agentCard.supportedInterfaces).toEqual(
@@ -186,7 +186,7 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     const jsonLd = JSON.parse(jsonLdRaw);
     const techArticle = jsonLd['@graph'].find((node) => node['@type'] === 'TechArticle');
     expect(techArticle.author.jobTitle).toBe(
-      'Founder of DaedalusX64 · Systems & Security Architect'
+      'DaedalusX64 Core Contributor (Shinydude100) · Systems & Security Architect'
     );
   });
 

@@ -36,7 +36,7 @@ describe('UI Interactions', () => {
         document.body.innerHTML = `
             <div class="interactive-card">Card Content</div>
             <span class="node-load">0.34</span>
-            <span class="node-uptime">99.992</span>
+            <span class="node-uptime">99+</span>
             <span class="node-mem">42.5</span>
         `;
 
@@ -152,7 +152,7 @@ describe('UI Interactions', () => {
             jest.advanceTimersByTime(15000);
 
             expect(document.querySelector('.node-load').textContent).toBe('0.34');
-            expect(document.querySelector('.node-uptime').textContent).toBe('99.992');
+            expect(document.querySelector('.node-uptime').textContent).toBe('99+');
             expect(document.querySelector('.node-mem').textContent).toBe('42.5');
         });
     });
@@ -268,7 +268,7 @@ describe('UI Interactions', () => {
             expect(kpiCells).toHaveLength(4);
             const kpiText = hero.querySelector('.hero-kpi-strip').textContent;
             expect(kpiText).toContain('170+');
-            expect(kpiText).toContain('1.42s');
+            expect(kpiText).toContain('Ubuntu');
             expect(kpiText).toContain('60 FPS');
             expect(kpiText).toContain('~15m');
 

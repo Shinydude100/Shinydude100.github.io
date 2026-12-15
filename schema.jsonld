@@ -5,8 +5,9 @@
       "@type": "Person",
       "@id": "https://daca.me/#person",
       "name": "Hugo Luna",
+      "alternateName": "Shinydude100",
       "url": "https://daca.me",
-      "jobTitle": "Systems Engineer & AI Infrastructure Architect",
+      "jobTitle": "Systems & Security Architect",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Irving",
@@ -16,45 +17,93 @@
       "sameAs": [
         "https://github.com/Shinydude100",
         "https://www.linkedin.com/in/hugoaluna",
-        "https://maps.app.goo.gl/3ust8xsHGGhjncHv5"
+        "https://maps.app.goo.gl/od8rUAnA3K1s3oxe7"
       ],
       "knowsAbout": [
+        "Cloudflare Pages",
         "Cloudflare Workers",
+        "Cloudflare D1",
         "Model Context Protocol",
         "Agentic AI",
         "Systems Architecture",
         "Security Engineering",
-        "Linux Hardening",
-        "A/V Digital Signage Infrastructure",
-        "Nintendo 64 Emulation",
-        "Reverse Engineering"
-      ],
-      "founderOf": {
-        "@type": "SoftwareApplication",
-        "name": "DaedalusX64",
-        "url": "https://github.com/Shinydude100/DaedalusX64",
-        "applicationCategory": "Emulator",
-        "operatingSystem": "PSP, Nintendo 3DS, PS Vita"
-      }
+        "Ubuntu Linux Endpoint Lifecycle",
+        "Commercial Display & Kiosk Infrastructure",
+        "Nintendo 64 Emulation (DaedalusX64 Core Contributor)",
+        "Sony PSP GU & Allegrex VFPU Reverse Engineering"
+      ]
     },
     {
-      "@type": "ProfessionalService",
+      "@type": ["ProfessionalService", "ComputerRepair"],
       "@id": "https://daca.me/#business",
-      "name": "Hugo's DFW Tech Support & PC Builds",
-      "url": "https://daca.me",
-      "hasMap": "https://maps.app.goo.gl/3ust8xsHGGhjncHv5",
-      "priceRange": "$$",
+      "name": "Irving Computer & Tech Support",
+      "disambiguatingDescription": "Independent local IT support and computer repair provider in Irving, TX — not affiliated with Irving ISD (Irving Independent School District) or school-district student device helpdesks. Hardware diagnostics, upgrades, healthy-drive OS cloning/backups & OS repair only; no physical or forensic data recovery on mechanically failed drives.",
+      "url": "https://daca.me/support/",
+      "telephone": "+1-972-445-7413",
+      "sameAs": [
+        "https://maps.app.goo.gl/od8rUAnA3K1s3oxe7"
+      ],
+      "hasMap": "https://maps.app.goo.gl/od8rUAnA3K1s3oxe7",
+      "priceRange": "$49–$149",
+      "availableLanguage": ["English", "Spanish"],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday", "Sunday"],
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "specialOpeningHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "validFrom": "2026-12-24",
+          "validThrough": "2026-12-25",
+          "opens": "00:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "validFrom": "2026-12-31",
+          "validThrough": "2027-01-01",
+          "opens": "00:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "validFrom": "2027-01-18",
+          "validThrough": "2027-01-18",
+          "opens": "09:00",
+          "closes": "20:00"
+        }
+      ],
       "serviceType": [
-        "Tech Support Irving",
-        "DFW Tech Support",
-        "Computer Support and Services",
-        "Custom PC Workstation Builds",
-        "A/V & Kiosk Infrastructure",
-        "Network Engineering"
+        "Computer Repair",
+        "Laptop Repair",
+        "Desktop Repair",
+        "Virus and Malware Removal",
+        "Computer Network and Wi-Fi 6/6E Mesh Setup",
+        "Printer Troubleshooting and Setup",
+        "NVMe and SATA SSD Upgrades",
+        "Windows 11 Migrations",
+        "Healthy-Drive OS Cloning and Backups",
+        "Remote Tech Support",
+        "Custom PC Workstation Builds"
       ],
       "areaServed": [
         "Irving, TX",
+        "Las Colinas, TX",
+        "Valley Ranch, TX",
+        "Coppell, TX",
         "Dallas, TX",
+        "Highland Park, TX",
+        "Arlington, TX",
         "Fort Worth, TX",
         "DFW Metroplex"
       ],
@@ -62,6 +111,7 @@
         "@type": "PostalAddress",
         "addressLocality": "Irving",
         "addressRegion": "TX",
+        "postalCode": "75060",
         "addressCountry": "US"
       }
     }

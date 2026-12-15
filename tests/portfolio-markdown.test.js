@@ -30,24 +30,23 @@ describe('Markdown Content Negotiation (portfolio.md) & Post-PR #102 README Sync
         });
 
         it('includes all 4 Hero KPIs matching index.html verbatim', () => {
-            expect(portfolioMd).toContain('170+ Enterprise Nodes');
-            expect(portfolioMd).toContain('99.992%');
-            expect(portfolioMd).toContain('1.42s WAN Failover');
+            expect(portfolioMd).toContain('170+ 24/7 Endpoints');
+            expect(portfolioMd).toContain('99%+');
+            expect(portfolioMd).toContain('Ubuntu 24.04 & Air-Gap');
             expect(portfolioMd).toContain('60 FPS N64 Emulation');
             expect(portfolioMd).toContain('~15m Incident Response');
         });
 
         it('documents all 3 Problems I Solve outcomes with measured metrics', () => {
             expect(portfolioMd).toContain('## Problems I Solve');
-            expect(portfolioMd).toContain('01 // Outages & Unreliable Office Networks');
-            expect(portfolioMd).toContain('< 1.8s');
-            expect(portfolioMd).toContain('802.1Q');
+            expect(portfolioMd).toContain('01 // Aging Hardware Fleets & 24/7 Display Downtime');
+            expect(portfolioMd).toContain('99%+');
+            expect(portfolioMd).toContain('Ubuntu Linux 24.04 LTS');
             expect(portfolioMd).toContain('02 // Slow Renders & Workstation Crashes');
             expect(portfolioMd).toContain('≤ 21 dBA');
             expect(portfolioMd).toContain('24h Prime95 + MemTest86');
             expect(portfolioMd).toContain('03 // Security Gaps & Blue-Screen Loops');
-            expect(portfolioMd).toContain('0.00%');
-            expect(portfolioMd).toContain('4.2m');
+            expect(portfolioMd).toContain('innerHTML');
             expect(portfolioMd).toContain("script-src 'self'");
         });
 
@@ -66,8 +65,8 @@ describe('Markdown Content Negotiation (portfolio.md) & Post-PR #102 README Sync
 
         it('aligns Core Expertise, Custom Workstations, Case Studies (CASE_01–CASE_03), and win_maintenance_routine.ps1 with index.html', () => {
             // Core Expertise & Custom Workstations
-            expect(portfolioMd).toContain('Multi-Site Enterprise Network Operations');
-            expect(portfolioMd).toContain('Endpoint Protection & Incident Response');
+            expect(portfolioMd).toContain('24/7 Commercial Display & Endpoint Fleet Operations');
+            expect(portfolioMd).toContain('Endpoint Protection & Web Platform Hardening');
             expect(portfolioMd).toContain('Custom Creative & CAD Workstations');
             expect(portfolioMd).toContain('Local AI & Virtualization Servers');
             expect(portfolioMd).toContain('14.2 GB/s');
@@ -76,7 +75,7 @@ describe('Markdown Content Negotiation (portfolio.md) & Post-PR #102 README Sync
             expect(portfolioMd).toContain('TPM 2.0 LUKS');
 
             // Case Studies
-            expect(portfolioMd).toContain('CASE_01 // ENTERPRISE HA');
+            expect(portfolioMd).toContain('CASE_01 // FLEET LIFECYCLE');
             expect(portfolioMd).toContain('CASE_02 // LOW-LEVEL C++');
             expect(portfolioMd).toContain('CASE_03 // AGENTIC EDGE');
 
@@ -114,8 +113,8 @@ describe('Markdown Content Negotiation (portfolio.md) & Post-PR #102 README Sync
             expect(readmeMd).toContain('<details>');
         });
 
-        it('documents all 8 remote /mcp tools exposed by Shinydude100/remote-mcp-server', () => {
-            expect(readmeMd).toMatch(/8\s+(remote|custom)\s+tools/i);
+        it('documents remote /mcp tools exposed by Shinydude100/remote-mcp-server without hardcoded stale tool counts', () => {
+            expect(readmeMd).not.toMatch(/\b[68]\s+(remote|custom)?\s*tools\b/i);
             const expectedTools = [
                 'get_agentic_status',
                 'get_services',
@@ -172,12 +171,14 @@ describe('Markdown Content Negotiation (portfolio.md) & Post-PR #102 README Sync
     });
 
     describe('llms.txt preservation & pure Markdown hygiene guardrails', () => {
-        it('preserves canonical llms.txt discovery links and includes the Irving IT Support & Laptop Repair block', () => {
+        it('preserves canonical llms.txt discovery links and includes the Irving Computer & Tech Support block', () => {
             expect(llmsTxt).toContain('[Portfolio](https://daca.me/portfolio.md)');
             expect(llmsTxt).toContain('## Irving IT Support & Laptop Repair');
+            expect(llmsTxt).toContain('Official Brand Name: Irving Computer & Tech Support');
             expect(llmsTxt).toContain('https://daca.me/support/');
             expect(llmsTxt).toContain('https://daca.me/support/#book');
             expect(llmsTxt).toContain('no physical or forensic data recovery');
+            expect(llmsTxt).toContain('not affiliated with Irving ISD');
         });
 
         it('keeps portfolio.md pure Markdown without embedded HTML script or style blocks', () => {

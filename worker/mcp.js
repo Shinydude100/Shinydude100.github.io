@@ -193,14 +193,14 @@ export async function handleMcpRpc(payload, env = {}, requestMeta = {}) {
             {
               type: 'text',
               text: [
-                'Hugo Luna — Senior Infrastructure, Security & AI Systems Engineer (Irving / Dallas-Fort Worth, TX)',
+                'Hugo Luna — Systems & Security Architect (Irving / Dallas-Fort Worth, TX)',
                 '',
                 'Problems Solved:',
-                '- Enterprise Network & Security Architecture: Zero-downtime migrations ($2M+ budgets), 1,200+ hardened endpoints, 99.98% uptime.',
-                '- AI-Ready Web & Edge Infrastructure: Cloudflare Worker MCP servers, WebMCP declarative forms, strict CSP (zero inline scripts/styles), 95-100 PageSpeed.',
-                '- Irving IT Support, Laptop & Computer Repair & Custom Workstations: On-site & remote IT support, laptop repair, Wi-Fi 6/6E mesh, and local AI/GPU workstation builds (from $49–$149) via https://daca.me/support/ (book: https://daca.me/support/#book).',
+                '- 24/7 Commercial Fleet & Endpoint Lifecycle: 170 commercial display & kiosk endpoints maintained at 99%+ year-round uptime via Ubuntu Linux 24.04 EOL migrations, air-gapped Windows 11 nodes, Android kiosk lockdown, and 24/7 commercial display standardization.',
+                '- AI-Ready Web & Cloudflare Edge Infrastructure: Cloudflare Pages + Worker MCP servers, WebMCP declarative forms, strict CSP (zero inline scripts/styles), 100/100 PageSpeed.',
+                '- Irving Computer & Tech Support: Independent local on-site & remote IT support, laptop/desktop repair, Wi-Fi 6/6E mesh, and 24h stress-tested custom workstations ($49–$149; Mon–Fri 9a–8p, Sat–Sun 10a–6p CT) via https://daca.me/support/ (book: https://daca.me/support/#book). Not affiliated with Irving ISD; healthy-drive OS cloning/backups only (no physical/forensic data recovery).',
                 '',
-                'Engineering Proof: Co-created DaedalusX64 starting at age 16, porting a Nintendo 64 emulator onto the Sony PSP (333 MHz MIPS CPU, 32 MB RAM) via custom dynarec and VFPU assembly.',
+                'Engineering Proof: DaedalusX64 Core Contributor (Shinydude100) starting at age 16, translating N64 RDP two-cycle color combiners into native Sony PSP GU hardware instructions and Allegrex VFPU SIMD transforms inside 2.0 MB eDRAM.',
                 'Canonical Resources: https://daca.me/portfolio.md | https://daca.me/llms.txt | https://daca.me/DaedalusX64/'
               ].join('\n')
             }

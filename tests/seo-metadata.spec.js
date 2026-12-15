@@ -66,7 +66,8 @@ test.describe('Google SERP Metadata, Canonical/Social Parity & WebMCP Integratio
       const parsed = JSON.parse(ldEl.textContent);
       return Array.isArray(parsed['@graph']) ? parsed['@graph'].map((n) => n['@type']) : null;
     });
-    expect(graphTypes).toEqual(['Person', 'ProfessionalService']);
+    expect(graphTypes[0]).toBe('Person');
+    expect([].concat(graphTypes[1])).toContain('ProfessionalService');
 
     // Single main <h1> aligns with SERP description hook
     await expect(page.locator('main h1')).toHaveCount(1);

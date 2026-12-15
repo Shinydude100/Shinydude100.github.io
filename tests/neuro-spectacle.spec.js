@@ -21,12 +21,12 @@ test.describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle E2E', () =
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
 
-    // 1. Hero 4-Tier Dual-WAN Light-Transport & BGP/VRRP Failover Fiber Cut
+    // 1. Hero 4-Tier 170-Endpoint 24/7 Fleet Light-Transport & EOL Tablet Swap
     await expect(page.locator('#neuro-synapse-canvas')).toBeVisible();
     await page.locator('#neuro-fault-btn').click();
-    await expect(page.locator('#neuro-readout')).toContainText('BGP/VRRP FAILOVER REROUTE IN 1.42s');
+    await expect(page.locator('#neuro-readout')).toContainText('SWAPPED TO 24/7 COMMERCIAL DISPLAY');
 
-    // 2. Interactive "Nine Orders of Magnitude" Zoom Scrubber (#scale-instrument)
+    // 2. Interactive "Ten Orders of Magnitude" Zoom Scrubber (#scale-instrument)
     const scrubber = page.locator('#scale-scrubber');
     await scrubber.scrollIntoViewIfNeeded();
     await expect(scrubber).toBeVisible();
@@ -37,8 +37,8 @@ test.describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle E2E', () =
     await expect(scrubber).toHaveAttribute('aria-valuetext', /16\.\d ms|17\.\d ms/);
 
     await page.locator('.scale-detent-btn[data-scale-stop="1000"]').click();
-    await expect(page.locator('#scale-stage-title')).toContainText('174-Node');
-    await expect(scrubber).toHaveAttribute('aria-valuetext', /1\.42 s/);
+    await expect(page.locator('#scale-stage-title')).toContainText('170-Endpoint');
+    await expect(scrubber).toHaveAttribute('aria-valuetext', /60\.0 s/);
 
     // 3. Graphical SVG Fluoroscope X-Ray Lens (5 SVG schematics, zero text-box lists, unobstructed Inspect buttons)
     await expect(page.locator('.card-xray-layer > svg.xray-svg-schematic')).toHaveCount(5);
