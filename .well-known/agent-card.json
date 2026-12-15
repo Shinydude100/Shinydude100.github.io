@@ -1,6 +1,6 @@
 {
   "agent": "daca.me",
-  "description": "Hugo Luna — Systems & Security Architect in Irving & DFW, TX delivering zero-downtime business networks, 24h stress-tested custom workstations, local IT consulting, and Cloudflare Worker MCP infrastructure.",
+  "description": "Hugo Luna — Systems & Security Architect in Irving & DFW, TX delivering reliable 24/7 endpoint & network infrastructure, 24h stress-tested custom workstations, Irving Computer & Tech Support (independent local IT — not affiliated with Irving ISD), and Cloudflare Pages/Worker MCP platforms.",
   "name": "daca.me",
   "version": "1.1.0",
   "url": "https://daca.me",
@@ -18,23 +18,23 @@
   "skills": [
     {
       "id": "enterprise-network-security",
-      "name": "Enterprise Network & Security Architecture",
-      "description": "Zero-downtime network migrations ($2M+ budgets), 1,200+ hardened endpoints, and 99.98% uptime systems infrastructure"
+      "name": "Endpoint Lifecycle, Network Segmentation & Security Hardening",
+      "description": "170-endpoint 24/7 commercial display & kiosk fleet management at 99%+ year-round uptime, Ubuntu Linux 24.04 EOL migrations, air-gapped Windows 11 nodes, and strict CSP/browser security"
     },
     {
       "id": "custom-workstations-dfw",
-      "name": "Custom Workstations & Irving/DFW IT Consulting",
-      "description": "24-hour stress-tested AI/CAD workstation builds, on-site commercial IT, A/V, and digital signage support across Dallas-Fort Worth"
+      "name": "Irving Computer & Tech Support + Custom Workstations",
+      "description": "24-hour stress-tested AI/CAD workstation builds and on-site/remote laptop, computer & Wi-Fi 6/6E support across Irving, Las Colinas & DFW (independent provider, not affiliated with Irving ISD; no physical/forensic data recovery)"
     },
     {
       "id": "agentic-web-mcp",
-      "name": "Agentic Web & Cloudflare Worker MCP",
-      "description": "Streamable HTTP MCP servers (/mcp), declarative WebMCP forms, strict CSP hardening, and 95-100 PageSpeed optimization"
+      "name": "Agentic Web, Cloudflare Pages & Worker MCP",
+      "description": "Streamable HTTP MCP servers (/mcp) with D1 persistence, declarative WebMCP forms, strict CSP hardening, and 100/100 PageSpeed optimization"
     },
     {
       "id": "bare-metal-systems-daedalusx64",
-      "name": "Bare-Metal Systems Engineering (DaedalusX64)",
-      "description": "Low-level C++, MIPS dynamic recompilation, and Sony PSP GU hardware graphics engineering started at age 16"
+      "name": "Bare-Metal Systems Engineering (DaedalusX64 Core Contributor)",
+      "description": "Low-level C++, N64 RDP-to-Sony PSP GU hardware color combiners, and Allegrex MIPS R4000 / VFPU SIMD graphics optimization started at age 16"
     }
   ]
 }

@@ -9,7 +9,7 @@ Read this file first before planning, editing, or delegating work in `Shinydude1
 - `/admin/` (`admin/index.html`, `admin/admin.js`, `assets/admin.css`) — D1-backed appointment & dispatch CRM.
 - `assets/core.css` & `fonts/*.woff2` — Shared cascade-layered design tokens (`@layer reset, tokens, base, layout, components, utilities`) and self-hosted variable fonts.
 - `worker/` (`worker/index.ts`, `worker/contact.js`, `worker/mcp.js`, `worker/migrations/`) & `wrangler.toml` — Cloudflare Worker serving `/api/contact` (D1 intake) and `/mcp` + `/messages` (Streamable HTTP MCP JSON-RPC).
-- Agentic & SEO Discovery (`llms.txt`, `portfolio.md`, `schema.jsonld`, `.well-known/mcp.json`, `.well-known/agent-card.json`) — Static canonical discovery files served directly by GitHub Pages.
+- Agentic & SEO Discovery (`llms.txt`, `portfolio.md`, `schema.jsonld`, `.well-known/mcp.json`, `.well-known/agent-card.json`) — Static canonical discovery files served directly by Cloudflare Pages (`_headers`).
 
 ## 2. Branch, Scope & Protected-File Rules
 1. **Never push directly to `main`.** Always create a focused feature branch (`git push -u origin HEAD:refs/heads/<branch>`) and open a Pull Request against `main`. Never commit `.agents/`, `test-results/`, or scratch files.

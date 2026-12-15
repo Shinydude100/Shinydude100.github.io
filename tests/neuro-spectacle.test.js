@@ -107,7 +107,7 @@ describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle Engine', () => 
     expect(document.body.getAttribute('data-xray-mode')).toBe('full');
   });
 
-  it('scrubs continuously across 9 orders of magnitude (3.0 ns -> 1.42 s), updates aria-valuetext & --control-value, and syncs detent buttons', () => {
+  it('scrubs continuously across 10 orders of magnitude (3.0 ns -> 60.0 s), updates aria-valuetext & --control-value, and syncs detent buttons', () => {
     const canvas = document.createElement('canvas');
     canvas.id = 'scale-zoom-canvas';
     canvas.width = 760;
@@ -142,18 +142,18 @@ describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle Engine', () => 
     expect(slider.style.getPropertyValue('--control-value')).toBe('0');
     expect(slider.getAttribute('aria-valuetext')).toContain('3.0 ns');
 
-    // Click 4th detent (1.42 s Multi-WAN Failover)
+    // Click 4th detent (60.0 s 170-Endpoint 24/7 Commercial Display Fleet)
     btns[3].click();
     expect(scaleApi.getActiveDomainIndex()).toBe(3);
     expect(slider.value).toBe('1000');
     expect(slider.style.getPropertyValue('--control-value')).toBe('1000');
-    expect(slider.getAttribute('aria-valuetext')).toContain('1.42 s');
-    expect(stageTitle.textContent).toContain('174-Node');
+    expect(slider.getAttribute('aria-valuetext')).toContain('60.0 s');
+    expect(stageTitle.textContent).toContain('170-Endpoint');
     expect(btns[3].getAttribute('aria-current')).toBe('true');
     expect(btns[0].hasAttribute('aria-current')).toBe(false);
   });
 
-  it('supports WCAG 2.2.2 Pause/Resume without aria-pressed collision and renders curved 4-tier Dual-WAN fiber trunks + 1.42s BGP failover rerouting', () => {
+  it('supports WCAG 2.2.2 Pause/Resume without aria-pressed collision and renders curved 4-tier 170-endpoint fleet trunks + EOL display swap rerouting', () => {
     const hero = document.createElement('section');
     hero.id = 'hero';
     hero.getBoundingClientRect = () => ({ width: 1280, height: 720, left: 0, top: 0 });
@@ -172,23 +172,23 @@ describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle Engine', () => 
 
     const api = initNeuroCanvas();
     expect(mockCtx.quadraticCurveTo).toHaveBeenCalled();
-    expect(mockCtx.fillText).toHaveBeenCalledWith('WAN-A 10G', expect.any(Number), expect.any(Number));
-    expect(mockCtx.fillText).toHaveBeenCalledWith('CORE-02', expect.any(Number), expect.any(Number));
+    expect(mockCtx.fillText).toHaveBeenCalledWith('LEGACY EOL', expect.any(Number), expect.any(Number));
+    expect(mockCtx.fillText).toHaveBeenCalledWith('FLEET-STD', expect.any(Number), expect.any(Number));
 
     faultBtn.click();
     expect(api.getSeveredNode()).toBeGreaterThanOrEqual(0);
-    expect(readout.textContent).toContain('BGP/VRRP FAILOVER REROUTE IN 1.42s');
+    expect(readout.textContent).toContain('SWAPPED TO 24/7 COMMERCIAL DISPLAY');
 
     jest.advanceTimersByTime(4300);
     expect(api.getSeveredNode()).toBe(-1);
-    expect(readout.textContent).toContain('HEALED');
-    expect(readout.textContent).toContain('174/174 NODES ONLINE');
+    expect(readout.textContent).toContain('STANDARDIZED');
+    expect(readout.textContent).toContain('169/170 ENDPOINTS ACTIVE');
 
     pauseBtn.click();
     expect(api.isPaused()).toBe(true);
     expect(pauseBtn.textContent).toBe('▶ Resume Topology');
     expect(pauseBtn.hasAttribute('aria-pressed')).toBe(false);
-    expect(readout.textContent).toContain('DUAL-WAN TOPOLOGY // PAUSED BY OPERATOR');
+    expect(readout.textContent).toContain('FLEET TOPOLOGY // PAUSED BY OPERATOR');
   });
 
   it('keeps Web Audio muted by default and separates WebKit & Firefox slider pseudo-selectors in CSS', () => {

@@ -426,21 +426,26 @@ function initWebMCP() {
 
             mc.registerTool({
                 name: 'get_services_and_pricing',
-                description: 'Lists consulting and local DFW technical support offerings and pricing from Hugo Luna. Use when the user asks about services, rates, or booking.',
+                description: 'Lists consulting and Irving Computer & Tech Support offerings, pricing, hours, and boundaries from Hugo Luna. Use when the user asks about services, rates, or booking.',
                 inputSchema: { type: 'object', properties: {} },
                 execute() {
                     return {
+                        business_name: 'Irving Computer & Tech Support',
+                        not_affiliated_with: ['Irving ISD'],
+                        hours: 'Mon–Fri 9:00 AM – 8:00 PM | Sat 10:00 AM – 6:00 PM | Sun 10:00 AM – 6:00 PM (America/Chicago)',
                         enterprise_consulting: [
-                            { name: 'Agentic Web Transformations', price: '$5,000–$10,000' },
+                            { name: 'Agentic Web & Security Engineering Transformations', price: '$5,000–$10,000' },
                             { name: 'Cloudflare Worker MCP Deployments', price: 'Custom' },
-                            { name: 'PageSpeed & Critical Rendering Path Optimization', price: 'Custom' }
+                            { name: 'PageSpeed & Strict CSP Hardening', price: 'Custom' }
                         ],
                         dfw_local_support: [
-                            { name: 'Computer Repair & Crash Recovery', price: '$69–$99' },
-                            { name: 'SSD / RAM Speed Upgrade', price: 'From $99 + parts' },
-                            { name: 'Wi-Fi & Mesh Network Setup', price: '$129 flat' },
-                            { name: 'Workstations & Custom Builds', price: '$149 consultation/build' }
+                            { name: 'Remote IT Support Consultation', price: '$49' },
+                            { name: 'Laptop, Desktop, Virus & Computer Repair', price: '$69–$99' },
+                            { name: 'NVMe / SATA SSD & RAM Speed Upgrades', price: 'From $99 + parts at cost' },
+                            { name: 'Home & Small-Business IT & Wi-Fi 6/6E Mesh Setup', price: '$129 flat' },
+                            { name: 'Custom PC & Workstation Builds', price: '$149 build/validation' }
                         ],
+                        service_boundary: 'Healthy-drive OS cloning/backups & OS repair only; no physical or forensic data recovery on mechanically failed drives.',
                         booking_url: 'https://daca.me/support/#book'
                     };
                 },
@@ -632,29 +637,29 @@ const NODE_ORDER = ['node-01', 'node-02', 'node-03', 'node-rx1', 'node-rx2'];
 
 const NODE_TELEMETRY_CATALOG = {
     'node-01': {
-        code: 'NODE-01 // CLUSTER_HA',
-        status: 'BGP_ACTIVE',
-        title: 'High-Availability Systems Infrastructure',
-        summary: 'Multi-node distributed physical core across 174 fleet hosts with dual-stacked BGP peering, redundant L3 core switches, and automated multi-WAN health failover across DFW campus sites.',
+        code: 'NODE-01 // FLEET_OPS',
+        status: '24/7_ACTIVE',
+        title: '24/7 Commercial Display & Endpoint Fleet Operations',
+        summary: 'Hardware lifecycle, OS hardening, and continuous 24/7 playback management across 170 commercial display and kiosk endpoints at a high-traffic DFW public venue—extending EOL hardware via Ubuntu Linux 24.04, offline air-gapping, and standardized 24/7 commercial screens.',
         kpis: [
-            { label: 'SLA UPTIME', value: '99.992%' },
-            { label: 'FLEET HOSTS', value: '174 / 174' },
-            { label: 'TRUNK FABRIC', value: '10GbE LACP' },
-            { label: 'FAILOVER', value: '< 1.2s' }
+            { label: 'FLEET UPTIME', value: '99%+' },
+            { label: 'ACTIVE NODES', value: '169 / 170' },
+            { label: 'SCHEDULE', value: '24/7 · 365d' },
+            { label: 'EOL RESCUE', value: 'Ubuntu 24.04' }
         ],
         specs: [
-            { term: 'Control Plane', value: 'FRRouting BGPv4/v6 + VRRP Keepalived HA pair' },
-            { term: 'Switching Fabric', value: 'Dual 10GbE SFP+ LACP trunking (IEEE 802.3ad)' },
-            { term: 'Segmentation', value: 'Strict 802.1Q trunk isolation (Mgmt / AV / Fleet)' },
-            { term: 'Observability', value: 'Prometheus + Grafana + syslog TLS alerting' }
+            { term: 'Primary Standard', value: 'Beetronics 24/7 commercial displays with high-endurance USB media loops' },
+            { term: 'EOL Linux Migration', value: 'Software-EOL Surface tablets & Win10 Intel Atom PC sticks -> Ubuntu 24.04 LTS' },
+            { term: 'Offline Isolation', value: 'Air-gapped Windows 11 Atom PC sticks (zero internet exposure)' },
+            { term: 'Legacy Kiosk & Safety', value: 'Locked-down Samsung A9 VLC kiosks + proactive swollen-battery retirement' }
         ],
-        tableCaption: '802.1Q VLAN Segmentation & HA Failover Matrix',
+        tableCaption: '170-Endpoint Fleet Hardware Tier & Isolation Matrix',
         vlans: [
-            ['VLAN 10 // MGMT_OOB', '10.10.0.0/24 (bond0.10)', 'ENFORCED // SSH+mTLS'],
-            ['VLAN 20 // AV_MEDIA_TX', '10.20.0.0/22 (bond0.20)', 'QoS DSCP EF (Realtime)'],
-            ['VLAN 30 // CORP_FLEET', '10.30.0.0/22 (bond0.30)', 'MULTI-WAN ACTIVE/BACKUP']
+            ['TIER 01 // COMMERCIAL_24X7', 'Beetronics USB Loop Screens', 'STANDARDIZED // 24/7 RATED'],
+            ['TIER 02 // LINUX_EOL_RESCUE', 'Ubuntu 24.04 (Surface / Atom)', 'SUPPORTED // KIOSK_LOCKED'],
+            ['TIER 03 // AIRGAP_AND_KIOSK', 'Offline Win11 + Samsung A9 VLC', 'ISOLATED // PHASE_OUT_ON_EOL']
         ],
-        cli: 'vtysh -c "show bgp summary" && ip -br link show && systemctl is-active keepalived',
+        cli: 'uname -r && systemctl list-units --type=service --state=running | head -n 15',
         ctaLabel: 'Inspect Remediation Scripts →',
         ctaHref: '#tools'
     },
@@ -688,25 +693,25 @@ const NODE_TELEMETRY_CATALOG = {
     'node-03': {
         code: 'NODE-03 // ZERO_TRUST',
         status: 'ENFORCED',
-        title: 'Defensive Systems, Endpoint Governance & IR',
-        summary: "Zero-trust logical access boundary enforcing strict Content Security Policies (script-src 'self'), HSTS preloading, CIS Level 2 workstation baselines, and continuous drift remediation across Windows and Debian endpoints.",
+        title: 'Endpoint Lockdown, Browser CSP & Automated Recovery',
+        summary: "Practical least-privilege hardening across public kiosks, office workstations, and Cloudflare Pages/Worker web applications: strict Content Security Policies (script-src 'self'; style-src 'self'), air-gapped single-purpose nodes, and unattended OS repair.",
         kpis: [
-            { label: 'CFG DRIFT', value: '0.00%' },
-            { label: 'IR MTTR', value: '4.2 min' },
-            { label: 'THREAT BLOCK', value: '100%' },
+            { label: 'DOM XSS SINKS', value: '0' },
+            { label: 'PAGESPEED', value: '100 / 100' },
+            { label: 'FRAME POLICY', value: 'DENY' },
             { label: 'CSP SCRIPT', value: "script-src 'self'" }
         ],
         specs: [
-            { term: 'Browser Sandbox', value: 'Strict CSP Level 3, no eval/inline scripts, object-src none' },
-            { term: 'Identity & Keys', value: 'FIDO2 hardware tokens + least-privilege RBAC policies' },
-            { term: 'Endpoint Baseline', value: 'BitLocker TPM 2.0 + WDAC signed-binary enforcement' },
-            { term: 'SIEM / Telemetry', value: 'Real-time Sysmon + Cloudflare Edge header attestation' }
+            { term: 'Browser Sandbox', value: "Strict CSP (script-src 'self'; style-src 'self'; frame-ancestors 'none')" },
+            { term: 'Kiosk & OS Lockdown', value: 'Touchscreen kiosk lockers, air-gapped offline nodes & guest/IoT Wi-Fi isolation' },
+            { term: 'Automated Recovery', value: '6-stage PowerShell DISM/SFC image repair & BugCheck minidump triage' },
+            { term: 'Edge Transport', value: 'Cloudflare HSTS preload, COOP same-origin & WebCrypto CSPRNG' }
         ],
-        tableCaption: 'Zero-Trust Policy Enforcement & Isolation Zones',
+        tableCaption: 'Endpoint & Edge Security Enforcement Matrix',
         vlans: [
-            ['ZONE 01 // UNTRUSTED_WAN', 'CF-Edge WAF + TLSv1.3', 'Strict HSTS + CSP Locked'],
-            ['ZONE 02 // WORKSTATION_EDR', 'VLAN 35 (Host Isolated)', 'CIS L2 + AppLocker Active'],
-            ['ZONE 03 // SEC_VAULT_IAM', 'Air-Gapped MFA Quorum', 'Zero Lateral Peer Routing']
+            ['LAYER 01 // CLOUDFLARE_EDGE', 'Pages _headers + TLSv1.3', 'Strict HSTS + CSP Locked'],
+            ['LAYER 02 // PUBLIC_KIOSKS', 'Air-Gapped / Touchscreen Lock', 'Zero Public Shell / Web Access'],
+            ['LAYER 03 // OS_RECOVERY', 'DISM + SFC + WMDT Pipeline', 'Automated Crash Remediation']
         ],
         cli: 'curl -sI https://daca.me | grep -iE "content-security-policy|strict-transport-security"',
         ctaLabel: 'Book Security Consultation →',
@@ -748,7 +753,7 @@ const NODE_TELEMETRY_CATALOG = {
             { label: 'RAND IOPS', value: '1.42 M' },
             { label: 'ACOUSTIC', value: '21 dBA' },
             { label: 'ECC MEMORY', value: 'DDR5 REG' },
-            { label: 'PACKET DROP', value: '0.00%' }
+            { label: 'STORAGE', value: 'LUKS2 TPM' }
         ],
         specs: [
             { term: 'Hypervisor Layer', value: 'Proxmox VE / QEMU-KVM with VFIO-PCI ACS IOMMU groups' },

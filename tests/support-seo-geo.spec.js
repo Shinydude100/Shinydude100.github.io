@@ -52,6 +52,7 @@ test.describe('/support/ SEO, Zero-JS GEO FAQ & Responsive Viewport Verification
   test('converts available booking slots to visitor time zone (Europe/London) with +1d badge while submitting canonical America/Chicago slot', async ({ browser }) => {
     const context = await browser.newContext({ timezoneId: 'Europe/London' });
     const page = await context.newPage();
+    await page.clock.setFixedTime(new Date('2026-12-09T12:00:00Z'));
 
     const consoleErrors = [];
     const pageErrors = [];

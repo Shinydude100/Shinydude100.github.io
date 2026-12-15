@@ -52,7 +52,7 @@ describe('Worker Route Alignment, Remote MCP Server & CI Gate', () => {
     resetRateLimitStore();
   });
 
-  it('prevents wrangler.toml from shadowing canonical static GitHub Pages discovery files while routing /mcp, /messages, and /api/contact', () => {
+  it('prevents wrangler.toml from shadowing canonical static Cloudflare Pages discovery files while routing /mcp, /messages, and /api/contact', () => {
     const wranglerToml = fs.readFileSync(path.join(rootDir, 'wrangler.toml'), 'utf8');
     expect(wranglerToml).toContain('pattern = "daca.me/api/contact*"');
     expect(wranglerToml).toContain('pattern = "daca.me/mcp*"');

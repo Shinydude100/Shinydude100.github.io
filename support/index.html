@@ -35,10 +35,11 @@
         "telephone": "+1-972-445-7413",
         "priceRange": "$49–$149",
         "availableLanguage": ["English", "Spanish"],
+        "description": "Independent local on-site and remote IT support, laptop repair, computer diagnostics, Wi-Fi 6/6E mesh networking, and custom PC workstations in Irving, Las Colinas, and DFW. Not affiliated with Irving ISD or school-district student device helpdesks.",
         "sameAs": [
-          "https://maps.app.goo.gl/AGKBVN5viHDWCX1f6?g_st=ac",
-          "https://maps.app.goo.gl/3ust8xsHGGhjncHv5"
+          "https://maps.app.goo.gl/od8rUAnA3K1s3oxe7"
         ],
+        "hasMap": "https://maps.app.goo.gl/od8rUAnA3K1s3oxe7",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Irving",
@@ -60,23 +61,24 @@
           },
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Saturday",
-            "opens": "09:00",
-            "closes": "19:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Sunday",
+            "dayOfWeek": ["Saturday", "Sunday"],
             "opens": "10:00",
             "closes": "18:00"
           }
         ],
+        "specialOpeningHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-24", "validThrough": "2026-12-25", "opens": "00:00", "closes": "00:00" },
+          { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-31", "validThrough": "2027-01-01", "opens": "00:00", "closes": "00:00" },
+          { "@type": "OpeningHoursSpecification", "validFrom": "2027-01-18", "validThrough": "2027-01-18", "opens": "09:00", "closes": "20:00" }
+        ],
         "areaServed": [
           {"@type": "City", "name": "Irving"},
           {"@type": "City", "name": "Las Colinas"},
-          {"@type": "City", "name": "Coppell"},
           {"@type": "City", "name": "Valley Ranch"},
-          {"@type": "City", "name": "Dallas"}
+          {"@type": "City", "name": "Coppell"},
+          {"@type": "City", "name": "Dallas"},
+          {"@type": "City", "name": "Arlington"},
+          {"@type": "City", "name": "Fort Worth"}
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
@@ -274,7 +276,7 @@
             </div>
           </div>
           <div class="hud-sla-bar">
-            <span data-i18n="hud.hours">HOURS: M–F 9a–8p · Sat 9a–7p · Sun 10a–6p</span>
+            <span data-i18n="hud.hours">HOURS: M–F 9a–8p · Sat 10a–6p · Sun 10a–6p</span>
             <strong>EN / ES</strong>
           </div>
         </aside>
@@ -602,14 +604,15 @@
         <span data-i18n="footer.serving">Serving Irving, Las Colinas, Coppell, and DFW Metroplex.</span>
       </p>
       <p data-i18n="footer.hours">
-        Hours: Mon–Fri: 9:00 AM – 8:00 PM | Sat: 9:00 AM – 7:00 PM | Sun: 10:00 AM – 6:00 PM
+        Hours: Mon–Fri: 9:00 AM – 8:00 PM | Sat: 10:00 AM – 6:00 PM | Sun: 10:00 AM – 6:00 PM
       </p>
       <p>
-        <a href="https://maps.app.goo.gl/AGKBVN5viHDWCX1f6?g_st=ac" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="footer.maps">Find us on Google Maps</a> • 
+        <a href="https://maps.app.goo.gl/od8rUAnA3K1s3oxe7" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n="footer.maps">Find us on Google Maps</a> • 
+        <a href="https://search.google.com/local/writereview?placeid=ChIJ1ceeQYJlWyARoo9PS0Bn71w" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Leave a Google Review (5.0 ★)</a> • 
         <a href="https://daca.me/">daca.me Main Lab</a>
       </p>
       <p class="footer-meta-note">
-        © 2026 Irving Computer &amp; Tech Support.
+        © 2026 Irving Computer &amp; Tech Support. Independent local IT provider — not affiliated with Irving ISD or school-district student device helpdesks.
       </p>
     </div>
   </footer>

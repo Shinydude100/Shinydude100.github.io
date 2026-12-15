@@ -190,7 +190,7 @@
       'hud.online': 'ONLINE',
       'hud.sla': '< 15m Call / SMS',
       'hud.fees': '$0 Hidden Fees',
-      'hud.hours': 'HOURS: M–F 9a–8p · Sat 9a–7p · Sun 10a–6p',
+      'hud.hours': 'HOURS: M–F 9a–8p · Sat 10a–6p · Sun 10a–6p',
       'services.kicker': '// REPAIR & SUPPORT SERVICES',
       'services.heading': 'Common Problems We Solve Daily',
       'card1.num': '01 // LAPTOP & PC DIAGNOSTICS',
@@ -279,7 +279,7 @@
       'pedigree.p2': 'Looking for my enterprise security architecture, DaedalusX64 open-source work, or live edge MCP telemetry?',
       'pedigree.link': 'View the Main Systems Portfolio & Lab →',
       'footer.serving': 'Serving Irving, Las Colinas, Coppell, and DFW Metroplex.',
-      'footer.hours': 'Hours: Mon–Fri: 9:00 AM – 8:00 PM | Sat: 9:00 AM – 7:00 PM | Sun: 10:00 AM – 6:00 PM',
+      'footer.hours': 'Hours: Mon–Fri: 9:00 AM – 8:00 PM | Sat: 10:00 AM – 6:00 PM | Sun: 10:00 AM – 6:00 PM',
       'footer.maps': 'Find us on Google Maps',
       'dyn.pickSlot': 'pick a slot',
       'dyn.selectWindow': 'Select date & time slot',
@@ -311,7 +311,7 @@
       'hud.online': 'EN LÍNEA',
       'hud.sla': '< 15m Llamada / SMS',
       'hud.fees': '$0 Cargos Ocultos',
-      'hud.hours': 'HORARIO: L–V 9a–8p · Sáb 9a–7p · Dom 10a–6p',
+      'hud.hours': 'HORARIO: L–V 9a–8p · Sáb 10a–6p · Dom 10a–6p',
       'services.kicker': '// SERVICIOS DE REPARACIÓN Y SOPORTE',
       'services.heading': 'Problemas Comunes Que Resolvemos Diario',
       'card1.num': '01 // DIAGNÓSTICO DE LAPTOPS Y PC',
@@ -400,7 +400,7 @@
       'pedigree.p2': '¿Buscas mi arquitectura de seguridad empresarial, DaedalusX64 o telemetría MCP en el borde?',
       'pedigree.link': 'Ver Portafolio Principal y Laboratorio →',
       'footer.serving': 'Sirviendo a Irving, Las Colinas, Coppell y el Metroplex de DFW.',
-      'footer.hours': 'Horario: Lun–Vie: 9:00 AM – 8:00 PM | Sáb: 9:00 AM – 7:00 PM | Dom: 10:00 AM – 6:00 PM',
+      'footer.hours': 'Horario: Lun–Vie: 9:00 AM – 8:00 PM | Sáb: 10:00 AM – 6:00 PM | Dom: 10:00 AM – 6:00 PM',
       'footer.maps': 'Encuéntranos en Google Maps',
       'dyn.pickSlot': 'elige horario',
       'dyn.selectWindow': 'Selecciona fecha y horario',
@@ -791,9 +791,32 @@
     }
   }
 
+  function getHostTodayIso() {
+    const nowMs = Date.now();
+    try {
+      if (
+        typeof Temporal !== 'undefined' &&
+        Temporal.Instant &&
+        typeof Temporal.Instant.fromEpochMilliseconds === 'function'
+      ) {
+        return Temporal.Instant.fromEpochMilliseconds(nowMs)
+          .toZonedDateTimeISO(HOST_TIME_ZONE)
+          .toPlainDate()
+          .toString();
+      }
+      const isoLocal = new Intl.DateTimeFormat('en-CA', {
+        timeZone: HOST_TIME_ZONE,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date(nowMs));
+      if (/^\d{4}-\d{2}-\d{2}$/.test(isoLocal)) return isoLocal;
+    } catch {}
+    return new Date(nowMs).toISOString().split('T')[0];
+  }
+
   if (dateInput) {
-    const today = new Date().toISOString().split('T')[0];
-    dateInput.min = today;
+    dateInput.min = getHostTodayIso();
 
     dateInput.addEventListener('change', (e) => {
       const selectedDate = e.target.value;

@@ -8,6 +8,10 @@ describe('Support Booking Time Zone Conversion & Canonical America/Chicago Submi
   let origMatchMedia;
 
   beforeEach(() => {
+    jest.useFakeTimers({
+      doNotFake: ['setTimeout', 'clearTimeout', 'setImmediate', 'nextTick', 'queueMicrotask']
+    });
+    jest.setSystemTime(new Date('2026-12-09T12:00:00Z'));
     document.documentElement.innerHTML = supportHtml;
     origResolvedOptions = Intl.DateTimeFormat.prototype.resolvedOptions;
     origFetch = global.fetch;
@@ -28,6 +32,7 @@ describe('Support Booking Time Zone Conversion & Canonical America/Chicago Submi
     window.matchMedia = origMatchMedia;
     delete global.Temporal;
     localStorage.clear();
+    jest.useRealTimers();
     jest.resetModules();
     jest.restoreAllMocks();
   });
@@ -157,5 +162,18 @@ describe('Support Booking Time Zone Conversion & Canonical America/Chicago Submi
     expect(btn.dataset.slot).toBe('18:00');
     expect(btn.textContent).toContain('9:00 AM');
     expect(btn.querySelector('.slot-day-badge').textContent).toBe('+1d');
+  });
+
+  it('sets #appointment_date min to Irving (America/Chicago) calendar date rather than premature UTC midnight rollover', () => {
+    // 2026-12-10T01:30:00Z is still 2026-12-09 7:30 PM CST in Irving, TX
+    jest.setSystemTime(new Date('2026-12-10T01:30:00Z'));
+    mockUserTimeZone('America/Chicago');
+
+    jest.isolateModules(() => {
+      require('../support/support.js');
+    });
+
+    const dateInput = document.getElementById('appointment_date');
+    expect(dateInput.min).toBe('2026-12-09');
   });
 });

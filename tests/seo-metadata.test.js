@@ -166,11 +166,9 @@ describe('Google SERP <title>, <meta name="description"> & Social/Canonical Pari
             '@id': 'https://daca.me/#person',
             name: 'Hugo Luna'
         });
-        expect(parsedSchema['@graph'][1]).toMatchObject({
-            '@type': 'ProfessionalService',
-            '@id': 'https://daca.me/#business',
-            name: "Hugo's DFW Tech Support & PC Builds"
-        });
+        expect(parsedSchema['@graph'][1]['@id']).toBe('https://daca.me/#business');
+        expect(parsedSchema['@graph'][1].name).toBe('Irving Computer & Tech Support');
+        expect([].concat(parsedSchema['@graph'][1]['@type'])).toContain('ProfessionalService');
 
         // Companion discovery files remain intact
         expect(fs.existsSync(path.join(__dirname, '..', 'llms.txt'))).toBe(true);
