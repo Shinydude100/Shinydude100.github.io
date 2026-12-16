@@ -252,23 +252,11 @@ async function loadData() {
 
     const data = await res.json();
 
-    // Update Tracker
+    // Update Completed Revenue
     const revenue = Number(data.totalRevenue) || 0;
-    const goal = Number(data.targetGoal) || 4000;
-    const pct = Math.min(100, Math.round((revenue / goal) * 100));
-
     const revDisplay = document.getElementById('revenue-display');
-    const progBar = document.getElementById('progress-bar');
-    const progPct = document.getElementById('progress-percent');
-
-    if (revDisplay) revDisplay.textContent = `$${revenue.toFixed(2)} / $${goal.toFixed(2)}`;
-    if (progBar) {
-      progBar.value = pct;
-      progBar.textContent = `${pct}%`;
-    }
-    if (progPct) {
-      const remainingGigs = Math.max(0, Math.ceil((goal - revenue) / 125));
-      progPct.textContent = `${pct}% of USCIS legal & filing fees funded (${remainingGigs} avg gigs remaining)`;
+    if (revDisplay) {
+      revDisplay.textContent = `$${revenue.toFixed(2)}`;
     }
 
     // Update Stats
