@@ -1,3 +1,10 @@
+---
+agent:
+  endpoint: https://daca.me/.well-known/search?q={query}
+  method: GET
+  instructions: Query /.well-known/search?q={query} for Markdown search results across daca.me routes, services, and MCP tools.
+  documentation: https://daca.me/llms.txt
+---
 # Hugo Luna
 Systems & Security Architect · Irving / Dallas-Fort Worth, TX
 
