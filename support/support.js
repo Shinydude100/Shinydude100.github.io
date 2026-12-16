@@ -265,6 +265,10 @@
       'book.lblPhone': 'Phone Number (Call or Text)',
       'book.phoneHint': 'Format: 10-digit US phone number for dispatch text updates',
       'book.errPhone': '❌ Please enter a valid phone number so dispatch can confirm your slot.',
+      'book.lblEmail': 'Email Address (Optional)',
+      'book.phEmail': 'you@example.com (for digital invoice)',
+      'book.lblAddress': 'Service Address (Optional for Remote)',
+      'book.phAddress': 'Street address in Irving / Las Colinas / DFW',
       'book.lblDevice': 'Device Model (Optional)',
       'book.lblIssue': 'Describe the Issue',
       'book.phIssue': 'What symptoms are you noticing? (Blue screen, slow boot, no Wi-Fi, etc.)',
@@ -386,6 +390,10 @@
       'book.lblPhone': 'Teléfono (Llamada o SMS)',
       'book.phoneHint': 'Formato: número de EE. UU. de 10 dígitos para confirmación por SMS',
       'book.errPhone': '❌ Ingresa un teléfono válido para confirmar tu cita.',
+      'book.lblEmail': 'Correo Electrónico (Opcional)',
+      'book.phEmail': 'tu@correo.com (para factura digital)',
+      'book.lblAddress': 'Dirección de Servicio (Opcional si es Remoto)',
+      'book.phAddress': 'Dirección en Irving / Las Colinas / DFW',
       'book.lblDevice': 'Modelo del Equipo (Opcional)',
       'book.lblIssue': 'Describe el Problema',
       'book.phIssue': '¿Qué síntomas notas? (Pantalla azul, lentitud, sin Wi-Fi, etc.)',
@@ -836,6 +844,8 @@
       const appointmentTime = selectedTimeInput ? selectedTimeInput.value : '';
       const clientName = document.getElementById('client_name')?.value.trim() || '';
       const clientPhone = document.getElementById('client_phone')?.value.trim() || '';
+      const clientEmail = document.getElementById('client_email')?.value.trim() || '';
+      const clientAddress = document.getElementById('client_address')?.value.trim() || '';
       const deviceModel = document.getElementById('device_model')?.value.trim() || '';
       const issueDescription = document.getElementById('issue_description')?.value.trim() || '';
 
@@ -872,6 +882,8 @@
         appointment_time: appointmentTime,
         name: clientName,
         phone: clientPhone,
+        email: clientEmail,
+        address: clientAddress,
         device_model: deviceModel,
         issue_description: issueDescription
       };
