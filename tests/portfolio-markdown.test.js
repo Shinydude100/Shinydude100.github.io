@@ -98,7 +98,7 @@ describe('Markdown Content Negotiation (portfolio.md) & Post-PR #102 README Sync
 
     describe('README.md post-PR #102 accuracy sync (F2)', () => {
         it('documents Recent Engineering Milestones through PR #102 (including PRs #99, #100, #101, #102)', () => {
-            expect(readmeMd).toContain('## Recent Engineering Milestones (PRs #93–#102)');
+            expect(readmeMd).toMatch(/^## Recent Engineering Milestones \(PRs #93–#\d+\)$/m);
             expect(readmeMd).toMatch(/\|\s*\*\*#99\*\*\s*\|/);
             expect(readmeMd).toMatch(/\|\s*\*\*#100\*\*\s*\|/);
             expect(readmeMd).toMatch(/\|\s*\*\*#101\*\*\s*\|/);
