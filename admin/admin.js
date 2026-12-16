@@ -175,6 +175,10 @@ function renderFilteredTickets() {
         a.ticket_number,
         a.client_name,
         a.client_phone,
+        a.client_email,
+        a.client_address,
+        a.client_notes,
+        a.notes,
         a.device_model,
         a.service_type,
         a.issue_description
@@ -361,6 +365,31 @@ function createReviewActionGroup(a, ticketNumber, safePhoneHref) {
   return reviewBox;
 }
 
+function createInlineFieldRow({ id, labelText, value, placeholder, type = 'text', multiline = false }) {
+  const wrap = document.createElement('div');
+  wrap.className = 'action-field-row';
+
+  const label = document.createElement('label');
+  label.className = 'action-field-label';
+  label.htmlFor = id;
+  label.textContent = labelText;
+
+  const field = document.createElement(multiline ? 'textarea' : 'input');
+  if (!multiline) {
+    field.type = type;
+  } else {
+    field.rows = 2;
+  }
+  field.className = 'paid-input';
+  field.id = id;
+  field.name = id;
+  field.placeholder = placeholder;
+  field.value = String(value || '');
+
+  wrap.append(label, field);
+  return wrap;
+}
+
 function createTicketCard(a) {
   const ticketNumber = String(a.ticket_number || '');
   const normalizedStatus = String(a.status || 'SCHEDULED').toUpperCase();
@@ -425,6 +454,14 @@ function createTicketCard(a) {
     contactsDiv.append(callLink, smsLink);
   }
 
+  const cleanEmail = String(a.client_email || '').trim();
+  if (cleanEmail && cleanEmail.includes('@')) {
+    const emailLink = document.createElement('a');
+    emailLink.href = `mailto:${encodeURIComponent(cleanEmail)}`;
+    emailLink.textContent = '✉️ Email';
+    contactsDiv.appendChild(emailLink);
+  }
+
   const phoneSpan = document.createElement('span');
   phoneSpan.className = 'client-phone-text';
   phoneSpan.textContent = String(a.client_phone || '');
@@ -444,6 +481,40 @@ function createTicketCard(a) {
     deviceDiv.textContent = `Device: ${a.device_model}`;
     colClient.appendChild(deviceDiv);
   }
+
+  // Inline CRM Client & Visit Fields
+  const crmFieldsDiv = document.createElement('div');
+  crmFieldsDiv.className = 'client-crm-fields';
+  crmFieldsDiv.append(
+    createInlineFieldRow({
+      id: `client-email-${ticketNumber}`,
+      labelText: 'Email: ',
+      value: a.client_email,
+      placeholder: 'client@example.com',
+      type: 'email'
+    }),
+    createInlineFieldRow({
+      id: `client-address-${ticketNumber}`,
+      labelText: 'Address: ',
+      value: a.client_address,
+      placeholder: 'Street address, Irving, TX'
+    }),
+    createInlineFieldRow({
+      id: `client-notes-${ticketNumber}`,
+      labelText: 'Client Notes: ',
+      value: a.client_notes,
+      placeholder: 'Static IPs, hardware specs, router quirks...',
+      multiline: true
+    }),
+    createInlineFieldRow({
+      id: `notes-${ticketNumber}`,
+      labelText: 'Visit Notes: ',
+      value: a.notes,
+      placeholder: 'Notes for this appointment...',
+      multiline: true
+    })
+  );
+  colClient.appendChild(crmFieldsDiv);
 
   // Column 3: Actions + 1-Click Google Review Request on COMPLETED Tickets
   const colActions = document.createElement('div');
@@ -517,8 +588,20 @@ async function updateTicket(ticketNumber, btnEl) {
   const paidEl = document.getElementById(`paid-${ticketNumber}`);
   if (!statusEl || !paidEl) return;
 
-  const status = statusEl.value;
-  const paid = parseFloat(paidEl.value) || 0;
+  const emailEl = document.getElementById(`client-email-${ticketNumber}`);
+  const addressEl = document.getElementById(`client-address-${ticketNumber}`);
+  const clientNotesEl = document.getElementById(`client-notes-${ticketNumber}`);
+  const notesEl = document.getElementById(`notes-${ticketNumber}`);
+
+  const payload = {
+    ticket_number: ticketNumber,
+    status: statusEl.value,
+    paid_amount: parseFloat(paidEl.value) || 0
+  };
+  if (emailEl) payload.client_email = emailEl.value.trim();
+  if (addressEl) payload.client_address = addressEl.value.trim();
+  if (clientNotesEl) payload.client_notes = clientNotesEl.value;
+  if (notesEl) payload.notes = notesEl.value;
 
   if (btnEl) {
     btnEl.disabled = true;
@@ -532,7 +615,7 @@ async function updateTicket(ticketNumber, btnEl) {
     const res = await fetch('/api/admin/update', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ticket_number: ticketNumber, status, paid_amount: paid }),
+      body: JSON.stringify(payload),
       signal: controller.signal
     });
     clearTimeout(timeoutId);
