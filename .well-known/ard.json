@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:daca.me:mcp:server",
+      "displayName": "daca.me Remote MCP Server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://daca.me/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "Book an IT support or computer repair appointment in Irving, TX",
+        "Check live technician availability for Irving Computer & Tech Support",
+        "Audit a domain for AI agentic readiness and security headers"
+      ]
+    }
+  ]
+}
