@@ -278,36 +278,10 @@ function initLinkSecurity() {
 // =================================================================
 // Secure GitHub API Payload Telemetry
 // =================================================================
-async function runPipelineTelemetry() {
-    const countEl = document.getElementById('download-counter');
-    if (!countEl) return;
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 5000);
-
-    try {
-        const response = await fetch('https://api.github.com/repos/Shinydude100/Shinydude100.github.io/releases', { signal: controller.signal, referrerPolicy: 'no-referrer' });
-
-        if (!response.ok) throw new Error();
-        const payloads = await response.json();
-
-        if (!Array.isArray(payloads)) throw new Error('Invalid payload structure');
-
-        let downloads = 0;
-        for (const release of payloads) {
-            if (!release || !Array.isArray(release.assets)) continue;
-            const targetAsset = release.assets.find(asset => asset && asset.name === "Maintenence.zip" && typeof asset.download_count === 'number');
-            if (targetAsset) {
-                downloads += targetAsset.download_count;
-            }
-        }
-
-        countEl.textContent = downloads.toLocaleString() + " PACKAGES DEPLOYED";
-    } catch {
-        countEl.textContent = "LOCAL_SECURE_MIRROR";
-    } finally {
-        clearTimeout(timeoutId);
-    }
+function runPipelineTelemetry() {
+  const countEl = document.getElementById('download-counter');
+  if (!countEl) return;
+  countEl.textContent = "LOCAL_SECURE_MIRROR";
 }
 
 // =================================================================
