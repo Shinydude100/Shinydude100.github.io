@@ -13,47 +13,55 @@ This project uses a dual-layer architecture on a single domain:
 ```text
 daca.me
 ├── Cloudflare Pages (GitHub integration, strict _headers CSP script-src 'self'; style-src 'self')
-│   ├── /                → Executive Hero ("Problems I Solve" Panel), Asymmetric Bento Showcase,
-│   │                      <details> Case Studies Accordion, Relocated #command-deck & Node Inspector (<dialog>)
-│   ├── /support/        → Irving Computer & Tech Support, Bilingual EN/ES Switcher & Instant Quote Estimator
+│   ├── /                → Executive Hero (Dual-WAN/VLAN Failover Topology & "Problems I Solve" Panel),
+│   │                      Asymmetric Bento Showcase, <details> Case Studies Accordion, Relocated #command-deck & Node Inspector (<dialog>)
+│   ├── /support/        → Irving Computer & Tech Support, Bilingual EN/ES Switcher, Instant Quote Estimator & Timezone-Aware Booking
 │   ├── /DaedalusX64/    → Interactive N64 RDP → Sony PSP GU Color Combiner Playground & Exhibits
-│   ├── /admin/          → Glassmorphic Dispatch CRM (D1 ticket search & status filters)
+│   ├── /admin/          → Zero Trust Dispatch CRM (D1 ticket search, status filters, inline client CRM notes & 1-click Google Review requests)
 │   └── Discovery        → /_headers, /_redirects, /robots.txt, /sitemap.xml, /llms.txt, /portfolio.md, /schema.jsonld, /.well-known/*
-└── Cloudflare Worker (edge / dynamic)
+└── Cloudflare Workers (edge / dynamic)
     ├── /mcp             → Live MCP server (Shinydude100/remote-mcp-server, Streamable HTTP, D1-ready canonical GBP & portfolio tools)
     ├── /api/telemetry   → Live Cloudflare edge POP telemetry (colo, protocol, TLS, CF-RAY, RTT)
+    ├── /api/availability, /api/book, /api/admin/* → Live D1 booking engine & RS256 Cloudflare Access-verified CRM API (`daca-booking-api`)
     └── worker/index.ts  → Cloudflare Worker /api/contact D1 intake & edge JSON-RPC reference handler
+
 ```
 
 * **Static layer (Cloudflare Pages):** Raw HTML5, cascade-layered CSS (`@layer reset, base, components, pages, utilities` in `assets/*.css`), and vanilla externalized ES JavaScript with self-hosted variable `.woff2` fonts (`Inter`, `JetBrains Mono`, `Space Grotesk`), zero frameworks, zero inline styles/handlers, zero `innerHTML` sinks, and zero layout shifts.
 * **Interactive & Simulation layer:** Shared native `<dialog>` `Ctrl+K` / `⌘K` Command Palette (`command-palette.js`), 5 inspectable fleet infrastructure nodes (`#node-inspector-dialog`), native `<details>` Case Studies accordion (`#case-studies`), relocated `#command-deck` live edge/MCP terminal, an interactive DFW Quote Estimator pre-filling booking forms, and a pixel-accurate `64×64` procedural N64 2-cycle RDP to Sony PSP GU shader/blend playground.
-* **Dynamic & WebMCP layer:** Live Cloudflare Worker at `/mcp` (`Shinydude100/remote-mcp-server`, backed by a typed canonical GBP & portfolio data module) + `/api/telemetry`, complemented by browser-native WebMCP tool registration (`get_portfolio_info`, `get_services_and_pricing`) and `SubmitEvent.agentInvoked` form states on `/support/`.
+* **Dynamic & WebMCP layer:** Live Cloudflare Worker at `/mcp` (`Shinydude100/remote-mcp-server`, backed by a typed canonical GBP & portfolio data module) + `/api/telemetry` + `daca-booking-api` (D1 + Google Calendar webhook + RS256 Cloudflare Access JWT verification), complemented by browser-native WebMCP tool registration (`get_portfolio_info`, `get_services_and_pricing`) and `SubmitEvent.agentInvoked` form states on `/support/`.
 * **Edge layer:** Cloudflare Pages `_headers` and `_redirects` + Transform Rules for `Content-Type` overrides, `Link` discovery headers, `Accept: text/markdown` negotiation (rewriting `/` to `/portfolio.md`), and hardened response security headers (`Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cross-Origin-Opener-Policy: same-origin`, `frame-ancestors 'none'`).
 
-## Recent Engineering Milestones (PRs #93–#102)
+## Recent Engineering Milestones (PRs #93–#122)
 
 | PR | Scope | Key Improvements Shipped |
 | --- | --- | --- |
 | **#93** | **Modern Web Guidance & Jules Triad Hardening** | Eliminated stored DOM XSS in `/admin/` (`innerHTML` → `createElement`/`textContent` + `sanitizePhoneHref`); enforced strict `script-src 'self'` CSP & externalized JS across `/support/`, `/admin/`, `/DaedalusX64/`; self-hosted `.woff2` fonts on all sub-routes; added `AbortController` `fetch()` timeouts, `content-visibility: auto`, `<script type="speculationrules">`, `:user-invalid` validation, `field-sizing: content`, WebMCP form states, and global `rel="noopener noreferrer"` link delegation. |
 | **#94** | **Command-Center Visual Overhaul & Interactive Telemetry HUD** | Unified all 4 routes with a shared command-center aesthetic; added scroll-progress bar (`animation-timeline: scroll()` + `rAF` fallback), interactive Command Deck (3 ARIA tabs + live `./ping_edge_telemetry.sh` probe + `--copy` Invoker buttons), CSS Anchor Positioning active nav underline, 5 distinct fleet node cards (`NODE-01`–`03`, `NODE-RX1`–`RX2`), `/support/` DFW dispatch console + service pre-selection, `/DaedalusX64/` exhibit jump bar + copyable C++, and `/admin/` ticket search & status filter pills. |
 | **#95** | **Consistent Cross-Document Named View Transitions** | Enabled `@view-transition { navigation: auto; }` with shared `view-transition-name` landmarks (`site-header`, `brand-mark`, `hero-heading`, `hero-hud`), `<link rel="expect" href="#hero" blocking="render">`, and explicit `prefers-reduced-motion: reduce` opt-outs across `/`, `/support/`, and `/DaedalusX64/`. |
-| **#96** | **Global `Ctrl+K` / `⌘K` Command Palette (`<dialog>`)** | Built [`command-palette.js`](command-palette.js) on native modal `<dialog closedby="any">` with `@starting-style` + `transition-behavior: allow-discrete` entry/exit animations, `canTransitionDisplay()` fallback for Firefox/Safari, `overscroll-behavior: contain` backdrop/modal scroll trapping, keyboard navigation, and route-aware command catalogs. |
-| **#97** | **Bilingual `EN / ES` Toggle & Instant Quote Estimator** | Added persistent `EN \| ES` language switching (`?lang=es`, `localStorage`, `document.documentElement.lang` sync, strict `textContent` updates) and a live DFW Quote Estimator (`#quote-estimator`) calculating service tiers, dispatch zones, and add-ons before pre-filling the `/support/#book` form. |
+| **#96** | **Global `Ctrl+K` / `⌘K` Command Palette (`<dialog>`)** | Built `command-palette.js` on native modal `<dialog closedby="any">` with `@starting-style` + `transition-behavior: allow-discrete` entry/exit animations, `canTransitionDisplay()` fallback for Firefox/Safari, `overscroll-behavior: contain` backdrop/modal scroll trapping, keyboard navigation, and route-aware command catalogs. |
+| **#97** | **Bilingual `EN / ES` Toggle & Instant Quote Estimator** | Added persistent `EN | ES` language switching (`?lang=es`, `localStorage`, `document.documentElement.lang` sync, strict `textContent` updates) and a live DFW Quote Estimator (`#quote-estimator`) calculating service tiers, dispatch zones, and add-ons before pre-filling the `/support/#book` form. |
 | **#98** | **Interactive N64 Color Combiner Playground & Clickable Node Inspector** | Built a live 2-cycle N64 RDP `(A - B) * C + D` → Sony PSP GU (`GU_TFX_*`, `GU_TCC_RGB(A)`, `SetAOpaque()`, `ColourAdjuster`) simulator with triple `64×64` canvases (`N64 Ref`, `PSP HLE`, `4x Δ Heatmap`), parity telemetry table, and live `BlendModes.cpp` code generation on `/DaedalusX64/`; added native `<dialog>` **Node Telemetry Inspector** across all 5 fleet cards on `/` while preserving 3D parallax tilt physics and independent card links. |
 | **#99** | **Architecture & Agentic Discovery Documentation Sync** | Documented PRs #93–#98 milestones, `.well-known/` Level 5 agent discovery surfaces, remote MCP + client WebMCP tool catalogs, Cloudflare edge rules, and automated verification workflows in `README.md`. |
 | **#100** | **Phase 1 Overhaul: Variable Typography, Cascade-Layered CSS, Strict `style-src 'self'` & De-Gimmicking** | Upgraded to variable-weight `.woff2` fonts (`inter-latin-wght-normal.woff2`, `space-grotesk-latin-wght-normal.woff2`, `jetbrains-mono-latin-wght-normal.woff2`) with `font-size-adjust: from-font`; extracted ~4,000 lines of inline styles into cascade-layered `/assets/*.css` (`core.css`, `home.css`, `support.css`, `daedalus.css`, `admin.css`) to enforce strict `style-src 'self'` (zero `'unsafe-inline'`) across all 4 routes; removed decorative background canvas/scrambler gimmicks and synthetic telemetry jitter. |
 | **#101** | **Phase 2: Asymmetric Bento Layout, Tonal Surface Pacing & Case Studies Proof** | Refactored `#services` into a 12-column asymmetric Bento grid (`7/5` + full-width `DaedalusX64` showcase), added the Workstation Engineering Standards bar (`24h Prime95 + MemTest86`, `≤ 21 dBA`) in `#pc-builds`, built the native `<details>` Case Studies accordion (`CASE_01`–`CASE_03`) with Invoker `--toggle-all` controls, and gated scroll-driven reveals via `@supports (animation-timeline: view())`. |
 | **#102** | **Conversion & Plain-English Messaging Redesign (Marketing Audit Integration)** | Rewrote `/` copy around plain-English outcomes (*"Eliminate Network Downtime & Hardware Bottlenecks."*), replaced the hero terminal with the **Problems I Solve** executive summary panel (relocating the interactive 3-tab terminal intact to `#command-deck`), streamlined hero CTAs to 2 actions + 4 KPIs, spotlighted the age-16 `DaedalusX64` origin story, and refined distinct navbar pills (`DFW Support`, `Contact`, `<kbd>⌘K</kbd>`). |
+| **#103–#109** | **B2B Intake, CI Gate & Agent Docs** | Synced `portfolio.md` (`#103`); added inline B2B contact form (`#104`); polished `/DaedalusX64/` navigation & context (`#106–#107`); added Triad/Jest/Playwright CI gate & aligned `/mcp` Worker (`#108`); added `AGENTS.md` (`#109`). |
+| **#111–#114** | **WebGL/SVG Visuals, OG Cards & Layout Polish** | Added 1200×630 OG preview cards & cleaned `package.json` (`#111`); upgraded to HDR curved light-transport & SVG fluoroscope X-Ray visuals (`#112–#113`); fixed `#contact` layout, mobile clipping & Hero spacing (`#114`). |
+| **#115–#119** | **Support SEO/TZ Booking, Crawl Hygiene & Dual-WAN Hero** | Added Playwright E2E coverage for `/support/` SEO & FAQ toggles (`#115`); added visitor timezone conversion with Irving (CT) toggle (`#116`); hardened `robots.txt` & canonical `sitemap.xml` (`#117`); shipped Systems & Optical Wonder UI pass (`#118`) and Dual-WAN/VLAN failover hero topology (`#119`). |
+| **#120–#122** | **GBP Parity, 1-Click Review CRM & MCP v2.0.0 Sync** | Added deterministic CI clock & Cloudflare Pages `_headers` (`#120`); added 1-click Google Review Request actions & MCP `PENDING` holds in `/admin/` (`#121`); synced `.well-known` MCP v2.0.0 discovery manifests (`#122`). |
+| **Dec 15** | **Zero Trust RS256 CRM, Live Slot Filtering & ARD** | Hardened `daca-booking-api` with RS256 Cloudflare Access JWT verification & `America/Chicago` past-slot filtering; added inline Email/Address/Client Notes CRM fields to `/admin/` and optional Email/Address inputs to `/support/#book`; cleaned `robots.txt` for RFC 9309 (100 SEO) and added `/.well-known/ard.json` (4/4 Agentic Browsing). |
 
 ## Agent Discovery Surfaces
 
-The site implements machine-readable discovery surfaces across root paths and `/.well-known/`, achieving verified Level 5 Agentic Readiness scores (10/10):
+The site implements machine-readable discovery surfaces across root paths and `/.well-known/`, achieving verified Level 5 Agentic Readiness scores (10/10) and **4/4 Agentic Browsing** in Lighthouse:
 
 | Surface | URL | Purpose |
 | --- | --- | --- |
-| **robots.txt** | `/robots.txt` | AI crawler permissions + discovery directives |
+| **robots.txt** | `/robots.txt` | RFC 9309-valid AI crawler permissions & crawl hygiene |
 | **sitemap.xml** | `/sitemap.xml` | XML sitemap with discovery and route endpoints |
 | **llms.txt** | `/llms.txt` | LLM-optimized content summary with discovery links |
+| **ARD Manifest** | `/.well-known/ard.json` | Agentic Resource Discovery v0.91 catalog for AI registries |
 | **MCP Server Card** | `/.well-known/mcp/server-card.json` | MCP transport & capability declaration |
 | **Agent Card** | `/.well-known/agent-card.json` | A2A + MCP interface declaration with skills |
 | **Agent Skills Index** | `/.well-known/agent-skills/index.json` | Advertised agent skill capabilities |
@@ -86,18 +94,18 @@ Client pages also register WebMCP tools (`get_portfolio_info`, `get_services_and
 
 ## File Structure
 
-* `index.html`: Core Command-Center Systems Lab (`/`) with plain-English Executive Hero + *Problems I Solve* panel, inline JSON-LD (`Person` + `ProfessionalService` / `ComputerRepair`), MCP discovery links, asymmetric 12-column Bento showcase (spotlighting age-16 `DaedalusX64`), `<details>` Case Studies accordion (`#case-studies`), relocated `#command-deck` live edge/MCP terminal, 5 inspectable node cards, and `#node-inspector-dialog`.
+* `index.html`: Core Command-Center Systems Lab (`/`) with plain-English Executive Hero + *Problems I Solve* panel, Dual-WAN/VLAN failover topology, inline JSON-LD (`Person` + `ProfessionalService` / `ComputerRepair`), MCP discovery links, asymmetric 12-column Bento showcase (spotlighting age-16 `DaedalusX64`), `<details>` Case Studies accordion (`#case-studies`), relocated `#command-deck` live edge/MCP terminal, 5 inspectable node cards, and `#node-inspector-dialog`.
 * `_headers` & `_redirects`: Cloudflare Pages edge response headers (`Content-Security-Policy` with `frame-ancestors 'none'`, `HSTS`, `COOP`, `X-Content-Type-Options: nosniff`, and canonical MIME types for `/.well-known/*`, `/llms.txt`, `/portfolio.md`, and `/schema.jsonld`) and clean non-shadowing redirect rules.
 * `script.js`: UI interactions, relocated `#command-deck` tabs & live `/api/telemetry` ping probe, Invoker `--copy` & `--toggle-all` engines + feature-detected fallbacks, Case Studies `<details>` accordion (`initCaseStudyAccordion`), Clickable Node Inspector (`NODE_TELEMETRY_CATALOG`), WebMCP registration (`initWebMCP`), and parallax card tilt physics.
 * `assets/`: Cascade-layered stylesheets (`assets/core.css`, `assets/home.css`, `assets/support.css`, `assets/daedalus.css`, `assets/admin.css`) and UI icons (`assets/chevron-down.svg`) enforced under strict `style-src 'self'`.
 * `command-palette.js`: Shared global `Ctrl+K` / `⌘K` Command Palette (`<dialog closedby="any">`) shared across `/`, `/support/`, and `/DaedalusX64/`.
-* `support/`: **Irving Computer & Tech Support** storefront (`support/index.html`, `support/support.js`) featuring bilingual `EN / ES` translation, `#quote-estimator`, dispatch HUD, and `America/Chicago` timezone-aware booking form validation.
+* `support/`: **Irving Computer & Tech Support** storefront (`support/index.html`, `support/support.js`) featuring bilingual `EN / ES` translation, `#quote-estimator`, dispatch HUD, optional email/address fields, and `America/Chicago` timezone-aware booking form validation.
 * `DaedalusX64/`: Reverse-engineering showcase (`DaedalusX64/index.html`, `DaedalusX64/daedalus.js`, `DaedalusX64/assets/`) featuring the Interactive N64 RDP → PSP GU Color Combiner Playground and PSP-1000 comparison sliders across Exhibits 1–4.
-* `admin/`: Glassmorphic Dispatch CRM (`admin/index.html`, `admin/admin.js`) with search, status filter pills, D1 ticket sync, and safe DOM creation.
+* `admin/`: Zero Trust Dispatch CRM (`admin/index.html`, `admin/admin.js`) with search, status filter pills, inline client email/address/notes editing, 1-click Google Review requests, D1 ticket sync, and safe DOM creation.
 * `worker/index.ts`, `worker/canonical.js` & `wrangler.toml`: Canonical GBP/portfolio metadata, `/api/contact` D1 intake, and Cloudflare Worker JSON-RPC 2.0 MCP reference implementation.
 * `tests/`: Jest unit/DOM test suites (`ui-interactions.test.js`, `n64-combiner.test.js`, `node-inspector.test.js`, `portfolio-markdown.test.js`, `canonical-parity.test.js`) and Playwright browser E2E suites (`test.spec.js`, `support-seo-geo.spec.js`).
 * `fonts/`: Zero-trust self-hosted variable `.woff2` fonts (`inter-latin-wght-normal.woff2`, `jetbrains-mono-latin-wght-normal.woff2`, `space-grotesk-latin-wght-normal.woff2`).
-* `.well-known/`: Agent discovery files (`mcp/server-card.json`, `agent-card.json`, `mcp.json`, `agent-skills/index.json`, `api-catalog`, `oauth-authorization-server`, `oauth-protected-resource`, `openid-configuration`).
+* `.well-known/`: Agent discovery files (`ard.json`, `mcp/server-card.json`, `agent-card.json`, `mcp.json`, `agent-skills/index.json`, `api-catalog`, `oauth-authorization-server`, `oauth-protected-resource`, `openid-configuration`).
 * `portfolio.md`, `llms.txt`, `schema.jsonld`, `robots.txt`, `sitemap.xml`: Machine-readable discovery and content negotiation endpoints.
 * `.jules/` & `.Jules/`: AI agent operational memory logs (`bolt.md`, `palette.md`, `sentinel.md`).
 * `design.md`, `auth.md`, `SECURITY.md`, `LICENSE`: Design system specification, authentication docs, security policy, and license.
@@ -122,7 +130,8 @@ This repository is developed with **Chrome Modern Web Guidance** best practices 
 | **Static Hosting** | Cloudflare Pages (GitHub integration on `Shinydude100/Shinydude100.github.io`) |
 | **Worker Route** | `daca.me/mcp*` → `remote-mcp-server` |
 | **Worker Route** | `daca.me/api/telemetry*` → `remote-mcp-server` |
-| **Pages `_headers`** | Strict per-route CSP (`frame-ancestors 'none'`), HSTS, COOP, `Link` headers, and `/schema.jsonld` + `/.well-known/*` MIME types |
+| **Worker Route** | `daca.me/api/availability*`, `/api/book*`, `/api/admin/*` → `daca-booking-api` (D1 + RS256 Access JWT) |
+| **Pages `_headers**` | Strict per-route CSP (`frame-ancestors 'none'`), HSTS, COOP, `Link` headers, and `/schema.jsonld` + `/.well-known/*` MIME types |
 | **URL Rewrite Rule** | `Accept: text/markdown` on `/` → serve `/portfolio.md` |
 | **Bot Fight Mode** | Disabled (agent accessibility) |
 | **DNSSEC** | Enabled at root |
@@ -131,6 +140,7 @@ This repository is developed with **Chrome Modern Web Guidance** best practices 
 
 | Auditor | Score | Date |
 | --- | --- | --- |
+| **PageSpeed Insights (Lighthouse 13.8.0 Desktop)** | **99 Perf / 100 A11y / 96 BP / 100 SEO / 4/4 Agentic Browsing** | **2026-12-15** |
 | **Gemini Spark** | **10.0 / 10** | **2026-08-03** |
 | **ChatGPT** | **9.5 / 10** | **2026-08-03** |
 | Initial (pre-MCP) | 8.1 / 10 | 2026-07-28 |
