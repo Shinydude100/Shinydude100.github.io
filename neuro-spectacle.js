@@ -833,8 +833,8 @@ function initNeuroCanvas(audioApi) {
   function resizeCanvas() {
     if (!heroSection) return;
     const rect = heroSection.getBoundingClientRect();
-    width = Math.max(320, Math.round(rect.width || window.innerWidth || 1280));
-    height = Math.max(360, Math.round(rect.height || 720));
+    width = Math.min(2560, Math.max(320, Math.round(rect.width || window.innerWidth || 1280)));
+    height = Math.min(1600, Math.max(360, Math.round(rect.height || window.innerHeight || 720)));
     const dpr = width < 768 ? 1 : Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
