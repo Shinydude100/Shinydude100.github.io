@@ -710,8 +710,8 @@
     --split-pct: 50%;
     --split-ratio: 0.5;
     width: 100%;
-    max-width: 860px;
-    aspect-ratio: 860 / 380;
+    max-width: 681px;
+    aspect-ratio: 681 / 302;
     position: relative;
     isolation: isolate;
     margin: 1.5rem auto;
@@ -763,10 +763,10 @@
 
   .psp-screen-viewport {
     position: absolute;
-    top: 11.4%;
+    top: 13.2%;
     left: 20.8%;
     width: 58.4%;
-    height: 71.2%;
+    height: 69.4%;
     z-index: 12;
     border-radius: 3px;
     border: 1px solid rgba(15, 23, 42, 0.92);
