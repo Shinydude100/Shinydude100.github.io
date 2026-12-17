@@ -271,6 +271,21 @@
       'book.phAddress': 'Street address in Irving / Las Colinas / DFW',
       'book.lblDevice': 'Device Model (Optional)',
       'book.lblIssue': 'Describe the Issue',
+      'faq.q1': 'Where can I find reliable IT support and laptop repair in Irving, TX?',
+      'faq.q2': 'How much does computer repair or IT support cost in Irving?',
+      'faq.q3': 'Do you repair laptops (screens, batteries, slow boot times)?',
+      'faq.q4': 'Do you offer same-day on-site IT support in Las Colinas and DFW?',
+      'book.opt1': 'Laptop & Computer Repair ($69–$99)',
+      'book.opt2': 'SSD / RAM Speed Upgrade ($99 + parts)',
+      'book.opt3': 'Home & Small-Business IT Support & Wi-Fi ($129)',
+      'book.opt4': 'Custom PC / Workstation Build ($149)',
+      'book.opt5': 'Remote IT Support Consultation ($49)',
+      'book.phName': 'Jane Doe',
+      'book.phDevice': 'e.g. Dell Inspiron 15, Custom Desktop',
+      'quote.tag': 'Quote Estimate',
+      'quote.tagZone': 'Zone',
+      'quote.tagAddons': 'Add-ons',
+      'quote.tagNone': 'None',
       'book.phIssue': 'What symptoms are you noticing? (Blue screen, slow boot, no Wi-Fi, etc.)',
       'book.errIssue': '❌ Please briefly describe the symptoms or service needed.',
       'book.submit': 'Confirm & Dispatch Appointment',
@@ -396,6 +411,21 @@
       'book.phAddress': 'Dirección en Irving / Las Colinas / DFW',
       'book.lblDevice': 'Modelo del Equipo (Opcional)',
       'book.lblIssue': 'Describe el Problema',
+      'faq.q1': '¿Dónde puedo encontrar soporte IT y reparación de laptops confiables en Irving, TX?',
+      'faq.q2': '¿Cuánto cuesta la reparación de computadoras o el soporte IT en Irving?',
+      'faq.q3': '¿Reparan laptops (pantallas, baterías, arranque lento)?',
+      'faq.q4': '¿Ofrecen soporte IT presencial el mismo día en Las Colinas y DFW?',
+      'book.opt1': 'Reparación de Laptops y Computadoras ($69–$99)',
+      'book.opt2': 'Mejora de SSD / RAM ($99 + piezas)',
+      'book.opt3': 'Soporte IT para Hogar y Pequeña Empresa y Wi-Fi ($129)',
+      'book.opt4': 'Armado de PC / Estación de Trabajo Personalizada ($149)',
+      'book.opt5': 'Consulta de Soporte IT Remoto ($49)',
+      'book.phName': 'Juan Pérez',
+      'book.phDevice': 'p. ej. Dell Inspiron 15, PC personalizada',
+      'quote.tag': 'Cotización Estimada',
+      'quote.tagZone': 'Zona',
+      'quote.tagAddons': 'Complementos',
+      'quote.tagNone': 'Ninguno',
       'book.phIssue': '¿Qué síntomas notas? (Pantalla azul, lentitud, sin Wi-Fi, etc.)',
       'book.errIssue': '❌ Describe brevemente los síntomas o el servicio requerido.',
       'book.submit': 'Confirmar y Enviar Cita',
@@ -521,9 +551,9 @@
       }
       const issueEl = document.getElementById('issue_description');
       if (issueEl) {
-        const addonsText = q.selectedAddons.length ? q.selectedAddons.join(', ') : 'None';
-        const tag = `[Quote Estimate: $${q.total} | Zone: ${q.dispatchZone} | Add-ons: ${addonsText}]`;
-        const cleaned = issueEl.value.replace(/\[Quote Estimate:[^\]]*\]\s*/g, '').trim();
+        const addonsText = q.selectedAddons.length ? q.selectedAddons.join(', ') : t('quote.tagNone');
+        const tag = `[${t('quote.tag')}: $${q.total} | ${t('quote.tagZone')}: ${q.dispatchZone} | ${t('quote.tagAddons')}: ${addonsText}]`;
+        const cleaned = issueEl.value.replace(/\[(?:Quote Estimate|Cotización Estimada):[^\]]*\]\s*/g, '').trim();
         issueEl.value = cleaned ? `${tag}\n${cleaned}` : `${tag} `;
       }
       if (bookingSection) {
