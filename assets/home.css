@@ -5885,6 +5885,18 @@
     z-index: 0;
     pointer-events: none;
     opacity: 0.78;
+    contain: strict;
+  }
+
+  .neuro-synapse-canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.96;
+    contain: strict;
   }
 
   .neuro-synapse-canvas {
