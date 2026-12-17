@@ -37,6 +37,8 @@ Specializing in agentic web transformations on Cloudflare Pages & Workers, Model
 ## Resources
 - [Portfolio](https://daca.me/portfolio.md)
 - [Sitemap](https://daca.me/sitemap.xml)
+- [DaedalusX64](https://daca.me/DaedalusX64/) — Interactive N64 RDP to Sony PSP GU microcode exhibit
+- [Privacy Policy](https://daca.me/privacy/) — Privacy policy; zero third-party trackers
 
 ## Local Business
 - [Irving Computer & Tech Support (Google Maps — 5.0 ★)](https://maps.app.goo.gl/od8rUAnA3K1s3oxe7)
