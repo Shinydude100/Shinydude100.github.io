@@ -18,14 +18,16 @@ describe('Support SEO, Intent Alignment, Zero-JS GEO FAQ & Agentic Discovery Par
   it('enforces concise SERP title (<= 60 chars), synced OG/Twitter tags, single canonical URL, and sitemap parity', () => {
     const expectedTitle = 'IT Support & Laptop Repair Irving TX | From $69 · Same-Day';
     const expectedDesc =
-      'On-site & remote IT support, laptop repair & computer diagnostics in Irving & Las Colinas, TX. Flat pricing from $69, instant quote & online booking. Se habla Español.';
+      'On-site & remote IT support, laptop & PC repair in Irving & Las Colinas, TX. Flat pricing from $69, instant quote & online booking. Se habla Español.';
     const expectedCanonical = 'https://daca.me/support/';
+    const expectedImage = 'https://daca.me/assets/og-home.png';
 
     expect(supportDoc.title).toBe(expectedTitle);
     expect(supportDoc.title.length).toBeLessThanOrEqual(60);
 
     const desc = supportDoc.head.querySelector('meta[name="description"]').getAttribute('content');
     expect(desc).toBe(expectedDesc);
+    expect(desc.length).toBeLessThanOrEqual(160);
 
     const canonicalLinks = supportDoc.head.querySelectorAll('link[rel="canonical"]');
     expect(canonicalLinks).toHaveLength(1);
@@ -34,10 +36,12 @@ describe('Support SEO, Intent Alignment, Zero-JS GEO FAQ & Agentic Discovery Par
     expect(supportDoc.head.querySelector('meta[property="og:title"]').getAttribute('content')).toBe(expectedTitle);
     expect(supportDoc.head.querySelector('meta[property="og:description"]').getAttribute('content')).toBe(expectedDesc);
     expect(supportDoc.head.querySelector('meta[property="og:url"]').getAttribute('content')).toBe(expectedCanonical);
+    expect(supportDoc.head.querySelector('meta[property="og:image"]').getAttribute('content')).toBe(expectedImage);
 
-    expect(supportDoc.head.querySelector('meta[name="twitter:card"]').getAttribute('content')).toBe('summary');
+    expect(supportDoc.head.querySelector('meta[name="twitter:card"]').getAttribute('content')).toBe('summary_large_image');
     expect(supportDoc.head.querySelector('meta[name="twitter:title"]').getAttribute('content')).toBe(expectedTitle);
     expect(supportDoc.head.querySelector('meta[name="twitter:description"]').getAttribute('content')).toBe(expectedDesc);
+    expect(supportDoc.head.querySelector('meta[name="twitter:image"]').getAttribute('content')).toBe(expectedImage);
 
     const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain(`<loc>${expectedCanonical}</loc>`);
