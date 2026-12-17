@@ -162,7 +162,7 @@
                     <a href="https://strmnnrmn.blogspot.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="history-link-card" aria-label="StrmnNrmn's Original Blog (2006) (opens in a new tab)" title="StrmnNrmn's Original Blog (2006) (opens in a new tab)">
                         <span aria-hidden="true">📄</span> StrmnNrmn's Original Blog (2006)
                     </a>
-                    <a href="http://psp-news.dcemu.co.uk/daedalusx64-new-n64-emulator-for-psp-announcement-167092.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="history-link-card" aria-label="DCEmu UK Announcement (opens in a new tab)" title="DCEmu UK Announcement (opens in a new tab)">
+                    <a href="https://psp-news.dcemu.co.uk/daedalusx64-new-n64-emulator-for-psp-announcement-167092.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="history-link-card" aria-label="DCEmu UK Announcement (opens in a new tab)" title="DCEmu UK Announcement (opens in a new tab)">
                         <span aria-hidden="true">📰</span> DCEmu UK Announcement
                     </a>
                     <a href="https://github.com/DaedalusX64/daedalus/blob/master/README.md" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="history-link-card" aria-label="Repository Credits (Shinydude100) (opens in a new tab)" title="Repository Credits (Shinydude100) (opens in a new tab)">
@@ -765,7 +765,7 @@
                             </figure>
 
                             <div class="lab-parity-banner" id="lab-parity-banner" data-state="approx">
-                                <span id="lab-parity-verdict">⚠ APPROXIMATE BLEND // PSP HLE APPROXIMATION</span>
+                                <span id="lab-parity-verdict">[!] APPROXIMATE BLEND // PSP HLE APPROXIMATION</span>
                                 <span id="lab-parity-score">PARITY: 92.4%</span>
                             </div>
 
@@ -808,16 +808,16 @@
                                     <span>Generated BlendModes.cpp Patch</span>
                                     <span class="copy-wrap">
                                         <button type="button" class="copy-button" command="--copy" commandfor="lab-cpp-output" aria-label="Copy generated BlendModes.cpp code">
-                                            <span aria-hidden="true">⧉</span> Copy C++
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy C++
                                         </button>
                                         <span class="copy-tip" role="status"></span>
                                     </span>
                                 </div>
                                 <pre><code id="lab-cpp-output">void BlendMode_0x00177e6035fcfd7eLL( BLEND_MODE_ARGS )
 {
-	sceGuTexEnvColor( details.PrimColour.GetColour() );
-	details.ColourAdjuster.SetRGBA( details.EnvColour );
-	sceGuTexFunc( GU_TFX_BLEND, GU_TCC_RGBA );
+    sceGuTexEnvColor( details.PrimColour.GetColour() );
+    details.ColourAdjuster.SetRGBA( details.EnvColour );
+    sceGuTexFunc( GU_TFX_BLEND, GU_TCC_RGBA );
 }</code></pre>
                             </div>
                         </div>
@@ -831,7 +831,7 @@
                 <div class="exhibit-card" id="exhibit-1">
                     <div class="exhibit-header">
                         <div class="exhibit-title-group">
-                            <h3>Exhibit 1: The Kokiri Sword Blade (*Zelda: Ocarina of Time*)</h3>
+                            <h3>Exhibit 1: The Kokiri Sword Blade (<em>Zelda: Ocarina of Time</em>)</h3>
                             <div class="exhibit-meta">N64 Color Combiner Key: 0x00177e6035fcfd7eLL</div>
                         </div>
                         <span class="tag">C++ / PSP GU HLE</span>
@@ -901,7 +901,7 @@
                             </div>
 
                             <!-- Physical Overlay Image of PSP-1000 Console Chassis -->
-                            <img src="assets/PSP-1000.png" alt="Sony PSP-1000 Console Chassis" class="psp-chassis-overlay-img">
+                            <img src="assets/PSP-1000.png" alt="Sony PSP-1000 Console Chassis" width="681" height="302" loading="lazy" decoding="async" class="psp-chassis-overlay-img">
                         </div>
 
                         <!-- CODE CONTAINER -->
@@ -919,17 +919,17 @@
 <span class="code-keyword">void</span> <span class="code-function">BlendMode_0x00177e6035fcfd7eLL</span> (BLEND_MODE_ARGS)
 {
 <span class="code-keyword">#ifdef</span> CHECK_FIRST_CYCLE
-\t<span class="code-keyword">if</span>( num_cycles == <span class="code-number">1</span> )
-\t{
-\t\tdetails.ColourAdjuster.<span class="code-function">SetRGB</span>( details.EnvColour );
-\t\t<span class="code-function">sceGuTexFunc</span>(GU_TFX_BLEND, GU_TCC_RGB);
-\t}
-\t<span class="code-keyword">else</span>
+    <span class="code-keyword">if</span>( num_cycles == <span class="code-number">1</span> )
+    {
+        details.ColourAdjuster.<span class="code-function">SetRGB</span>( details.EnvColour );
+        <span class="code-function">sceGuTexFunc</span>(GU_TFX_BLEND, GU_TCC_RGB);
+    }
+    <span class="code-keyword">else</span>
 <span class="code-keyword">#endif</span>
-\t{
-\t\tdetails.ColourAdjuster.<span class="code-function">SetRGBA</span>( details.EnvColour );
-\t\t<span class="code-function">sceGuTexFunc</span>(GU_TFX_BLEND, GU_TCC_RGBA);
-\t}
+    {
+        details.ColourAdjuster.<span class="code-function">SetRGBA</span>( details.EnvColour );
+        <span class="code-function">sceGuTexFunc</span>(GU_TFX_BLEND, GU_TCC_RGBA);
+    }
 }</code></pre>
                         </div>
                     </div>
@@ -939,10 +939,10 @@
                 <div class="exhibit-card" id="exhibit-2">
                     <div class="exhibit-header">
                         <div class="exhibit-title-group">
-                            <h3>Exhibit 2: Beginner's Sword & Cuccos (*Zelda: Ocarina of Time*)</h3>
+                            <h3>Exhibit 2: Beginner's Sword &amp; Cuccos (<em>Zelda: Ocarina of Time</em>)</h3>
                             <div class="exhibit-meta">N64 Color Combiner Key: 0x0030fe045ffefdfeLL</div>
                         </div>
-                        <span class="tag">C++ / Shinydude100 & Wally & Salvy</span>
+                        <span class="tag">C++ / Shinydude100 &amp; Wally &amp; Salvy</span>
                     </div>
                     <div class="exhibit-body">
                         <p class="exhibit-description">
@@ -956,7 +956,7 @@
                                     <span>Mask: 0x0030fe045ffefdfeLL</span>
                                     <span class="copy-wrap">
                                         <button type="button" class="copy-button" command="--copy" commandfor="code-ex2" aria-label="Copy Exhibit 2 C++ microcode">
-                                            <span aria-hidden="true">⧉</span> Copy C++
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy C++
                                         </button>
                                         <span class="copy-tip" role="status"></span>
                                     </span>
@@ -969,10 +969,10 @@
 <span class="code-comment">// aA1  : (0             - 0            ) * 0            + 1</span>
 <span class="code-keyword">void</span> <span class="code-function">BlendMode_0x0030fe045ffefdfeLL</span>( BLEND_MODE_ARGS )
 {
-\t<span class="code-comment">// By Shinydude100 & Wally & Salvy : P</span>
-\tdetails.ColourAdjuster.<span class="code-function">SetRGB</span>( details.PrimColour );
-\t<span class="code-function">sceGuTexEnvColor</span>( details.EnvColour.<span class="code-function">GetColour</span>() );
-\t<span class="code-function">sceGuTexFunc</span>(GU_TFX_MODULATE, GU_TCC_RGBA);
+    <span class="code-comment">// By Shinydude100 &amp; Wally &amp; Salvy : P</span>
+    details.ColourAdjuster.<span class="code-function">SetRGB</span>( details.PrimColour );
+    <span class="code-function">sceGuTexEnvColor</span>( details.EnvColour.<span class="code-function">GetColour</span>() );
+    <span class="code-function">sceGuTexFunc</span>(GU_TFX_MODULATE, GU_TCC_RGBA);
 }</code></pre>
                         </div>
                     </div>
@@ -982,10 +982,10 @@
                 <div class="exhibit-card" id="exhibit-3">
                     <div class="exhibit-header">
                         <div class="exhibit-title-group">
-                            <h3>Exhibit 3: Alpha Channel & Blend Mode Exploration</h3>
+                            <h3>Exhibit 3: Alpha Channel &amp; Blend Mode Exploration</h3>
                             <div class="exhibit-meta">In-Code Reverse Engineering Comments</div>
                         </div>
-                        <span class="tag">C++ / Kreationz & Shinydude100</span>
+                        <span class="tag">C++ / Kreationz &amp; Shinydude100</span>
                     </div>
                     <div class="exhibit-body">
                         <p class="exhibit-description">
@@ -999,17 +999,17 @@
                                     <span>Author Tag &amp; Debug Notes</span>
                                     <span class="copy-wrap">
                                         <button type="button" class="copy-button" command="--copy" commandfor="code-ex3" aria-label="Copy Exhibit 3 C++ microcode">
-                                            <span aria-hidden="true">⧉</span> Copy C++
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy C++
                                         </button>
                                         <span class="copy-tip" role="status"></span>
                                     </span>
                                 </span>
                             </div>
-                            <pre><code id="code-ex3"><span class="code-comment">// By Kreationz & Shinydude100</span>
+                            <pre><code id="code-ex3"><span class="code-comment">// By Kreationz &amp; Shinydude100</span>
 
-\tdetails.ColourAdjuster.<span class="code-function">SetAOpaque</span>(); <span class="code-comment">// Opaque still isn't doing much on the Alpha..?</span>
-\tdetails.ColourAdjuster.<span class="code-function">SetRGB</span>( details.EnvColour );
-\t<span class="code-function">sceGuTexFunc</span>(GU_TFX_BLEND, GU_TCC_RGBA); <span class="code-comment">// Not sure if BLEND is doing anything?</span>
+    details.ColourAdjuster.<span class="code-function">SetAOpaque</span>(); <span class="code-comment">// Opaque still isn't doing much on the Alpha..?</span>
+    details.ColourAdjuster.<span class="code-function">SetRGB</span>( details.EnvColour );
+    <span class="code-function">sceGuTexFunc</span>(GU_TFX_BLEND, GU_TCC_RGBA); <span class="code-comment">// Not sure if BLEND is doing anything?</span>
 }</code></pre>
                         </div>
                     </div>
@@ -1019,14 +1019,14 @@
                 <div class="exhibit-card" id="exhibit-4">
                     <div class="exhibit-header">
                         <div class="exhibit-title-group">
-                            <h3>Exhibit 4: Partial-Flashing Bomb Item (*Super Smash Bros.*)</h3>
+                            <h3>Exhibit 4: Partial-Flashing Bomb Item (<em>Super Smash Bros.</em>)</h3>
                             <div class="exhibit-meta">N64 Color Combiner Key: 0x00127eacf0fff238LL</div>
                         </div>
                         <span class="tag">C++ / HLE Animation</span>
                     </div>
                     <div class="exhibit-body">
                         <p class="exhibit-description">
-                            Resolves the flashing item animation and alpha/env blending state for the Bomb item in *Super Smash Bros.* Use the interactive slider inside the PSP-1000 screen below to inspect the unpatched corrupted frame state versus the fully patched animation render.
+                            Resolves the flashing item animation and alpha/env blending state for the Bomb item in <em>Super Smash Bros.</em> Use the interactive slider inside the PSP-1000 screen below to inspect the unpatched corrupted frame state versus the fully patched animation render.
                         </p>
 
                         <!-- PSP-1000 HARDWARE FRAME & ALIGNED SCREEN VIEWPORT -->
@@ -1089,7 +1089,7 @@
                             </div>
 
                             <!-- Physical Overlay Image of PSP-1000 Console Chassis -->
-                            <img src="assets/PSP-1000.png" alt="Sony PSP-1000 Console Chassis" class="psp-chassis-overlay-img">
+                            <img src="assets/PSP-1000.png" alt="Sony PSP-1000 Console Chassis" width="681" height="302" loading="lazy" decoding="async" class="psp-chassis-overlay-img">
                         </div>
 
                         <!-- CODE CONTAINER -->
@@ -1100,7 +1100,7 @@
                                     <span>Mask: 0x00127eacf0fff238LL</span>
                                     <span class="copy-wrap">
                                         <button type="button" class="copy-button" command="--copy" commandfor="code-ex4" aria-label="Copy Exhibit 4 C++ microcode">
-                                            <span aria-hidden="true">⧉</span> Copy C++
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy C++
                                         </button>
                                         <span class="copy-tip" role="status"></span>
                                     </span>
@@ -1114,9 +1114,9 @@
 <span class="code-comment">// aA1  : (0             - 0            ) * 0            + Combined</span>
 <span class="code-keyword">void</span> <span class="code-function">BlendMode_0x00127eacf0fff238LL</span>( BLEND_MODE_ARGS )
 {
-\t<span class="code-comment">// Handles Env_Alpha modulation pulse for Super Smash Bros Bomb item</span>
-\tdetails.ColourAdjuster.<span class="code-function">SetRGB</span>( details.EnvColour );
-\t<span class="code-function">sceGuTexFunc</span>(GU_TFX_BLEND, GU_TCC_RGBA);
+    <span class="code-comment">// Handles Env_Alpha modulation pulse for Super Smash Bros Bomb item</span>
+    details.ColourAdjuster.<span class="code-function">SetRGB</span>( details.EnvColour );
+    <span class="code-function">sceGuTexFunc</span>(GU_TFX_BLEND, GU_TCC_RGBA);
 }</code></pre>
                         </div>
                     </div>
@@ -1130,7 +1130,7 @@
             <div class="doc-card">
                 <h2 class="section-title">
                     <span aria-hidden="true">🛠️</span>
-                    <span>Developer Toolchain & Documentation</span>
+                    <span>Developer Toolchain &amp; Documentation</span>
                 </h2>
                 <p class="doc-lead">
                     An intact excerpt from the original DaedalusX64 developer documentation, guiding community contributors through setting up the MinPSPw toolchain and Visual C++ 2008 Express Edition environment.
@@ -1156,18 +1156,18 @@ Make sure you have:
 
 *NOTE: 
 
-\tOn Windows; installing MinPSPw requires you to Open Visual C++ 08 and build Dx64 under the
-\tSAME account that you installed MinPSPw, if not, the build will fail! It has something to
-\tdo with the "enviornment variable setup that MinPSPw makes for that certain account.
-\t(This does not affect anyone who has only 1 account, only for multi account users.)
-\t
-\t(If you have any ADMINISTRATIVE problems under Windows Vista when using Visual 
+    On Windows; installing MinPSPw requires you to Open Visual C++ 08 and build Dx64 under the
+    SAME account that you installed MinPSPw, if not, the build will fail! It has something to
+    do with the "enviornment variable setup that MinPSPw makes for that certain account.
+    (This does not affect anyone who has only 1 account, only for multi account users.)
+
+    (If you have any ADMINISTRATIVE problems under Windows Vista when using Visual 
             C++ 2008 Express Edition; make sure:
-\t
-\t-a. You're an Administrator
-\t-b. Right-Click on Visual C++ 2008 and select "Run as Administrator" 
-\t(Some Programs needs these rights manually elevated--Don't ask Why -.- )
-\t
+
+    -a. You're an Administrator
+    -b. Right-Click on Visual C++ 2008 and select "Run as Administrator" 
+    (Some Programs needs these rights manually elevated--Don't ask Why -.- )
+
 -----------------When Compiling-----------------
 
 1. Browse for your DaedalusX64 SourceCode
@@ -1199,11 +1199,11 @@ Windows XP/Vista Readme by: Shinydude100/Kreationz</code></pre>
                 Domain: <a href="https://daca.me" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="daca.me Main Portfolio (opens in a new tab)" title="daca.me Main Portfolio (opens in a new tab)">daca.me</a>
             </p>
             <p class="footer-subnote">
-                DaedalusX64 is an open-source Nintendo 64 emulator for portable devices. Developed by Hugo Luna (Shinydude100) & Community.
+                DaedalusX64 is an open-source Nintendo 64 emulator for portable devices. Developed by Hugo Luna (Shinydude100) &amp; Community.
             </p>
-			<p class="footer-subnote">
-      <a href="https://daca.me/privacy/">Privacy Policy</a>
-    </p>
+            <p class="footer-subnote">
+                <a href="https://daca.me/privacy/">Privacy Policy</a>
+            </p>
         </div>
     </footer>
 
