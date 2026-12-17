@@ -44,19 +44,19 @@
     padding: 10px 0;
   }
 
-  header .container { max-width: 1280px; }
+  header .container { max-width: 1320px; }
 
   .nav-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 10px;
+    flex-wrap: nowrap;
   }
 
   .brand {
     font-family: var(--font-display);
-    font-size: 0.94rem;
+    font-size: 0.9rem;
     font-weight: 700;
     color: var(--text);
     text-decoration: none;
@@ -64,6 +64,7 @@
     align-items: center;
     gap: 6px;
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .brand span { color: var(--accent); }
@@ -71,9 +72,9 @@
   .nav-links-bar {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 11px;
     font-family: var(--font-body);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 500;
     white-space: nowrap;
   }
@@ -85,8 +86,8 @@
   }
 
   .nav-links-bar a:hover { color: var(--accent); }
-  .nav-actions { display: flex; gap: 8px; align-items: center; }
-  .nav-actions .btn { padding: 8px 13px; font-size: 0.84rem; min-block-size: 40px; }
+  .nav-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .nav-actions .btn { padding: 7px 11px; font-size: 0.8rem; min-block-size: 38px; white-space: nowrap; }
 
   /* Buttons */
   .btn {
@@ -109,7 +110,7 @@
   .btn-outline { background: rgba(13, 19, 32, 0.72); color: var(--text); border: 1px solid var(--border); }
   .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
   .btn-lg { padding: 14px 24px; font-size: 1rem; min-block-size: 48px; }
-  .btn-sm { padding: 6px 12px; font-size: 0.8rem; min-block-size: 36px; }
+  .btn-sm { padding: 6px 12px; font-size: 0.8rem; min-block-size: 36px; white-space: nowrap; flex-shrink: 0; }
   .btn-block { width: 100%; padding: 12px; min-block-size: 48px; }
 
   /* Hero */
@@ -645,6 +646,7 @@
     font-size: 0.88rem;
   }
 
+  .pedigree-content h3,
   .pedigree-content h4 { color: var(--accent); margin-bottom: 12px; }
   .pedigree-content p { color: var(--text-muted); margin-bottom: 14px; }
   .pedigree-content p:last-child { margin-bottom: 0; }
@@ -809,6 +811,10 @@
   .lang-btn:hover { color: var(--text); }
   .lang-btn[aria-pressed="true"] { background: var(--accent); color: #000; }
 
+  @media (max-width: 1080px) {
+    .nav-links-bar { display: none; }
+  }
+
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; }
   }
@@ -821,7 +827,6 @@
     .faq-item > summary { padding: 16px 18px; }
     .faq-answer { padding: 0 18px 18px 38px; }
     .hero { padding: 36px 0 30px; }
-    .nav-links-bar { display: none; }
     .nav-actions .btn-outline { display: none; }
   }
 }
