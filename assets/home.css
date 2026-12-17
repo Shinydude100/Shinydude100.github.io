@@ -23,16 +23,6 @@
       radial-gradient(ellipse 70% 50% at 14% 62%, rgba(16, 185, 129, 0.035), transparent 70%);
   }
 
-  #pc-builds,
-  #case-studies,
-  #tools,
-  #command-deck,
-  #about,
-  #contact {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 700px;
-  }
-
   .section-surface {
     background:
       var(--noise-grain, none),
