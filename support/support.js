@@ -286,6 +286,24 @@
       'quote.tagZone': 'Zone',
       'quote.tagAddons': 'Add-ons',
       'quote.tagNone': 'None',
+      'faq.kicker': '// FREQUENTLY ASKED QUESTIONS',
+      'faq.title': 'Irving IT Support & Laptop Repair FAQ',
+      'faq.a1a': 'Irving Computer & Tech Support provides direct, engineer-led on-site and remote IT support and laptop repair across Irving, Las Colinas, Coppell, Valley Ranch, and DFW. We respond in under 15 minutes by call or SMS at (972) 445-7413, or you can ',
+      'faq.a1l': 'schedule an appointment online',
+      'faq.a1b': ' with upfront flat-rate pricing.',
+      'faq.a2a': 'Labor pricing is transparent and quoted before work starts: $49 for a remote IT support consultation, $69–$99 for laptop and computer diagnostics or repair, $99+ labor for SSD/RAM speed upgrades, $129 flat for home or small-business IT support and Wi-Fi 6/6E mesh setup, and $149 for custom workstation builds. Preview your exact total in the ',
+      'faq.a2l': 'live Quote Estimator',
+      'faq.a2b': '.',
+      'faq.a4a': 'Yes. On-site dispatch carries a $0 travel fee in Irving and Las Colinas, a +$20 travel fee across extended DFW (Coppell, Valley Ranch, Dallas, and surrounding cities), and an optional +$30 same-day priority dispatch add-on. Check live open time slots in our ',
+      'faq.a4l': 'online booking scheduler',
+      'faq.a4b': '.',
+      'faq.a3': 'Yes. We handle laptop hardware diagnostics, cracked screen and battery replacements, NVMe SSD and RAM speed upgrades, overheating and thermal paste service, and clean Windows or Linux OS installations. Healthy-drive OS cloning and backups are available; we do not perform physical or forensic data recovery on mechanically failed drives.',
+      'book.privA': 'Your contact details are used solely to schedule your dispatch — see our ',
+      'book.privL': 'Privacy Policy',
+      'book.privB': '.',
+      'quote.zone.remote': 'remote',
+      'quote.zone.irving': 'irving',
+      'quote.zone.dfw': 'dfw',
       'book.phIssue': 'What symptoms are you noticing? (Blue screen, slow boot, no Wi-Fi, etc.)',
       'book.errIssue': '❌ Please briefly describe the symptoms or service needed.',
       'book.submit': 'Confirm & Dispatch Appointment',
@@ -426,6 +444,24 @@
       'quote.tagZone': 'Zona',
       'quote.tagAddons': 'Complementos',
       'quote.tagNone': 'Ninguno',
+      'faq.kicker': '// PREGUNTAS FRECUENTES',
+      'faq.title': 'Preguntas Frecuentes de Soporte IT y Reparación de Laptops en Irving',
+      'faq.a1a': 'Irving Computer & Tech Support ofrece soporte IT presencial y remoto directo, dirigido por ingenieros, y reparación de laptops en Irving, Las Colinas, Coppell, Valley Ranch y DFW. Respondemos en menos de 15 minutos por llamada o SMS al (972) 445-7413, o puedes ',
+      'faq.a1l': 'agendar una cita en línea',
+      'faq.a1b': ' con precios fijos por adelantado.',
+      'faq.a2a': 'El precio de mano de obra es transparente y se cotiza antes de comenzar: $49 por una consulta remota de soporte IT, $69–$99 por diagnóstico o reparación de laptops y computadoras, $99+ de mano de obra por mejoras de velocidad de SSD/RAM, $129 fijos por soporte IT para hogar o pequeña empresa y configuración de red Wi-Fi 6/6E mesh, y $149 por armado de estaciones de trabajo personalizadas. Consulta tu total exacto en el ',
+      'faq.a2l': 'Cotizador en vivo',
+      'faq.a2b': '.',
+      'faq.a4a': 'Sí. El servicio presencial tiene $0 de cargo por traslado en Irving y Las Colinas, +$20 en el área extendida de DFW (Coppell, Valley Ranch, Dallas y ciudades cercanas), y un complemento opcional de +$30 por despacho prioritario el mismo día. Revisa los horarios disponibles en tiempo real en nuestro ',
+      'faq.a4l': 'programador de citas en línea',
+      'faq.a4b': '.',
+      'faq.a3': 'Sí. Realizamos diagnóstico de hardware de laptops, reemplazo de pantallas rotas y baterías, mejoras de velocidad con SSD NVMe y RAM, servicio por sobrecalentamiento y pasta térmica, e instalaciones limpias de Windows o Linux. Ofrecemos clonación y respaldo de sistemas en discos sanos; no realizamos recuperación física ni forense de datos en discos con fallas mecánicas.',
+      'book.privA': 'Tus datos de contacto se usan únicamente para programar tu servicio — consulta nuestra ',
+      'book.privL': 'Política de Privacidad',
+      'book.privB': '.',
+      'quote.zone.remote': 'remoto',
+      'quote.zone.irving': 'Irving / Las Colinas',
+      'quote.zone.dfw': 'DFW extendido',
       'book.phIssue': '¿Qué síntomas notas? (Pantalla azul, lentitud, sin Wi-Fi, etc.)',
       'book.errIssue': '❌ Describe brevemente los síntomas o el servicio requerido.',
       'book.submit': 'Confirmar y Enviar Cita',
@@ -552,7 +588,7 @@
       const issueEl = document.getElementById('issue_description');
       if (issueEl) {
         const addonsText = q.selectedAddons.length ? q.selectedAddons.join(', ') : t('quote.tagNone');
-        const tag = `[${t('quote.tag')}: $${q.total} | ${t('quote.tagZone')}: ${q.dispatchZone} | ${t('quote.tagAddons')}: ${addonsText}]`;
+        const tag = `[${t('quote.tag')}: $${q.total} | ${t('quote.tagZone')}: ${t('quote.zone.' + q.dispatchZone)} | ${t('quote.tagAddons')}: ${addonsText}]`;
         const cleaned = issueEl.value.replace(/\[(?:Quote Estimate|Cotización Estimada):[^\]]*\]\s*/g, '').trim();
         issueEl.value = cleaned ? `${tag}\n${cleaned}` : `${tag} `;
       }
@@ -617,7 +653,8 @@
 
   function updateBookingSummary() {
     if (summaryService && serviceSelect) {
-      summaryService.textContent = serviceSelect.value || 'Computer Repair & Diagnostic';
+      const selOpt = serviceSelect.options[serviceSelect.selectedIndex];
+      summaryService.textContent = (selOpt && selOpt.textContent) || serviceSelect.value || 'Computer Repair & Diagnostic';
     }
     if (summaryWindow) {
       const dateVal = dateInput ? dateInput.value : '';
