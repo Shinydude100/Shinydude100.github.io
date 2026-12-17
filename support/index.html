@@ -478,11 +478,11 @@
             <div class="form-group">
               <label for="service_type"><span data-i18n="book.lblService">Select Service Needed</span> <span class="req-star" aria-hidden="true">*</span></label>
               <select id="service_type" name="service_type" class="form-control" required>
-                <option value="Computer Repair & Diagnostic">Laptop &amp; Computer Repair ($69–$99)</option>
-                <option value="SSD / RAM Hardware Upgrade">SSD / RAM Speed Upgrade ($99 + parts)</option>
-                <option value="Wi-Fi & Mesh Network Setup">Home &amp; Small-Business IT Support &amp; Wi-Fi ($129)</option>
-                <option value="Custom PC / Workstation Build">Custom PC / Workstation Build ($149)</option>
-                <option value="Other / Remote Tech Consultation">Remote IT Support Consultation ($49)</option>
+                <option value="Computer Repair & Diagnostic" data-i18n="book.opt1">Laptop &amp; Computer Repair ($69–$99)</option>
+                <option value="SSD / RAM Hardware Upgrade" data-i18n="book.opt2">SSD / RAM Speed Upgrade ($99 + parts)</option>
+                <option value="Wi-Fi & Mesh Network Setup" data-i18n="book.opt3">Home &amp; Small-Business IT Support &amp; Wi-Fi ($129)</option>
+                <option value="Custom PC / Workstation Build" data-i18n="book.opt4">Custom PC / Workstation Build ($149)</option>
+                <option value="Other / Remote Tech Consultation" data-i18n="book.opt5">Remote IT Support Consultation ($49)</option>
               </select>
             </div>
 
@@ -513,7 +513,7 @@
             <span class="step-badge" data-i18n="book.step2">STEP 02 // DISPATCH DETAILS</span>
             <div class="form-group">
               <label for="client_name"><span data-i18n="book.lblName">Your Full Name</span> <span class="req-star" aria-hidden="true">*</span></label>
-              <input type="text" id="client_name" name="name" class="form-control" autocomplete="name" enterkeyhint="next" placeholder="Jane Doe" required>
+              <input type="text" id="client_name" name="name" class="form-control" autocomplete="name" enterkeyhint="next" placeholder="Jane Doe" data-i18n-placeholder="book.phName" required>
               <div class="error-msg" role="alert" data-i18n="book.errName">❌ Please enter your full name.</div>
             </div>
 
@@ -536,7 +536,7 @@
 
             <div class="form-group">
               <label for="device_model" data-i18n="book.lblDevice">Device Model (Optional)</label>
-              <input type="text" id="device_model" name="device_model" class="form-control" enterkeyhint="next" toolparamdescription="e.g., Dell Inspiron 15, MacBook Pro, Custom Desktop" placeholder="e.g. Dell Inspiron 15, Custom Desktop">
+              <input type="text" id="device_model" name="device_model" class="form-control" enterkeyhint="next" toolparamdescription="e.g., Dell Inspiron 15, MacBook Pro, Custom Desktop" placeholder="e.g. Dell Inspiron 15, Custom Desktop" data-i18n-placeholder="book.phDevice">
             </div>
 
             <div class="form-group">
@@ -585,22 +585,22 @@
 
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Where can I find reliable IT support and laptop repair in Irving, TX?</summary>
+          <summary data-i18n="faq.q1">Where can I find reliable IT support and laptop repair in Irving, TX?</summary>
           <p class="faq-answer">Irving Computer &amp; Tech Support provides direct, engineer-led on-site and remote IT support and laptop repair across Irving, Las Colinas, Coppell, Valley Ranch, and DFW. We respond in under 15 minutes by call or SMS at (972) 445-7413, or you can <a href="#book">schedule an appointment online</a> with upfront flat-rate pricing.</p>
         </details>
 
         <details class="faq-item">
-          <summary>How much does computer repair or IT support cost in Irving?</summary>
+          <summary data-i18n="faq.q2">How much does computer repair or IT support cost in Irving?</summary>
           <p class="faq-answer">Labor pricing is transparent and quoted before work starts: $49 for a remote IT support consultation, $69–$99 for laptop and computer diagnostics or repair, $99+ labor for SSD/RAM speed upgrades, $129 flat for home or small-business IT support and Wi-Fi 6/6E mesh setup, and $149 for custom workstation builds. Preview your exact total in the <a href="#quote-estimator">live Quote Estimator</a>.</p>
         </details>
 
         <details class="faq-item">
-          <summary>Do you repair laptops (screens, batteries, slow boot times)?</summary>
+          <summary data-i18n="faq.q3">Do you repair laptops (screens, batteries, slow boot times)?</summary>
           <p class="faq-answer">Yes. We handle laptop hardware diagnostics, cracked screen and battery replacements, NVMe SSD and RAM speed upgrades, overheating and thermal paste service, and clean Windows or Linux OS installations. Healthy-drive OS cloning and backups are available; we do not perform physical or forensic data recovery on mechanically failed drives.</p>
         </details>
 
         <details class="faq-item">
-          <summary>Do you offer same-day on-site IT support in Las Colinas and DFW?</summary>
+          <summary data-i18n="faq.q4">Do you offer same-day on-site IT support in Las Colinas and DFW?</summary>
           <p class="faq-answer">Yes. On-site dispatch carries a $0 travel fee in Irving and Las Colinas, a +$20 travel fee across extended DFW (Coppell, Valley Ranch, Dallas, and surrounding cities), and an optional +$30 same-day priority dispatch add-on. Check live open time slots in our <a href="#book">online booking scheduler</a>.</p>
         </details>
       </div>
