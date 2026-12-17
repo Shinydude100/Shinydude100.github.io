@@ -891,13 +891,13 @@ function initCombinerPlayground() {
     }
 
     let parityState = 'divergent';
-    let verdictText = '✕ CHANNEL DIVERGENCE // GLITCH RISK';
+    let verdictText = '[X] CHANNEL DIVERGENCE // GLITCH RISK';
     if (metrics.totalParity >= 97) {
       parityState = 'exact';
-      verdictText = '✔ EXACT PARITY // HARDWARE ALIGNED';
+      verdictText = '[OK] EXACT PARITY // HARDWARE ALIGNED';
     } else if (metrics.totalParity >= 78) {
       parityState = 'approx';
-      verdictText = '⚠ APPROXIMATE BLEND // PSP HLE APPROXIMATION';
+      verdictText = '[!] APPROXIMATE BLEND // PSP HLE APPROXIMATION';
     }
 
     if (parityBannerEl) parityBannerEl.setAttribute('data-state', parityState);
