@@ -149,12 +149,12 @@ This repository is developed with **Chrome Modern Web Guidance** best practices 
 
 | Auditor | Score | Date |
 | --- | --- | --- |
+| **Cloudflare Radar Agent Readiness** | **[Level 5 — Agent-Native (18/18 Checks Passing)](https://radar.cloudflare.com/scan/6b872f8c-f1af-4dcc-ba04-7c2a7e1a06ca)** | **2026-12-17** |
 | **PageSpeed Insights (Lighthouse 13.8.0 Mobile & Desktop)** | **100 Perf / 100 A11y / 100 BP / 100 SEO / 4/4 Agentic Browsing** | **2026-12-17** |
 | PageSpeed Insights (Lighthouse 13.8.0 Desktop) | 99 Perf / 100 A11y / 96 BP / 100 SEO / 4/4 Agentic Browsing | 2026-12-15 |
 | **Gemini Spark** | **10.0 / 10** | **2026-08-03** |
 | **ChatGPT** | **9.5 / 10** | **2026-08-03** |
 | Initial (pre-MCP) | 8.1 / 10 | 2026-07-28 |
-
 
 ## The Vision
 
