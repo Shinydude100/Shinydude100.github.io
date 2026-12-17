@@ -8,7 +8,7 @@ agent:
 # Hugo Luna
 Systems & Security Architect · Irving / Dallas-Fort Worth, TX
 
-**Eliminate Network Downtime & Hardware Bottlenecks.**
+**Minimize Network Downtime & Hardware Bottlenecks.**
 
 I help businesses, studios, and engineering teams fix fragile infrastructure, slow workstations, and security vulnerabilities before they stall operations. From Irving, TX, I bring practical, root-cause systems engineering to 24/7 device fleets, hardened web platforms, and custom compute builds.
 
