@@ -820,6 +820,8 @@
   }
 
   @media (max-width: 768px) {
+    .nav-inner,
+    .nav-actions { flex-wrap: wrap; }
     .booking-grid,
     .quote-grid { grid-template-columns: 1fr; }
     .booking-section,
