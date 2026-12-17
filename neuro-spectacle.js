@@ -689,13 +689,23 @@ function initNeuroCanvas(audioApi) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
 
+  const isCompactViewport =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(max-width: 768px)').matches;
+
   let glShader = null;
-  if (typeof document !== 'undefined' && heroSection && !heroSection.querySelector('.neuro-webgl-underlay')) {
+  if (!isCompactViewport && typeof document !== 'undefined' && heroSection && !heroSection.querySelector('.neuro-webgl-underlay')) {
     try {
       const glCanvas = document.createElement('canvas');
       glCanvas.className = 'neuro-webgl-underlay';
       glCanvas.setAttribute('aria-hidden', 'true');
-      const gl = glCanvas.getContext('webgl2', { antialias: false, depth: false, stencil: false });
+      const gl = glCanvas.getContext('webgl2', {
+        antialias: false,
+        depth: false,
+        stencil: false,
+        failIfMajorPerformanceCaveat: true
+      });
       if (gl && typeof gl.createShader === 'function') {
         const compiled = initWebglBackdropShader(gl);
         if (compiled) {
@@ -747,6 +757,7 @@ function initNeuroCanvas(audioApi) {
   let inViewport = true;
   let docVisible = true;
   let rafId = 0;
+  let lastFrameTime = 0;
   let faultTimerId = 0;
   let severedNodeIdx = -1;
   let faultCycle = 0;
@@ -824,7 +835,7 @@ function initNeuroCanvas(audioApi) {
     const rect = heroSection.getBoundingClientRect();
     width = Math.max(320, Math.round(rect.width || window.innerWidth || 1280));
     height = Math.max(360, Math.round(rect.height || 720));
-    const dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
+    const dpr = width < 768 ? 1 : Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1366,11 +1377,15 @@ function initNeuroCanvas(audioApi) {
     return !prefersReduced && !userPaused && inViewport && docVisible;
   }
 
-  function loop() {
+  function loop(now) {
     rafId = 0;
     if (!shouldAnimate()) return;
-    stepSimulation();
-    renderFrame();
+    const frameInterval = width < 768 ? 50 : 33;
+    if (typeof now !== 'number' || !lastFrameTime || now - lastFrameTime >= frameInterval) {
+      lastFrameTime = typeof now === 'number' ? now : 0;
+      stepSimulation();
+      renderFrame();
+    }
     rafId = window.requestAnimationFrame(loop);
   }
 
