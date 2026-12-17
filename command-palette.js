@@ -28,9 +28,9 @@
     return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
   }
 
-  async function closeTopLayer(dialog) {
+  async function closeTopLayer(dialog, immediate = false) {
     if (!dialog || !dialog.open) return;
-    if (!supportsTopLayerExit()) {
+    if (!immediate && !supportsTopLayerExit()) {
       dialog.setAttribute('data-closing', '');
       const animations = typeof dialog.getAnimations === 'function'
         ? dialog.getAnimations({ subtree: true })
@@ -42,6 +42,8 @@
         ]);
       }
       if (!dialog.hasAttribute('data-closing')) return;
+      dialog.removeAttribute('data-closing');
+    } else {
       dialog.removeAttribute('data-closing');
     }
     dialog.close();
@@ -399,13 +401,19 @@
       btn.addEventListener('click', () => openPalette(btn));
     });
 
-    window.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dialog.open) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeTopLayer(dialog, true);
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (dialog.open) closeTopLayer(dialog);
         else openPalette(document.activeElement);
       }
-    });
+    }, true);
   }
 
   if (document.readyState === 'loading') {
