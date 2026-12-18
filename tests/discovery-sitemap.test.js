@@ -19,6 +19,7 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     expect(locs).toEqual([
       'https://daca.me/',
       'https://daca.me/support/',
+      'https://daca.me/support/es/',
       'https://daca.me/DaedalusX64/',
       'https://daca.me/privacy/'
     ]);
