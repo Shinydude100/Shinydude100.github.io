@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 const EXPECTED_TITLE = 'Hugo Luna | Systems & Security Architect · Irving & DFW, TX';
 const EXPECTED_DESCRIPTION =
-  'Eliminate network downtime and hardware bottlenecks. Zero-downtime business networks, 24h stress-tested custom workstations, and Irving/DFW IT consulting.';
+  'Minimize network downtime and hardware bottlenecks. Zero-downtime business networks, 24h stress-tested custom workstations, and Irving/DFW IT consulting.';
 const EXPECTED_CANONICAL_URL = 'https://daca.me/';
 
 test.describe('Google SERP Metadata, Canonical/Social Parity & WebMCP Integration', () => {
@@ -32,7 +32,7 @@ test.describe('Google SERP Metadata, Canonical/Social Parity & WebMCP Integratio
 
     const metaDescription = await page.locator('head meta[name="description"]').getAttribute('content');
     expect(metaDescription).toBe(EXPECTED_DESCRIPTION);
-    expect(metaDescription.length).toBe(154);
+    expect(metaDescription.length).toBe(153);
     expect(metaDescription.length).toBeGreaterThanOrEqual(120);
     expect(metaDescription.length).toBeLessThanOrEqual(160);
 
@@ -71,7 +71,7 @@ test.describe('Google SERP Metadata, Canonical/Social Parity & WebMCP Integratio
 
     // Single main <h1> aligns with SERP description hook
     await expect(page.locator('main h1')).toHaveCount(1);
-    await expect(page.locator('main h1')).toHaveText('Eliminate Network Downtime & Hardware Bottlenecks.');
+    await expect(page.locator('main h1')).toHaveText('Minimize Network Downtime & Hardware Bottlenecks.');
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
