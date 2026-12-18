@@ -124,7 +124,7 @@ describe('PR #2 — Inline B2B Contact Form (toolname="contactForm") & Worker /a
       const descMeta = doc.head.querySelector('meta[name="description"]');
       expect(descMeta).not.toBeNull();
       expect(descMeta.getAttribute('content')).toBe(
-        'Eliminate network downtime and hardware bottlenecks. Zero-downtime business networks, 24h stress-tested custom workstations, and Irving/DFW IT consulting.'
+        'Minimize network downtime and hardware bottlenecks. Zero-downtime business networks, 24h stress-tested custom workstations, and Irving/DFW IT consulting.'
       );
 
       expect(doc.head.querySelector('link[rel="canonical"][href="https://daca.me/"]')).not.toBeNull();
