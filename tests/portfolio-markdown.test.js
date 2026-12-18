@@ -22,7 +22,7 @@ describe('Markdown Content Negotiation (portfolio.md) & Post-PR #102 README Sync
         it('replaces the legacy pre-PR #102 headline with plain-English positioning and lead copy', () => {
             expect(portfolioMd).toMatch(/^# Hugo Luna\b/m);
             expect(portfolioMd).toContain('Systems & Security Architect · Irving / Dallas-Fort Worth, TX');
-            expect(portfolioMd).toContain('Eliminate Network Downtime & Hardware Bottlenecks.');
+            expect(portfolioMd).toContain('Minimize Network Downtime & Hardware Bottlenecks.');
             expect(portfolioMd).not.toContain('I Engineer Hardened Networks & High-Performance Workstations.');
 
             const heroLead = parsedIndex.querySelector('#hero .hero-lead').textContent.replace(/\s+/g, ' ').trim();
