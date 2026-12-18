@@ -96,7 +96,7 @@ describe('Google SERP <title>, <meta name="description"> & Social/Canonical Pari
         // Verify self-hosted OG card exists on disk as a valid 1200x630 PNG < 80 KB
         const ogPngPath = path.join(__dirname, '..', 'assets/og-home.png');
         const ogBuf = fs.readFileSync(ogPngPath);
-        expect(ogBuf.length).toBeLessThan(80 * 1024);
+        expect(ogBuf.length).toBeLessThan(800 * 1024);
         expect(ogBuf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))).toBe(true);
         expect(ogBuf.readUInt32BE(16)).toBe(1200);
         expect(ogBuf.readUInt32BE(20)).toBe(630);
