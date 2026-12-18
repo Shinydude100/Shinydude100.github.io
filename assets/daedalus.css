@@ -4,15 +4,15 @@
 
 @layer pages {
   :root {
-    --bg-dark: #05070c;
+    --bg-dark: var(--bg-pure, #080c12);
     --bg-card: #0b101b;
     --bg-code: #080c16;
-    --accent-green: #00e676;
-    --accent-green-glow: rgba(0, 230, 118, 0.35);
-    --accent-cyan: #00f0ff;
-    --accent-cyan-glow: rgba(0, 240, 255, 0.35);
+    --accent-green: #10b981;
+    --accent-green-glow: rgba(16, 185, 129, 0.35);
+    --accent-cyan: #22d3ee;
+    --accent-cyan-glow: rgba(34, 211, 238, 0.35);
     --accent-blue: #0ea5e9;
-    --accent-gold: #ffb300;
+    --accent-gold: var(--accent-bright, #fde047);
     --accent-magenta: #ff2a6d;
     --text-main: #f8fafc;
     --border-color: rgba(148, 163, 184, 0.2);
