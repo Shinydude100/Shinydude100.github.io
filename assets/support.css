@@ -827,6 +827,11 @@
     .lang-btn,
     .quote-pill,
     .quote-addon { min-block-size: 44px; }
+    .quote-pill { flex-wrap: nowrap; align-items: flex-start; }
+    .quote-pill input,
+    .quote-addon input { flex-shrink: 0; }
+    .quote-addon { flex-wrap: nowrap; }
+    .quote-output-head { flex-wrap: wrap; gap: 6px; }
     .booking-grid,
     .quote-grid { grid-template-columns: 1fr; }
     .booking-section,
@@ -834,6 +839,7 @@
     .faq-item > summary { padding: 16px 18px; }
     .faq-answer { padding: 0 18px 18px 38px; }
     .hero { padding: 36px 0 30px; }
-    .nav-actions .btn-outline { display: none; }
+    .nav-actions .btn-outline,
+    .nav-actions .cmd-palette-btn { display: none; }
   }
 }
