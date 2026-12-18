@@ -822,6 +822,11 @@
   @media (max-width: 768px) {
     .nav-inner,
     .nav-actions { flex-wrap: wrap; }
+    .nav-actions .btn,
+    .btn-sm,
+    .lang-btn,
+    .quote-pill,
+    .quote-addon { min-block-size: 44px; }
     .booking-grid,
     .quote-grid { grid-template-columns: 1fr; }
     .booking-section,
