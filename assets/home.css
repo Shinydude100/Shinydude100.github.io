@@ -1890,22 +1890,23 @@
   .wmdt-screen {
     position: absolute;
     inset: 0;
-    background: #0000aa;
-    color: #fff;
+    background: #070b14;
+    color: #e2e8f0;
     font-family: var(--font-mono);
     z-index: 10;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s ease;
   }
 
   .wmdt-screen.active { opacity: 1; pointer-events: auto; }
-  .wmdt-header { background: #aaa; color: #000; text-align: center; padding: 2px 0; font-size: 0.85rem; }
-  .wmdt-body { padding: 1.5rem; font-size: 0.85rem; line-height: 1.4; }
-  .wmdt-yellow { color: #ffff55; }
-  .wmdt-progress-bar { background: #aaa; height: 14px; width: 0%; margin-top: 6px; transition: width 0.1s linear; }
+  .wmdt-header { background: #0f172a; color: var(--accent-cyan); border-bottom: 1px solid var(--border-glow); text-align: center; padding: 6px 10px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; }
+  .wmdt-body { padding: 1.15rem 1.25rem 1.5rem; font-size: 0.82rem; line-height: 1.45; }
+  .wmdt-yellow { color: var(--accent-bright); }
+  .wmdt-progress-bar { background: var(--accent-cyan); height: 10px; width: 0%; margin-top: 8px; border-radius: 999px; transition: width 0.1s linear; }
 
   .telemetry-row {
     display: flex;
@@ -2717,6 +2718,19 @@
     letter-spacing: 0.05em;
   }
 
+  .footer-inner a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .footer-inner a:hover,
+  .footer-inner a:focus-visible {
+    color: var(--accent-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  } 
+   
   #mobile-toggle {
     display: none;
     background: none;
