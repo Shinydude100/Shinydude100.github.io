@@ -4,7 +4,7 @@ const path = require('path');
 const INDEX_HTML_PATH = path.join(__dirname, '..', 'index.html');
 const EXPECTED_TITLE = 'Hugo Luna | Systems & Security Architect · Irving & DFW, TX';
 const EXPECTED_DESCRIPTION =
-    'Eliminate network downtime and hardware bottlenecks. Zero-downtime business networks, 24h stress-tested custom workstations, and Irving/DFW IT consulting.';
+    'Minimize network downtime and hardware bottlenecks. Zero-downtime business networks, 24h stress-tested custom workstations, and Irving/DFW IT consulting.';
 const EXPECTED_CANONICAL_URL = 'https://daca.me/';
 
 describe('Google SERP <title>, <meta name="description"> & Social/Canonical Parity (index.html)', () => {
@@ -46,7 +46,7 @@ describe('Google SERP <title>, <meta name="description"> & Social/Canonical Pari
 
         const content = descNodes[0].getAttribute('content');
         expect(content).toBe(EXPECTED_DESCRIPTION);
-        expect(content.length).toBe(154);
+        expect(content.length).toBe(153);
         expect(content.length).toBeGreaterThanOrEqual(120);
         expect(content.length).toBeLessThanOrEqual(160);
 
@@ -54,7 +54,7 @@ describe('Google SERP <title>, <meta name="description"> & Social/Canonical Pari
         const heroH1 = parsedDoc.querySelector('main h1');
         expect(heroH1).not.toBeNull();
         expect(heroH1.textContent.replace(/\s+/g, ' ').trim()).toBe(
-            'Eliminate Network Downtime & Hardware Bottlenecks.'
+            'Minimize Network Downtime & Hardware Bottlenecks.'
         );
         expect(content).toMatch(/zero-downtime business networks/i);
         expect(content).toMatch(/custom workstations/i);
