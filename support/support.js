@@ -723,9 +723,15 @@
 
   try {
     const urlLang = new URLSearchParams(window.location.search).get('lang');
-    const savedLang = urlLang || localStorage.getItem('daca_support_lang');
-    if (savedLang === 'es' || savedLang === 'en') {
-      setLanguage(savedLang);
+    const pathIsEs = window.location.pathname.startsWith('/support/es');
+    const docLang = (document.documentElement.getAttribute('lang') || '').toLowerCase().startsWith('es') ? 'es' : '';
+    const initialLang =
+      (urlLang === 'es' || urlLang === 'en' ? urlLang : '') ||
+      (pathIsEs ? 'es' : '') ||
+      localStorage.getItem('daca_support_lang') ||
+      docLang;
+    if (initialLang === 'es' || initialLang === 'en') {
+      setLanguage(initialLang);
     }
   } catch {}
   updateTzToolbar();
