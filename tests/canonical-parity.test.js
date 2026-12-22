@@ -89,9 +89,9 @@ describe('Canonical GBP Parity, Cloudflare Pages Headers & Zero-Drift Guardrails
     expect(llmsTxt).toContain('2027-01-01');
     expect(llmsTxt).toContain('2027-01-18');
 
-    expect(supportJs).toContain('Sat 10a–6p');
-    expect(supportJs).toContain('Sat: 10:00 AM – 6:00 PM');
-    expect(supportJs).toContain('Sáb 10a–6p');
+    expect(supportJs).toContain('Sat–Sun 10a–6p');
+    expect(supportJs).toContain('Sat–Sun: 10:00 AM – 6:00 PM');
+    expect(supportJs).toContain('Sáb–Dom 10a–6p');
 
     const supportDoc = new DOMParser().parseFromString(supportHtml, 'text/html');
     const supportLd = JSON.parse(
@@ -109,8 +109,8 @@ describe('Canonical GBP Parity, Cloudflare Pages Headers & Zero-Drift Guardrails
         expect.objectContaining({
           validFrom: '2027-01-18',
           validThrough: '2027-01-18',
-          opens: '09:00',
-          closes: '20:00'
+          opens: '18:30',
+          closes: '20:30'
         })
       ])
     );

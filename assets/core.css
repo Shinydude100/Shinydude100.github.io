@@ -865,6 +865,43 @@
     letter-spacing: 0.03em;
   }
 
+  /* Compact Holiday Closure Notice Banner (shared across /, /support/, /support/es/) */
+  .holiday-banner {
+    background: rgba(253, 224, 71, 0.08);
+    border-block-end: 1px solid rgba(253, 224, 71, 0.28);
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .holiday-banner-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding-block: 0.55rem;
+    text-align: center;
+  }
+
+  .holiday-banner strong {
+    color: var(--accent-bright);
+  }
+
+  .holiday-dot {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+    flex: none;
+  }
+
+  [data-route="home"] .holiday-banner {
+    position: relative;
+    z-index: 10;
+    margin-block-start: 68px;
+  }
+
   @media (max-width: 768px) {
     .copy-button,
     .cmd-palette-trigger {

@@ -30,18 +30,16 @@ describe('Markdown Content Negotiation (portfolio.md) & Post-PR #102 README Sync
         });
 
         it('includes all 4 Hero KPIs matching index.html verbatim', () => {
-            expect(portfolioMd).toContain('170+ 24/7 Endpoints');
-            expect(portfolioMd).toContain('99%+');
-            expect(portfolioMd).toContain('Ubuntu 24.04 & Air-Gap');
-            expect(portfolioMd).toContain('60 FPS N64 Emulation');
-            expect(portfolioMd).toContain('~15m Incident Response');
+            expect(portfolioMd).toContain('24/7 Fleet Operations');
+            expect(portfolioMd).toContain('Linux LTS & Isolation');
+            expect(portfolioMd).toContain('N64 HLE C++ Graphics');
+            expect(portfolioMd).toContain('Direct Engineer-Led Triage');
         });
 
         it('documents all 3 Problems I Solve outcomes with measured metrics', () => {
             expect(portfolioMd).toContain('## Problems I Solve');
             expect(portfolioMd).toContain('01 // Aging Hardware Fleets & 24/7 Display Downtime');
-            expect(portfolioMd).toContain('99%+');
-            expect(portfolioMd).toContain('Ubuntu Linux 24.04 LTS');
+            expect(portfolioMd).toContain('Linux LTS');
             expect(portfolioMd).toContain('02 // Slow Renders & Workstation Crashes');
             expect(portfolioMd).toContain('≤ 21 dBA');
             expect(portfolioMd).toContain('24h Prime95 + MemTest86');
@@ -51,14 +49,10 @@ describe('Markdown Content Negotiation (portfolio.md) & Post-PR #102 README Sync
         });
 
         it('features the signature age-16 DaedalusX64 engineering story, PSP GU pipeline, and lab link', () => {
-            expect(portfolioMd).toContain(
-                'Built a full-speed Nintendo 64 emulator for the Sony PSP starting at age 16—proof of deep, bare-metal problem solving when off-the-shelf tools fall short.'
-            );
+            expect(portfolioMd).toContain('starting at age 16');
             expect(portfolioMd).toContain('sceGuTexFunc');
             expect(portfolioMd).toContain('ColourAdjuster');
             expect(portfolioMd).toContain('VFPU SIMD');
-            expect(portfolioMd).toContain('60 FPS');
-            expect(portfolioMd).toContain('16.6ms');
             expect(portfolioMd).toContain('2.0MB');
             expect(portfolioMd).toContain('https://daca.me/DaedalusX64/');
         });

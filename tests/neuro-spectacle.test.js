@@ -148,12 +148,12 @@ describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle Engine', () => 
     expect(slider.value).toBe('1000');
     expect(slider.style.getPropertyValue('--control-value')).toBe('1000');
     expect(slider.getAttribute('aria-valuetext')).toContain('60.0 s');
-    expect(stageTitle.textContent).toContain('170-Endpoint');
+    expect(stageTitle.textContent).toContain('24/7 Commercial Display');
     expect(btns[3].getAttribute('aria-current')).toBe('true');
     expect(btns[0].hasAttribute('aria-current')).toBe(false);
   });
 
-  it('supports WCAG 2.2.2 Pause/Resume without aria-pressed collision and renders curved 4-tier 170-endpoint fleet trunks + EOL display swap rerouting', () => {
+  it('supports WCAG 2.2.2 Pause/Resume without aria-pressed collision and renders curved 4-tier fleet trunks + EOL display swap rerouting', () => {
     const hero = document.createElement('section');
     hero.id = 'hero';
     hero.getBoundingClientRect = () => ({ width: 1280, height: 720, left: 0, top: 0 });
@@ -182,13 +182,13 @@ describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle Engine', () => 
     jest.advanceTimersByTime(4300);
     expect(api.getSeveredNode()).toBe(-1);
     expect(readout.textContent).toContain('STANDARDIZED');
-    expect(readout.textContent).toContain('169/170 ENDPOINTS ACTIVE');
+    expect(readout.textContent).toContain('24/7 DISPLAY FLEET ACTIVE');
 
     pauseBtn.click();
     expect(api.isPaused()).toBe(true);
     expect(pauseBtn.textContent).toBe('▶ Resume Topology');
     expect(pauseBtn.hasAttribute('aria-pressed')).toBe(false);
-    expect(readout.textContent).toContain('FLEET TOPOLOGY // PAUSED BY OPERATOR');
+    expect(readout.textContent).toContain('DEMO TOPOLOGY // PAUSED BY OPERATOR');
   });
 
   it('keeps Web Audio muted by default and separates WebKit & Firefox slider pseudo-selectors in CSS', () => {
