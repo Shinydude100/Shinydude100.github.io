@@ -20,7 +20,7 @@ describe('Support SEO, Intent Alignment, Zero-JS GEO FAQ & Agentic Discovery Par
     const expectedDesc =
       'Same-day computer & laptop repair in Irving & Las Colinas, TX. Flat pricing from $49, evening & weekend scheduling & fast online booking. Se habla Español.';
     const expectedCanonical = 'https://daca.me/support/';
-    const expectedImage = 'https://daca.me/assets/og-home.png';
+    const expectedImage = 'https://daca.me/assets/og-support-v1.png';
 
     expect(supportDoc.title).toBe(expectedTitle);
     expect(supportDoc.title.length).toBeLessThanOrEqual(60);
