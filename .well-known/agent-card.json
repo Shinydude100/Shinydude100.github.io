@@ -19,7 +19,7 @@
     {
       "id": "enterprise-network-security",
       "name": "Endpoint Lifecycle, Network Segmentation & Security Hardening",
-      "description": "170-endpoint 24/7 commercial display & kiosk fleet management at 99%+ year-round uptime, Ubuntu Linux 24.04 EOL migrations, air-gapped Windows 11 nodes, and strict CSP/browser security"
+      "description": "24/7 commercial display & endpoint fleet management, hardened Linux LTS EOL migrations, air-gapped offline node isolation, and strict CSP/browser security"
     },
     {
       "id": "custom-workstations-dfw",

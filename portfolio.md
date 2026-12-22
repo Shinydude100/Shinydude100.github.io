@@ -121,7 +121,7 @@ Need fast laptop/desktop repair, BSOD crash recovery, NVMe SSD speed upgrades, W
 - **Book Online:** https://daca.me/support/#book
 - **Instant Quote Estimator:** https://daca.me/support/#quote-estimator
 - **Phone / SMS:** (972) 445-7413 (`sms:+19724457413`)
-- **Hours (`America/Chicago`):** Mon–Fri 9:00 AM – 8:00 PM | Sat 10:00 AM – 6:00 PM | Sun 10:00 AM – 6:00 PM
+- **Hours (`America/Chicago`):** Mon–Fri 6:30 PM – 8:00 PM (evening appointments: 6:30 / 7:15 / 8:00 PM) | Sat 10:00 AM – 6:00 PM | Sun 10:00 AM – 6:00 PM
 - **Google Maps (5.0 ★):** https://maps.app.goo.gl/od8rUAnA3K1s3oxe7
 
 ### Agent & Machine-Readable Discovery

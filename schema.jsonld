@@ -50,7 +50,7 @@
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "09:00",
+          "opens": "18:30",
           "closes": "20:00"
         },
         {
@@ -79,7 +79,7 @@
           "@type": "OpeningHoursSpecification",
           "validFrom": "2027-01-18",
           "validThrough": "2027-01-18",
-          "opens": "09:00",
+          "opens": "18:30",
           "closes": "20:00"
         }
       ],
