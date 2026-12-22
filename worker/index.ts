@@ -1,10 +1,9 @@
 /**
- * daca.me — Level 5 AI Agentic Readiness MCP Server
- * Cloudflare Worker Runtime (Free Tier Compatible)
+ * daca.me — Cloudflare Worker `/api/contact` Entrypoint
+ * Note: `/mcp` and `/messages` are served by the separate `remote-mcp-server` Worker.
  */
 
 import { handleContactRequest } from "./contact.js";
-import { handleMcpHttpRequest } from "./mcp.js";
 
 export interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
@@ -30,15 +29,9 @@ export default {
       return handleContactRequest(request, env);
     }
 
-    if (
-      path === "/mcp" ||
-      path === "/mcp/" ||
-      path === "/messages" ||
-      path === "/messages/"
-    ) {
-      return handleMcpHttpRequest(request, env);
-    }
-
-    return handleMcpHttpRequest(request, env);
+    return new Response(JSON.stringify({ error: "Not found" }), {
+      status: 404,
+      headers: { "Content-Type": "application/json; charset=utf-8" }
+    });
   }
 };

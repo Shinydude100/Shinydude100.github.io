@@ -18,9 +18,9 @@ describe('Support SEO, Intent Alignment, Zero-JS GEO FAQ & Agentic Discovery Par
   it('enforces concise SERP title (<= 60 chars), synced OG/Twitter tags, single canonical URL, and sitemap parity', () => {
     const expectedTitle = 'Irving Computer & Laptop Repair | From $49 · Fast Booking';
     const expectedDesc =
-      'Same-day computer & laptop repair in Irving & Las Colinas, TX. Flat pricing from $49, evening & weekend scheduling & fast online booking. Se habla Español.';
+      'Fast computer & laptop repair in Irving & Las Colinas, TX. Flat pricing from $49, evening & weekend appointments & online booking. Se habla Español.';
     const expectedCanonical = 'https://daca.me/support/';
-    const expectedImage = 'https://daca.me/assets/og-support-v1.png';
+    const expectedImage = 'https://daca.me/assets/og-support-en.png?v=2';
 
     expect(supportDoc.title).toBe(expectedTitle);
     expect(supportDoc.title.length).toBeLessThanOrEqual(60);

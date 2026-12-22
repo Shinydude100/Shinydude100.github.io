@@ -93,16 +93,16 @@ function buildGraphicalSchematicSvg(nodeId) {
 
   if (nodeId === 'node-01') {
     // Legacy EOL Endpoints -> Lifecycle Standardization -> 24/7 Commercial Display Fleet + Continuous Loop Heartbeat
-    svg.appendChild(svgLabel(18, 22, 'FLUOROSCOPE // 170-ENDPOINT 24/7 DISPLAY & LINUX KIOSK FLEET', '#22d3ee', 9.5));
+    svg.appendChild(svgLabel(18, 22, 'FLUOROSCOPE // 24/7 COMMERCIAL DISPLAY & LINUX KIOSK FLEET', '#22d3ee', 9.5));
 
     // Legacy & Air-Gapped source cages
     svg.appendChild(svgEl('rect', { x: 18, y: 42, width: 92, height: 46, rx: 4, fill: '#071322', stroke: '#22d3ee', 'stroke-width': 1.5 }));
-    svg.appendChild(svgLabel(64, 62, 'UBUNTU 24.04', '#fde047', 10, 'middle'));
+    svg.appendChild(svgLabel(64, 62, 'LINUX LTS', '#fde047', 10, 'middle'));
     svg.appendChild(svgLabel(64, 77, 'EOL RESCUE', '#94a3b8', 8, 'middle'));
 
     svg.appendChild(svgEl('rect', { x: 18, y: 126, width: 92, height: 46, rx: 4, fill: '#071322', stroke: '#10b981', 'stroke-width': 1.5 }));
     svg.appendChild(svgLabel(64, 146, 'AIR-GAPPED', '#10b981', 10, 'middle'));
-    svg.appendChild(svgLabel(64, 161, 'WIN11 / KIOSK', '#94a3b8', 8, 'middle'));
+    svg.appendChild(svgLabel(64, 161, 'OFFLINE / KIOSK', '#94a3b8', 8, 'middle'));
 
     // 45-degree differential pair PCB traces into central lifecycle controller
     const traces = [
@@ -127,12 +127,12 @@ function buildGraphicalSchematicSvg(nodeId) {
       svg.appendChild(svgEl('line', { x1: px, y1: 156, x2: px, y2: 163, stroke: '#fde047', 'stroke-width': 2 }));
     }
     svg.appendChild(svgLabel(270, 104, '24/7 FLEET', '#fde047', 11, 'middle'));
-    svg.appendChild(svgLabel(270, 120, '170 SCREENS', '#22d3ee', 8.5, 'middle'));
+    svg.appendChild(svgLabel(270, 120, 'MULTI-TIER', '#22d3ee', 8.5, 'middle'));
 
     // Right display fleet tier labels
-    svg.appendChild(svgLabel(494, 55, 'BEETRONICS 24/7 USB LOOP', '#fde047', 8.5, 'end'));
-    svg.appendChild(svgLabel(494, 101, 'SURFACE / ATOM -> UBUNTU', '#22d3ee', 8.5, 'end'));
-    svg.appendChild(svgLabel(494, 147, 'LOCKED ANDROID VLC KIOSKS', '#10b981', 8.5, 'end'));
+    svg.appendChild(svgLabel(494, 55, 'COMMERCIAL 24/7 LOOP', '#fde047', 8.5, 'end'));
+    svg.appendChild(svgLabel(494, 101, 'LEGACY -> LINUX LTS', '#22d3ee', 8.5, 'end'));
+    svg.appendChild(svgLabel(494, 147, 'LOCKED TOUCH KIOSKS', '#10b981', 8.5, 'end'));
 
     // Bottom 24/7 Playback Heartbeat Waveform
     svg.appendChild(svgEl('rect', { x: 18, y: 184, width: 484, height: 34, rx: 4, fill: '#050c16', stroke: '#1e3a5f', 'stroke-width': 1 }));
@@ -145,7 +145,7 @@ function buildGraphicalSchematicSvg(nodeId) {
         class: 'xray-scope-wave'
       })
     );
-    svg.appendChild(svgLabel(492, 196, '169/170 ACTIVE · 99%+ 24/7 UPTIME', '#22d3ee', 8, 'end'));
+    svg.appendChild(svgLabel(492, 196, 'DEMO WAVEFORM · 24/7 FLEET ACTIVE', '#22d3ee', 8, 'end'));
   } else if (nodeId === 'node-03') {
     // Concentric Zero-Trust Firewall Ring Gates + Deflected Threat Vectors + Verified Enclave Core
     svg.appendChild(svgLabel(18, 22, 'FLUOROSCOPE // ENDPOINT ISOLATION & STRICT CSP LATTICE', '#22d3ee', 9.5));
@@ -579,15 +579,15 @@ const ROLE_ACCESS_LEAF = 6;
 
 const WAN_TOPOLOGY_NODES = [
   // Tier 0: Content Loop Sources (Legacy Kiosk Source vs Standardized 24/7 USB Loop)
-  { x: 0.49, y: 0.165, tier: 0, label: 'LEGACY EOL', sub: 'SURFACE / ATOM' },
-  { x: 0.80, y: 0.165, tier: 0, label: '24/7 USB LOOP', sub: 'BEETRONICS STD' },
+  { x: 0.49, y: 0.165, tier: 0, label: 'LEGACY EOL', sub: 'TABLET / MINI-PC' },
+  { x: 0.80, y: 0.165, tier: 0, label: '24/7 LOOP', sub: 'COMMERCIAL STD' },
   // Tier 1: Fleet Lifecycle Controllers (Linux Rescue & Air-Gap Isolation)
-  { x: 0.49, y: 0.34, tier: 1, label: 'LINUX-24.04', sub: 'EOL RESCUE' },
+  { x: 0.49, y: 0.34, tier: 1, label: 'LINUX-LTS', sub: 'EOL RESCUE' },
   { x: 0.80, y: 0.34, tier: 1, label: 'FLEET-STD', sub: '24/7 DISPLAYS' },
   // Tier 2: 170-Endpoint Fleet Segments
   { x: 0.31, y: 0.56, tier: 2, label: 'TIER-01', sub: '24/7 SCREENS' },
-  { x: 0.50, y: 0.535, tier: 2, label: 'TIER-02', sub: 'UBUNTU 24.04' },
-  { x: 0.71, y: 0.535, tier: 2, label: 'TIER-03', sub: 'AIRGAP WIN11' },
+  { x: 0.50, y: 0.535, tier: 2, label: 'TIER-02', sub: 'LINUX LTS' },
+  { x: 0.71, y: 0.535, tier: 2, label: 'TIER-03', sub: 'OFFLINE NODE' },
   { x: 0.90, y: 0.56, tier: 2, label: 'TIER-04', sub: 'LOCKED KIOSKS' },
   // Tier 3: 170 Commercial Display & Kiosk Endpoints across 4 lifecycle tiers
   // VLAN-10 enclave (indices 8..12)
@@ -1440,7 +1440,7 @@ function initNeuroCanvas(audioApi) {
       faultTimerId = 0;
       if (readoutEl) {
         readoutEl.textContent =
-          'FLEET TOPOLOGY // STANDARDIZED · 169/170 ENDPOINTS ACTIVE (99%+ 24/7 UPTIME)';
+          'DEMO TOPOLOGY // STANDARDIZED · 24/7 DISPLAY FLEET ACTIVE (ILLUSTRATIVE)';
       }
       if (prefersReduced || userPaused) {
         renderFrame();
@@ -1462,25 +1462,25 @@ function initNeuroCanvas(audioApi) {
     if (prefersReduced) {
       userPaused = true;
       pauseBtn.textContent = '▶ Resume Topology';
-      pauseBtn.setAttribute('aria-label', 'Resume Topology — 170-endpoint fleet background animation');
-      pauseBtn.setAttribute('title', 'Resume Topology — 170-endpoint fleet background animation');
+      pauseBtn.setAttribute('aria-label', 'Resume Topology — fleet background animation');
+      pauseBtn.setAttribute('title', 'Resume Topology — fleet background animation');
     }
     pauseBtn.addEventListener('click', () => {
       userPaused = !userPaused;
       if (userPaused) {
         pauseBtn.textContent = '▶ Resume Topology';
-        pauseBtn.setAttribute('aria-label', 'Resume Topology — 170-endpoint fleet background animation');
-        pauseBtn.setAttribute('title', 'Resume Topology — 170-endpoint fleet background animation');
+        pauseBtn.setAttribute('aria-label', 'Resume Topology — fleet background animation');
+        pauseBtn.setAttribute('title', 'Resume Topology — fleet background animation');
         if (readoutEl) {
-          readoutEl.textContent = 'FLEET TOPOLOGY // PAUSED BY OPERATOR';
+          readoutEl.textContent = 'DEMO TOPOLOGY // PAUSED BY OPERATOR';
         }
       } else {
         pauseBtn.textContent = '⏸ Pause Topology';
-        pauseBtn.setAttribute('aria-label', 'Pause Topology — 170-endpoint fleet background animation');
-        pauseBtn.setAttribute('title', 'Pause Topology — 170-endpoint fleet background animation');
+        pauseBtn.setAttribute('aria-label', 'Pause Topology — fleet background animation');
+        pauseBtn.setAttribute('title', 'Pause Topology — fleet background animation');
         if (readoutEl) {
           readoutEl.textContent =
-            'FLEET TOPOLOGY // 170 ENDPOINTS · UBUNTU 24.04 KIOSKS · AIR-GAPPED WIN11 · 24/7 COMMERCIAL DISPLAYS';
+            'DEMO TOPOLOGY // MULTI-TIER FLEET · LINUX KIOSKS · OFFLINE ISOLATION · 24/7 COMMERCIAL DISPLAYS';
         }
       }
       syncLoop();
@@ -1591,26 +1591,26 @@ const SCALE_DOMAINS = [
     clockText: '16.6 ms // 24H WORKSTATION BURN-IN',
     badge: 'SCALE 03 / 04 · WORKSTATION CHASSIS',
     metric: '16.6 ms',
-    liveShort: '16.6 ms — 60 FPS & 24h Burn-In',
-    ariaText: '16.6 milliseconds — Locked 60 FPS Frame & 24-Hour Stress-Tested Workstation',
-    title: 'Locked 60 FPS & 24-Hour Stress-Tested Compute',
-    desc: 'Zooming out 400× from chip die to full workstation: sustained PCIe Gen5 x16 bandwidth, ECC memory verification, and whisper-quiet 71.4°C VRM/GPU thermal equilibrium under 24-hour full-load burn-in.',
-    boundary: 'PCIe Gen5 Bus · 16-Phase VRM · 31.8 dBA Laminar Acoustics',
+    liveShort: '16.6 ms — 24h Thermal Burn-In',
+    ariaText: '16.6 milliseconds — 24-Hour Stress-Tested Workstation',
+    title: '24-Hour Stress-Tested Compute & Frame Pacing',
+    desc: 'Zooming out 400× from chip die to full workstation: sustained PCIe Gen5 x16 bandwidth, ECC memory verification, and whisper-quiet thermal equilibrium under 24-hour full-load burn-in.',
+    boundary: 'PCIe Gen5 Bus · 16-Phase VRM · Low-Noise Laminar Airflow',
     impact: 'Studios, engineers, and local AI teams get machines that render and train for days without a crash.'
   },
   {
     maxVal: 1000,
     stopVal: 1000,
     expText: '10¹ s',
-    clockText: '60.0 s // 170-ENDPOINT 24/7 FLEET LOOP',
+    clockText: '60.0 s // 24/7 COMMERCIAL FLEET LOOP',
     badge: 'SCALE 04 / 04 · 24/7 DISPLAY FLEET',
     metric: '60.0 s',
-    liveShort: '60.0 s — 170-Endpoint 24/7 Fleet Loop',
-    ariaText: '60.0 seconds — 170-Endpoint 24/7 Commercial Display & Linux Kiosk Fleet',
-    title: '170-Endpoint 24/7 Commercial Display Fleet',
-    desc: 'Zooming out across a 365-day public venue: 170 commercial screens and kiosks run continuous 60-second USB media loops—combining 24/7 Beetronics displays, Ubuntu 24.04 EOL tablet/PC-stick rescues, and offline air-gapped Windows 11 nodes.',
-    boundary: 'High-Endurance USB Loops · Air-Gapped & Ubuntu 24.04 Nodes · 99%+ 24/7 Uptime',
-    impact: 'Practical lifecycle engineering keeps 169–170 endpoints running year-round without wasteful rip-and-replace budgets.'
+    liveShort: '60.0 s — 24/7 Commercial Fleet Loop',
+    ariaText: '60.0 seconds — 24/7 Commercial Display & Linux Kiosk Fleet',
+    title: '24/7 Commercial Display & Kiosk Fleet',
+    desc: 'Zooming out across continuous 365-day operations: standardized commercial screens and locked-down kiosks run continuous 60-second local media loops—combining 24/7 displays, Linux LTS EOL rescues, and offline-isolated nodes.',
+    boundary: 'High-Endurance Local Loops · Linux LTS & Offline Isolation · 24/7 Uptime',
+    impact: 'Practical lifecycle engineering keeps endpoint fleets running year-round without wasteful rip-and-replace budgets.'
   }
 ];
 

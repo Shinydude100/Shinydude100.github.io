@@ -3,9 +3,7 @@ main = "worker/index.ts"
 compatibility_date = "2026-07-01"
 
 routes = [
-  { pattern = "daca.me/api/contact*", script = "daca-mcp-server" },
-  { pattern = "daca.me/mcp*", script = "daca-mcp-server" },
-  { pattern = "daca.me/messages*", script = "daca-mcp-server" }
+  { pattern = "daca.me/api/contact*", script = "daca-mcp-server" }
 ]
 
 [[d1_databases]]

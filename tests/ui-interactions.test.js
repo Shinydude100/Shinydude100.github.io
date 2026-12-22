@@ -267,14 +267,14 @@ describe('UI Interactions', () => {
             const kpiCells = Array.from(hero.querySelectorAll('.hero-kpi-strip .kpi-cell'));
             expect(kpiCells).toHaveLength(4);
             const kpiText = hero.querySelector('.hero-kpi-strip').textContent;
-            expect(kpiText).toContain('170+');
-            expect(kpiText).toContain('Ubuntu');
-            expect(kpiText).toContain('60 FPS');
-            expect(kpiText).toContain('~15m');
+            expect(kpiText).toContain('24/7');
+            expect(kpiText).toContain('Linux');
+            expect(kpiText).toContain('N64 HLE');
+            expect(kpiText).toContain('Direct');
 
             // 4. DaedalusX64 age-16 hook spotlighted prominently
             const daedalusCard = parsed.querySelector('[data-node-id="node-02"]');
-            expect(daedalusCard.textContent).toMatch(/Nintendo 64 emulator.*age 16/i);
+            expect(daedalusCard.textContent).toMatch(/Nintendo 64.*age 16/i);
 
             // 5. Preserved SEO, MCP discovery, llms.txt, and /support WebMCP form
             expect(parsed.querySelector('link[rel="mcp"][href="/mcp"]')).not.toBeNull();

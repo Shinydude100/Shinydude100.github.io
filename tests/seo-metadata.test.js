@@ -82,7 +82,7 @@ describe('Google SERP <title>, <meta name="description"> & Social/Canonical Pari
         expect(getMetaByProperty('og:description')).toBe(EXPECTED_DESCRIPTION);
         expect(getMetaByProperty('og:type')).toBe('website');
         expect(getMetaByProperty('og:url')).toBe(EXPECTED_CANONICAL_URL);
-        expect(getMetaByProperty('og:image')).toBe('https://daca.me/assets/og-home-v2.png');
+        expect(getMetaByProperty('og:image')).toBe('https://daca.me/assets/og-home.png?v=2');
         expect(getMetaByProperty('og:image:width')).toBe('1200');
         expect(getMetaByProperty('og:image:height')).toBe('630');
         expect(getMetaByProperty('og:image:alt')).toContain('Hugo Luna');
@@ -90,12 +90,12 @@ describe('Google SERP <title>, <meta name="description"> & Social/Canonical Pari
         expect(getMetaByName('twitter:card')).toBe('summary_large_image');
         expect(getMetaByName('twitter:title')).toBe(EXPECTED_TITLE);
         expect(getMetaByName('twitter:description')).toBe(EXPECTED_DESCRIPTION);
-        expect(getMetaByName('twitter:image')).toBe('https://daca.me/assets/og-home-v2.png');
+        expect(getMetaByName('twitter:image')).toBe('https://daca.me/assets/og-home.png?v=2');
         expect(getMetaByName('twitter:image:alt')).toBe(getMetaByProperty('og:image:alt'));
 
         // Verify all self-hosted OG cards exist on disk as valid 1200x630 PNGs < 80 KB
         const pngSig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-        for (const relOg of ['assets/og-home-v2.png', 'assets/og-support-v1.png', 'assets/og-support-es-v1.png', 'assets/og-daedalus.png']) {
+        for (const relOg of ['assets/og-home.png', 'assets/og-support-en.png', 'assets/og-support-es.png', 'assets/og-daedalus.png']) {
             const ogBuf = fs.readFileSync(path.join(__dirname, '..', relOg));
             expect(ogBuf.length).toBeLessThan(80 * 1024);
             expect(ogBuf.subarray(0, 8).equals(pngSig)).toBe(true);

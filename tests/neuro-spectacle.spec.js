@@ -37,7 +37,7 @@ test.describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle E2E', () =
     await expect(scrubber).toHaveAttribute('aria-valuetext', /16\.\d ms|17\.\d ms/);
 
     await page.locator('.scale-detent-btn[data-scale-stop="1000"]').click();
-    await expect(page.locator('#scale-stage-title')).toContainText('170-Endpoint');
+    await expect(page.locator('#scale-stage-title')).toContainText('24/7 Commercial Display');
     await expect(scrubber).toHaveAttribute('aria-valuetext', /60\.0 s/);
 
     // 3. Graphical SVG Fluoroscope X-Ray Lens (5 SVG schematics, zero text-box lists, unobstructed Inspect buttons)

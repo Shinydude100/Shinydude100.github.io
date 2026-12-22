@@ -188,9 +188,9 @@
       'trust.pricing': '✔ Transparent Pricing Before Work Starts',
       'trust.bilingual': '✔ Bilingual (English / Español)',
       'hud.online': 'ONLINE',
-      'hud.sla': '< 15m Call / SMS',
+      'hud.sla': 'Usually Same Day',
       'hud.fees': '$0 Hidden Fees',
-      'hud.hours': 'HOURS: M–F 9a–8p · Sat 10a–6p · Sun 10a–6p',
+      'hud.hours': 'HOURS: M–F Evenings (6:30–8p) · Sat–Sun 10a–6p',
       'services.kicker': '// REPAIR & SUPPORT SERVICES',
       'services.heading': 'Common Problems We Solve Daily',
       'card1.num': '01 // LAPTOP & PC DIAGNOSTICS',
@@ -288,13 +288,13 @@
       'quote.tagNone': 'None',
       'faq.kicker': '// FREQUENTLY ASKED QUESTIONS',
       'faq.title': 'Irving IT Support & Laptop Repair FAQ',
-      'faq.a1a': 'Irving Computer & Tech Support provides direct, engineer-led on-site and remote IT support and laptop repair across Irving, Las Colinas, Coppell, Valley Ranch, and DFW. We respond in under 15 minutes by call or SMS at (972) 445-7413, or you can ',
+      'faq.a1a': 'Irving Computer & Tech Support provides direct, engineer-led on-site and remote IT support and laptop repair across Irving, Las Colinas, Coppell, Valley Ranch, and DFW. We typically reply the same day by call or SMS at (972) 445-7413, or you can ',
       'faq.a1l': 'schedule an appointment online',
       'faq.a1b': ' with upfront flat-rate pricing.',
       'faq.a2a': 'Labor pricing is transparent and quoted before work starts: $49 for a remote IT support consultation, $69–$99 for laptop and computer diagnostics or repair, $99+ labor for SSD/RAM speed upgrades, $129 flat for home or small-business IT support and Wi-Fi 6/6E mesh setup, and $149 for custom workstation builds. Preview your exact total in the ',
       'faq.a2l': 'live Quote Estimator',
       'faq.a2b': '.',
-      'faq.a4a': 'Yes. On-site dispatch carries a $0 travel fee in Irving and Las Colinas, a +$20 travel fee across extended DFW (Coppell, Valley Ranch, Dallas, and surrounding cities), and an optional +$30 same-day priority dispatch add-on. Check live open time slots in our ',
+      'faq.a4a': 'Often, depending on evening and weekend availability. On-site dispatch carries a $0 travel fee in Irving and Las Colinas, a +$20 travel fee across extended DFW (Coppell, Valley Ranch, Dallas, and surrounding cities), and an optional +$30 same-day priority dispatch add-on when slots are open. Check live open time slots in our ',
       'faq.a4l': 'online booking scheduler',
       'faq.a4b': '.',
       'faq.a3': 'Yes. We handle laptop hardware diagnostics, cracked screen and battery replacements, NVMe SSD and RAM speed upgrades, overheating and thermal paste service, and clean Windows or Linux OS installations. Healthy-drive OS cloning and backups are available; we do not perform physical or forensic data recovery on mechanically failed drives.',
@@ -316,7 +316,7 @@
       'pedigree.p2': 'Looking for my enterprise security architecture, DaedalusX64 open-source work, or live edge MCP telemetry?',
       'pedigree.link': 'View the Main Systems Portfolio & Lab →',
       'footer.serving': 'Serving Irving, Las Colinas, Coppell, and DFW Metroplex.',
-      'footer.hours': 'Hours: Mon–Fri: 9:00 AM – 8:00 PM | Sat: 10:00 AM – 6:00 PM | Sun: 10:00 AM – 6:00 PM',
+      'footer.hours': 'Hours: Mon–Fri: Evenings by appointment (6:30–8:00 PM) | Sat–Sun: 10:00 AM – 6:00 PM',
       'footer.maps': 'Find us on Google Maps',
       'dyn.pickSlot': 'pick a slot',
       'dyn.selectWindow': 'Select date & time slot',
@@ -346,9 +346,9 @@
       'trust.pricing': '✔ Precio Transparente Antes de Iniciar',
       'trust.bilingual': '✔ Bilingüe (Inglés / Español)',
       'hud.online': 'EN LÍNEA',
-      'hud.sla': '< 15m Llamada / SMS',
+      'hud.sla': 'Generalmente mismo día',
       'hud.fees': '$0 Cargos Ocultos',
-      'hud.hours': 'HORARIO: L–V 9a–8p · Sáb 10a–6p · Dom 10a–6p',
+      'hud.hours': 'HORARIO: L–V Tardes (6:30–8p) · Sáb–Dom 10a–6p',
       'services.kicker': '// SERVICIOS DE REPARACIÓN Y SOPORTE',
       'services.heading': 'Problemas Comunes Que Resolvemos Diario',
       'card1.num': '01 // DIAGNÓSTICO DE LAPTOPS Y PC',
@@ -446,13 +446,13 @@
       'quote.tagNone': 'Ninguno',
       'faq.kicker': '// PREGUNTAS FRECUENTES',
       'faq.title': 'Preguntas Frecuentes de Soporte IT y Reparación de Laptops en Irving',
-      'faq.a1a': 'Irving Computer & Tech Support ofrece soporte IT presencial y remoto directo, dirigido por ingenieros, y reparación de laptops en Irving, Las Colinas, Coppell, Valley Ranch y DFW. Respondemos en menos de 15 minutos por llamada o SMS al (972) 445-7413, o puedes ',
+      'faq.a1a': 'Irving Computer & Tech Support ofrece soporte IT presencial y remoto directo, dirigido por ingenieros, y reparación de laptops en Irving, Las Colinas, Coppell, Valley Ranch y DFW. Generalmente respondemos el mismo día por llamada o SMS al (972) 445-7413, o puedes ',
       'faq.a1l': 'agendar una cita en línea',
       'faq.a1b': ' con precios fijos por adelantado.',
       'faq.a2a': 'El precio de mano de obra es transparente y se cotiza antes de comenzar: $49 por una consulta remota de soporte IT, $69–$99 por diagnóstico o reparación de laptops y computadoras, $99+ de mano de obra por mejoras de velocidad de SSD/RAM, $129 fijos por soporte IT para hogar o pequeña empresa y configuración de red Wi-Fi 6/6E mesh, y $149 por armado de estaciones de trabajo personalizadas. Consulta tu total exacto en el ',
       'faq.a2l': 'Cotizador en vivo',
       'faq.a2b': '.',
-      'faq.a4a': 'Sí. El servicio presencial tiene $0 de cargo por traslado en Irving y Las Colinas, +$20 en el área extendida de DFW (Coppell, Valley Ranch, Dallas y ciudades cercanas), y un complemento opcional de +$30 por despacho prioritario el mismo día. Revisa los horarios disponibles en tiempo real en nuestro ',
+      'faq.a4a': 'Con frecuencia sí, según disponibilidad en tardes y fines de semana. El servicio presencial tiene $0 de cargo por traslado en Irving y Las Colinas, +$20 en el área extendida de DFW (Coppell, Valley Ranch, Dallas y ciudades cercanas), y un complemento opcional de +$30 por despacho prioritario el mismo día cuando hay horarios abiertos. Revisa los horarios disponibles en tiempo real en nuestro ',
       'faq.a4l': 'programador de citas en línea',
       'faq.a4b': '.',
       'faq.a3': 'Sí. Realizamos diagnóstico de hardware de laptops, reemplazo de pantallas rotas y baterías, mejoras de velocidad con SSD NVMe y RAM, servicio por sobrecalentamiento y pasta térmica, e instalaciones limpias de Windows o Linux. Ofrecemos clonación y respaldo de sistemas en discos sanos; no realizamos recuperación física ni forense de datos en discos con fallas mecánicas.',
@@ -474,7 +474,7 @@
       'pedigree.p2': '¿Buscas mi arquitectura de seguridad empresarial, DaedalusX64 o telemetría MCP en el borde?',
       'pedigree.link': 'Ver Portafolio Principal y Laboratorio →',
       'footer.serving': 'Sirviendo a Irving, Las Colinas, Coppell y el Metroplex de DFW.',
-      'footer.hours': 'Horario: Lun–Vie: 9:00 AM – 8:00 PM | Sáb: 10:00 AM – 6:00 PM | Dom: 10:00 AM – 6:00 PM',
+      'footer.hours': 'Horario: Lun–Vie: Tardes con cita (6:30–8:00 PM) | Sáb–Dom: 10:00 AM – 6:00 PM',
       'footer.maps': 'Encuéntranos en Google Maps',
       'dyn.pickSlot': 'elige horario',
       'dyn.selectWindow': 'Selecciona fecha y horario',
@@ -794,6 +794,14 @@
     updateBookingSummary();
   }
 
+  const HOLIDAY_CLOSURES = new Set(['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01']);
+
+  function getHolidayClosureMessage() {
+    return currentLang === 'es'
+      ? 'Cerrado por días festivos (24–25 de dic, 31 de dic y 1 de ene). Selecciona otra fecha.'
+      : 'Closed for holiday hours (Dec 24–25, Dec 31 & Jan 1). Please choose another date.';
+  }
+
   async function fetchAvailabilityForDate(selectedDate, externalSignal) {
     if (!selectedDate || !/^\d{4}-\d{2}-\d{2}$/.test(selectedDate)) {
       return { available: false, slots: [], reason: 'Please provide a valid date in YYYY-MM-DD format.' };
@@ -801,8 +809,15 @@
 
     lastFetchedDate = '';
     lastFetchedSlots = [];
-    renderSlotStatus(t('dyn.checkingSlots'), false);
     if (selectedTimeInput) selectedTimeInput.value = '';
+
+    if (HOLIDAY_CLOSURES.has(selectedDate)) {
+      const reason = getHolidayClosureMessage();
+      renderSlotStatus(`⚠️ ${reason}`, true);
+      return { available: false, slots: [], reason };
+    }
+
+    renderSlotStatus(t('dyn.checkingSlots'), false);
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 8000);
@@ -925,6 +940,15 @@
       const clientAddress = document.getElementById('client_address')?.value.trim() || '';
       const deviceModel = document.getElementById('device_model')?.value.trim() || '';
       const issueDescription = document.getElementById('issue_description')?.value.trim() || '';
+
+      if (HOLIDAY_CLOSURES.has(appointmentDate)) {
+        const msg = getHolidayClosureMessage();
+        setFeedback(msg, 'error');
+        if (event.agentInvoked && typeof event.respondWith === 'function') {
+          event.respondWith(Promise.resolve('Validation failed: ' + msg));
+        }
+        return;
+      }
 
       const missing = [];
       if (!appointmentDate) missing.push('appointment_date (choose a preferred date)');

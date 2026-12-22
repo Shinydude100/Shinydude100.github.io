@@ -1,11 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const {
-  MCP_SERVER_INFO,
-  MCP_PROTOCOL_VERSION,
-  MCP_TOOLS
-} = require('../worker/mcp.js');
+const MCP_SERVER_NAME = 'daca-mcp-server';
+const MCP_PROTOCOL_VERSION = '2025-03-26';
 
 describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Metadata Parity', () => {
   const rootDir = path.join(__dirname, '..');
@@ -124,7 +121,7 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
       fs.readFileSync(path.join(rootDir, '.well-known/mcp/server-card.json'), 'utf8')
     );
     expect(serverCard.serverInfo).toEqual({
-      name: MCP_SERVER_INFO.name,
+      name: MCP_SERVER_NAME,
       version: '2.0.0'
     });
     expect(serverCard.version).toBe('2.0.0');
@@ -166,7 +163,7 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     );
     expect(serverCard.prompts).toEqual(['triage_pc_issue', 'scope_agentic_audit']);
     expect(fs.existsSync(path.join(rootDir, 'win_maintenance_routine.ps1'))).toBe(true);
-    expect(MCP_TOOLS.length).toBeGreaterThan(0);
+    expect(serverCard.tools.length).toBeGreaterThan(0);
   });
 
   it('enforces canonical, Open Graph, Twitter Card, and JSON-LD jobTitle parity on DaedalusX64/index.html without altering strict CSP', () => {

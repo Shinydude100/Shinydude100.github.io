@@ -1,6 +1,6 @@
 #Requires -RunAsAdministrator
 # ==============================================================================
-# Hugo Luna (daca.me) — Automated Windows SFC, CHKDSK & DISM Maintenance Utility
+# Hugo Luna (daca.me) — Automated Windows DISM, SFC & CHKDSK Maintenance Utility
 # Release Asset: https://github.com/Shinydude100/Shinydude100.github.io/releases/tag/v1.0.0
 # ==============================================================================
 param(
@@ -35,19 +35,19 @@ function Run-Stage {
 
 $totalStages = 3
 
-# Stage 1: System File Checker
-Run-Stage -Number 1 -Total $totalStages -Label "Scanning system files" -Action {
+# Stage 1: DISM Component Store Repair (run before SFC so SFC repairs from a healthy image)
+Run-Stage -Number 1 -Total $totalStages -Label "Repairing Windows image (DISM)" -Action {
+  DISM /Online /Cleanup-Image /RestoreHealth >> $LogFile 2>&1
+}
+
+# Stage 2: System File Checker
+Run-Stage -Number 2 -Total $totalStages -Label "Scanning system files (SFC)" -Action {
   sfc /scannow >> $LogFile 2>&1
 }
 
-# Stage 2: Disk Check
-Run-Stage -Number 2 -Total $totalStages -Label "Checking disk for errors" -Action {
+# Stage 3: Disk Check
+Run-Stage -Number 3 -Total $totalStages -Label "Checking disk for errors (CHKDSK)" -Action {
   "Y" | chkdsk C: /f /r >> $LogFile 2>&1
-}
-
-# Stage 3: DISM Repair
-Run-Stage -Number 3 -Total $totalStages -Label "Repairing Windows image" -Action {
-  DISM /Online /Cleanup-Image /RestoreHealth >> $LogFile 2>&1
 }
 
 Write-Progress -Activity "System Maintenance" -Completed

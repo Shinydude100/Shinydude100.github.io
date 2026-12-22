@@ -614,24 +614,24 @@ const NODE_TELEMETRY_CATALOG = {
         code: 'NODE-01 // FLEET_OPS',
         status: '24/7_ACTIVE',
         title: '24/7 Commercial Display & Endpoint Fleet Operations',
-        summary: 'Hardware lifecycle, OS hardening, and continuous 24/7 playback management across 170 commercial display and kiosk endpoints at a high-traffic DFW public venue—extending EOL hardware via Ubuntu Linux 24.04, offline air-gapping, and standardized 24/7 commercial screens.',
+        summary: 'Hardware lifecycle, OS hardening, and continuous 24/7 playback management across large commercial display and kiosk fleets—extending EOL hardware via Linux LTS, offline network isolation, and standardized 24/7 commercial screens.',
         kpis: [
-            { label: 'FLEET UPTIME', value: '99%+' },
-            { label: 'ACTIVE NODES', value: '169 / 170' },
+            { label: 'FLEET UPTIME', value: 'High-Availability' },
+            { label: 'OPERATIONS', value: 'Multi-Tier Fleet' },
             { label: 'SCHEDULE', value: '24/7 · 365d' },
-            { label: 'EOL RESCUE', value: 'Ubuntu 24.04' }
+            { label: 'EOL RESCUE', value: 'Linux LTS' }
         ],
         specs: [
-            { term: 'Primary Standard', value: 'Beetronics 24/7 commercial displays with high-endurance USB media loops' },
-            { term: 'EOL Linux Migration', value: 'Software-EOL Surface tablets & Win10 Intel Atom PC sticks -> Ubuntu 24.04 LTS' },
-            { term: 'Offline Isolation', value: 'Air-gapped Windows 11 Atom PC sticks (zero internet exposure)' },
-            { term: 'Legacy Kiosk & Safety', value: 'Locked-down Samsung A9 VLC kiosks + proactive swollen-battery retirement' }
+            { term: 'Primary Standard', value: 'Commercial 24/7 rated displays with high-endurance local media loops' },
+            { term: 'EOL Linux Migration', value: 'Software-EOL tablets & compact PCs migrated to lightweight Linux LTS' },
+            { term: 'Offline Isolation', value: 'Offline-isolated single-purpose nodes (zero internet exposure)' },
+            { term: 'Kiosk & Safety', value: 'Locked-down touchscreen kiosks + proactive swollen-battery retirement' }
         ],
-        tableCaption: '170-Endpoint Fleet Hardware Tier & Isolation Matrix',
+        tableCaption: '24/7 Fleet Hardware Tier & Isolation Matrix',
         vlans: [
-            ['TIER 01 // COMMERCIAL_24X7', 'Beetronics USB Loop Screens', 'STANDARDIZED // 24/7 RATED'],
-            ['TIER 02 // LINUX_EOL_RESCUE', 'Ubuntu 24.04 (Surface / Atom)', 'SUPPORTED // KIOSK_LOCKED'],
-            ['TIER 03 // AIRGAP_AND_KIOSK', 'Offline Win11 + Samsung A9 VLC', 'ISOLATED // PHASE_OUT_ON_EOL']
+            ['TIER 01 // COMMERCIAL_24X7', 'Commercial Loop Displays', 'STANDARDIZED // 24/7 RATED'],
+            ['TIER 02 // LINUX_EOL_RESCUE', 'Linux LTS Legacy Endpoints', 'SUPPORTED // KIOSK_LOCKED'],
+            ['TIER 03 // OFFLINE_AND_KIOSK', 'Isolated Single-Purpose Nodes', 'ISOLATED // PHASE_OUT_ON_EOL']
         ],
         cli: 'uname -r && systemctl list-units --type=service --state=running | head -n 15',
         ctaLabel: 'Inspect Remediation Scripts →',
@@ -639,12 +639,12 @@ const NODE_TELEMETRY_CATALOG = {
     },
     'node-02': {
         code: 'NODE-02 // MIPS_VFPU',
-        status: '60.0_FPS',
+        status: 'NATIVE_GU',
         title: 'Hardware Synthesis & Low-Level Optimization',
         summary: 'Bare-metal MIPS Allegrex R4000 dynarec JIT and Sony PSP Graphical Unit (GU) microcode translation layer developed for DaedalusX64. Maps 2-cycle N64 RDP combiners into fixed-function PSP passes inside a strict 2MB EDRAM budget.',
         kpis: [
-            { label: 'FRAME TARGET', value: '16.6ms (60Hz)' },
-            { label: 'VFPU SIMD', value: '98.4% util' },
+            { label: 'PASS MODE', value: 'Single-Pass GU' },
+            { label: 'VFPU SIMD', value: '128-bit Vector' },
             { label: 'GU EDRAM', value: '2.0 MB' },
             { label: 'CPU ARCH', value: 'MIPS32r2 @ 333MHz' }
         ],
