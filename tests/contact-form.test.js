@@ -188,7 +188,7 @@ describe('PR #2 — Inline B2B Contact Form (toolname="contactForm") & Worker /a
       // Preserved Direct Channels, Channel 02 DFW Support & 2 Hero CTAs
       expect(document.getElementById('contact-email-code').textContent).toBe('hugo.luna.sec@gmail.com');
       expect(document.querySelector('button[command="--copy"][commandfor="contact-email-code"]')).not.toBeNull();
-      expect(document.querySelector('#contact a[href="./Hugo Luna Resume 2027.pdf"]')).not.toBeNull();
+      expect(document.querySelector('#contact a[href$=".pdf"]')).toBeNull();
       expect(document.querySelector('#contact a[href*="linkedin.com/in/hugoaluna"]')).not.toBeNull();
       expect(document.querySelector('#contact .support-channel a[href="/support/#book"]')).not.toBeNull();
       expect(parsed.querySelectorAll('#hero .btn-stack .btn-primitive')).toHaveLength(2);
