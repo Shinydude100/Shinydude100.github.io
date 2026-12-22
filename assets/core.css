@@ -166,7 +166,6 @@
 /* Route-Level Accent Overrides */
 [data-route="support"] {
   --route-accent: #22d3ee;
-  --route-accent-hover: #00b4d8;
   --route-green: #10b981;
   --route-border-glow: rgba(34, 211, 238, 0.28);
 }
