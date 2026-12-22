@@ -3607,6 +3607,16 @@
       border: 1.5px solid rgba(34, 211, 238, 0.55);
       opacity: 0.5;
     }
+
+    .synaptic-node::after {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 50%;
+      background: #fde047;
+      opacity: 0;
+      pointer-events: none;
+    }
   }
 
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
@@ -3628,8 +3638,13 @@
 
       @keyframes synapticNodePulse {
         0% { transform: scale(1); opacity: 0.42; }
-        50% { transform: scale(1.65); opacity: 1; background-color: #fde047; border-color: #fde047; }
+        50% { transform: scale(1.65); opacity: 1; }
         100% { transform: scale(1); opacity: 0.5; }
+      }
+
+      @keyframes synapticNodeGlow {
+        0%, 100% { opacity: 0; }
+        50% { opacity: 1; }
       }
 
       .synaptic-spine-fill {
@@ -3643,11 +3658,21 @@
         animation-range: entry 20% exit 80%;
       }
 
-      .synaptic-node.sn-01 { animation-timeline: --tl-services; }
-      .synaptic-node.sn-02 { animation-timeline: --tl-builds; }
-      .synaptic-node.sn-03 { animation-timeline: --tl-cases; }
-      .synaptic-node.sn-04 { animation-timeline: --tl-deck; }
-      .synaptic-node.sn-05 { animation-timeline: --tl-contact; }
+      .synaptic-node::after {
+        animation: synapticNodeGlow auto linear both;
+        animation-range: entry 20% exit 80%;
+      }
+
+      .synaptic-node.sn-01,
+      .synaptic-node.sn-01::after { animation-timeline: --tl-services; }
+      .synaptic-node.sn-02,
+      .synaptic-node.sn-02::after { animation-timeline: --tl-builds; }
+      .synaptic-node.sn-03,
+      .synaptic-node.sn-03::after { animation-timeline: --tl-cases; }
+      .synaptic-node.sn-04,
+      .synaptic-node.sn-04::after { animation-timeline: --tl-deck; }
+      .synaptic-node.sn-05,
+      .synaptic-node.sn-05::after { animation-timeline: --tl-contact; }
     }
   }
 
@@ -4088,6 +4113,10 @@
       animation: none !important;
       opacity: 0.75 !important;
       transform: none !important;
+    }
+    .synaptic-node::after {
+      animation: none !important;
+      opacity: 0 !important;
     }
   }
 

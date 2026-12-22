@@ -1,4 +1,9 @@
 {
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "daca.me — Irving Computer & Tech Support",
+    "identifier": "did:web:daca.me"
+  },
   "entries": [
     {
       "identifier": "urn:air:daca.me:mcp:server",
@@ -9,6 +14,16 @@
         "Book an IT support or computer repair appointment in Irving, TX",
         "Check live technician availability for Irving Computer & Tech Support",
         "Audit a domain for AI agentic readiness and security headers"
+      ]
+    },
+    {
+      "identifier": "urn:air:daca.me:a2a:agent",
+      "displayName": "daca.me Systems & Support Agent",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://daca.me/.well-known/agent-card.json",
+      "representativeQueries": [
+        "Get IT consulting and custom workstation services from Hugo Luna",
+        "Estimate a flat-rate computer repair quote in Irving, TX"
       ]
     }
   ]
