@@ -23,8 +23,8 @@
   body {
     background-color: var(--bg);
     background-image:
-      radial-gradient(ellipse 75% 50% at 15% 0%, rgba(0, 229, 255, 0.08), transparent 60%),
-      radial-gradient(ellipse 65% 45% at 88% 12%, rgba(0, 230, 118, 0.05), transparent 55%);
+      radial-gradient(ellipse 75% 50% at 15% 0%, rgba(34, 211, 238, 0.08), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 12%, rgba(16, 185, 129, 0.05), transparent 55%);
     color: var(--text);
   }
 
@@ -129,8 +129,8 @@
     align-items: center;
     gap: 8px;
     padding: 6px 12px;
-    background: rgba(0, 230, 118, 0.1);
-    border: 1px solid rgba(0, 230, 118, 0.3);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
     border-radius: 999px;
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -209,9 +209,9 @@
   }
 
   .hud-tag {
-    background: rgba(0, 230, 118, 0.12);
+    background: rgba(16, 185, 129, 0.12);
     color: var(--green);
-    border: 1px solid rgba(0, 230, 118, 0.3);
+    border: 1px solid rgba(16, 185, 129, 0.3);
     padding: 2px 8px;
     border-radius: 4px;
     font-size: 0.65rem;
@@ -283,7 +283,7 @@
   }
 
   .card:hover {
-    border-color: rgba(0, 229, 255, 0.5);
+    border-color: rgba(34, 211, 238, 0.5);
     transform: translateY(-2px);
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
   }
@@ -332,7 +332,7 @@
 
   .booking-section.is-highlighted {
     border-color: var(--green);
-    box-shadow: 0 0 0 2px rgba(0, 230, 118, 0.25), 0 20px 50px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25), 0 20px 50px rgba(0, 0, 0, 0.6);
   }
 
   .section-panel-title { font-size: 1.75rem; font-weight: 700; margin-bottom: 6px; }
@@ -369,7 +369,7 @@
   }
 
   .quote-pill input { margin-top: 3px; accent-color: var(--accent); }
-  .quote-pill:has(input:checked) { border-color: var(--accent); background: rgba(0, 229, 255, 0.08); color: var(--text); }
+  .quote-pill:has(input:checked) { border-color: var(--accent); background: rgba(34, 211, 238, 0.08); color: var(--text); }
   .quote-pill-title { display: block; font-weight: 600; color: var(--text); font-size: 0.84rem; }
   .quote-pill-sub { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); margin-top: 2px; }
 
@@ -389,7 +389,7 @@
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
-  .quote-addon:has(input:checked) { border-color: var(--green); background: rgba(0, 230, 118, 0.07); }
+  .quote-addon:has(input:checked) { border-color: var(--green); background: rgba(16, 185, 129, 0.07); }
   .quote-addon-left { display: flex; align-items: center; gap: 10px; }
   .quote-addon input { accent-color: var(--green); width: 16px; height: 16px; }
   .quote-addon-price { font-family: var(--font-mono); font-size: 0.78rem; color: var(--green); font-weight: 700; white-space: nowrap; }
@@ -410,7 +410,7 @@
     color: var(--accent);
     letter-spacing: 0.08em;
     padding-bottom: 10px;
-    border-bottom: 1px dashed rgba(0, 229, 255, 0.25);
+    border-bottom: 1px dashed rgba(34, 211, 238, 0.25);
     margin-bottom: 14px;
   }
 
@@ -467,7 +467,7 @@
     letter-spacing: 0.08em;
     margin-bottom: 16px;
     padding-bottom: 6px;
-    border-bottom: 1px dashed rgba(0, 229, 255, 0.3);
+    border-bottom: 1px dashed rgba(34, 211, 238, 0.3);
     width: 100%;
   }
 
@@ -512,7 +512,7 @@
   .error-msg { display: none; color: var(--error); font-size: 0.82rem; margin-top: 6px; }
   :is(input, select, textarea):user-invalid { border-color: var(--error); background-color: var(--error-bg); }
   :is(input, select, textarea):user-invalid + .error-msg { display: block; }
-  :is(input, select, textarea):user-valid { border-color: rgba(0, 230, 118, 0.45); }
+  :is(input, select, textarea):user-valid { border-color: rgba(16, 185, 129, 0.45); }
 
   form:tool-form-active { outline: 2px dashed var(--accent); outline-offset: 6px; }
   button:tool-submit-active { outline: 2px dashed var(--green); outline-offset: 4px; }
@@ -630,7 +630,7 @@
   }
 
   .form-feedback.is-error { background: var(--error-bg); border-color: var(--error); color: var(--error); }
-  .form-feedback.is-info { background: rgba(0, 229, 255, 0.08); border-color: var(--accent); color: var(--text); }
+  .form-feedback.is-info { background: rgba(34, 211, 238, 0.08); border-color: var(--accent); color: var(--text); }
 
   .booking-success-box { padding: 30px; text-align: center; }
   .booking-success-icon { font-size: 2.5rem; margin-bottom: 12px; }
@@ -792,7 +792,18 @@
   }
 
   footer p { margin-bottom: 8px; }
-  footer a { color: var(--accent); }
+  footer a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  footer a:hover,
+  footer a:focus-visible {
+    color: var(--accent-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .footer-meta-note { margin-top: 16px; font-size: 0.75rem; color: #94a3b8; }
 
   /* Bilingual Switcher */

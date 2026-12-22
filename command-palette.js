@@ -129,6 +129,42 @@
     return item;
   }
 
+  function getPaletteStrings() {
+    const isEs = (document.documentElement.lang || '').toLowerCase().startsWith('es');
+    if (isEs) {
+      return {
+        title: 'daca.me // Paleta de Comandos',
+        close: 'Cerrar Paleta de Comandos',
+        placeholder: 'Escribe un comando, ruta o sección...',
+        filterLabel: 'Filtrar comandos',
+        listLabel: 'Comandos disponibles',
+        nav: 'Navegar',
+        open: 'Abrir',
+        closeKey: 'Cerrar',
+        cmdSingular: ' COMANDO',
+        cmdPlural: ' COMANDOS',
+        matchSingular: ' COINCIDENCIA',
+        matchPlural: ' COINCIDENCIAS',
+        empty: 'No se encontraron comandos.',
+      };
+    }
+    return {
+      title: 'daca.me // Command Palette',
+      close: 'Close Command Palette',
+      placeholder: 'Type a command, route, or section...',
+      filterLabel: 'Filter commands',
+      listLabel: 'Available Commands',
+      nav: 'Navigate',
+      open: 'Open',
+      closeKey: 'Close',
+      cmdSingular: ' COMMAND',
+      cmdPlural: ' COMMANDS',
+      matchSingular: ' MATCH',
+      matchPlural: ' MATCHES',
+      empty: 'No matching commands found.',
+    };
+  }
+
   function initCommandPalette() {
     if (document.getElementById('cmd-palette')) return;
 
@@ -144,7 +180,6 @@
     const title = document.createElement('h2');
     title.id = 'cmd-palette-title';
     title.className = 'cmd-palette-title';
-    title.textContent = 'daca.me // Command Palette';
 
     const headMeta = document.createElement('div');
     headMeta.className = 'cmd-palette-head-meta';
@@ -156,13 +191,10 @@
     countBadge.setAttribute('aria-live', 'polite');
     countBadge.setAttribute('aria-atomic', 'true');
     countBadge.dataset.filtered = 'false';
-    countBadge.textContent = '0 COMMANDS';
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'cmd-palette-close';
-    closeBtn.setAttribute('aria-label', 'Close Command Palette');
-    closeBtn.setAttribute('title', 'Close Command Palette');
     closeBtn.textContent = 'ESC';
 
     headMeta.appendChild(countBadge);
@@ -182,8 +214,6 @@
     input.type = 'search';
     input.id = 'cmd-palette-input';
     input.className = 'cmd-palette-input';
-    input.placeholder = 'Type a command, route, or section...';
-    input.setAttribute('aria-label', 'Filter commands');
     input.setAttribute('aria-controls', 'cmd-palette-list');
     input.setAttribute('autocomplete', 'off');
     input.autofocus = true;
@@ -195,17 +225,34 @@
     list.id = 'cmd-palette-list';
     list.className = 'cmd-palette-list';
     list.setAttribute('role', 'listbox');
-    list.setAttribute('aria-label', 'Available Commands');
 
     const footer = document.createElement('div');
     footer.className = 'cmd-palette-foot';
 
     const legend = document.createElement('div');
     legend.className = 'cmd-foot-legend';
-    legend.appendChild(createFooterKeycapItem('↑↓', 'Navigate'));
-    legend.appendChild(createFooterKeycapItem('↵', 'Open'));
-    legend.appendChild(createFooterKeycapItem('ESC', 'Close'));
     footer.appendChild(legend);
+
+    function applyPaletteLocale() {
+      const s = getPaletteStrings();
+      title.textContent = s.title;
+      closeBtn.setAttribute('aria-label', s.close);
+      closeBtn.setAttribute('title', s.close);
+      input.placeholder = s.placeholder;
+      input.setAttribute('aria-label', s.filterLabel);
+      list.setAttribute('aria-label', s.listLabel);
+      legend.replaceChildren(
+        createFooterKeycapItem('↑↓', s.nav),
+        createFooterKeycapItem('↵', s.open),
+        createFooterKeycapItem('ESC', s.closeKey)
+      );
+      if (!dialog.open) {
+        countBadge.textContent = '0' + s.cmdPlural;
+      }
+      return s;
+    }
+
+    applyPaletteLocale();
 
     dialog.appendChild(header);
     dialog.appendChild(searchWrap);
@@ -219,10 +266,11 @@
     let suppressFocusRestore = false;
 
     function updateCountTelemetry(totalCount, matchCount, hasQuery) {
+      const s = getPaletteStrings();
       if (!hasQuery) {
         countBadge.dataset.filtered = 'false';
         countBadge.removeAttribute('data-zero');
-        countBadge.textContent = totalCount + (totalCount === 1 ? ' COMMAND' : ' COMMANDS');
+        countBadge.textContent = totalCount + (totalCount === 1 ? s.cmdSingular : s.cmdPlural);
       } else {
         countBadge.dataset.filtered = 'true';
         if (matchCount === 0) {
@@ -230,7 +278,7 @@
         } else {
           countBadge.removeAttribute('data-zero');
         }
-        countBadge.textContent = matchCount + (matchCount === 1 ? ' MATCH' : ' MATCHES');
+        countBadge.textContent = matchCount + (matchCount === 1 ? s.matchSingular : s.matchPlural);
       }
     }
 
@@ -255,6 +303,7 @@
     }
 
     function renderList(query) {
+      const s = getPaletteStrings();
       const q = (query || '').trim().toLowerCase();
       const all = getCommands();
       filtered = q
@@ -270,7 +319,7 @@
         input.removeAttribute('aria-activedescendant');
         const empty = document.createElement('li');
         empty.className = 'cmd-palette-empty';
-        empty.textContent = 'No matching commands found.';
+        empty.textContent = s.empty;
         list.appendChild(empty);
         return;
       }
@@ -333,6 +382,7 @@
 
     function openPalette(triggerEl) {
       if (dialog.open) return;
+      applyPaletteLocale();
       lastTrigger = triggerEl instanceof HTMLElement
         ? triggerEl
         : (document.activeElement instanceof HTMLElement ? document.activeElement : null);

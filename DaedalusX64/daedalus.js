@@ -79,7 +79,7 @@ const COMBINER_PRESETS = {
     },
     registers: {
       primColor: '#ffffff',
-      envColor: '#00f0ff',
+      envColor: '#22d3ee',
       shadeColor: '#34d399',
       primLodFrac: 50,
       envAlpha: 80,
