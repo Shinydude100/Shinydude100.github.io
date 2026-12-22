@@ -479,7 +479,7 @@
     font-size: 0.72rem;
     font-weight: 500;
     padding: 0.36rem 0.65rem;
-    min-block-size: 36px;
+    min-block-size: 44px;
     border-radius: var(--radius-sm);
     cursor: pointer;
     transition:

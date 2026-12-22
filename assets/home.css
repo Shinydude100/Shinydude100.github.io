@@ -115,6 +115,7 @@
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     position: relative;
     padding: 0.45rem 0;
+    min-block-size: 44px;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -128,7 +129,7 @@
 
   .nav-item.nav-pill a {
     padding: 0.42rem 0.88rem;
-    min-block-size: 36px;
+    min-block-size: 44px;
     border-radius: var(--radius-sm);
     font-size: 0.82rem;
     font-weight: 600;
@@ -353,14 +354,15 @@
   }
 
   .btn-primitive.cyan {
-    background: var(--accent-cyan);
-    color: var(--bg-pure);
-    border: 1px solid var(--accent-cyan);
+    background: rgba(34, 211, 238, 0.08);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(34, 211, 238, 0.45);
   }
 
   .btn-primitive.cyan:hover {
-    background: #67e8f9;
-    border-color: #67e8f9;
+    background: rgba(34, 211, 238, 0.16);
+    border-color: var(--accent-cyan);
+    color: #fff;
     transform: translate3d(0, -1px, 0);
   }
 
@@ -1834,8 +1836,10 @@
 
   .ps-progress.active {
     display: block;
-    background: #2b88d8;
-    color: #fff;
+    background: rgba(15, 29, 48, 0.94);
+    color: #e2e8f0;
+    border-top: 1px solid rgba(34, 211, 238, 0.28);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.28);
   }
 
   .ps-title { margin-bottom: 0.2rem; }
