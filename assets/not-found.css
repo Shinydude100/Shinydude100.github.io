@@ -1,0 +1,271 @@
+/* Branded 404 Route — Obsidian / Gold / Cyan / Emerald */
+@layer layout {
+  body {
+    min-block-size: 100svh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-pure);
+    background-image:
+      radial-gradient(ellipse 70% 45% at 20% 0%, rgba(34, 211, 238, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 15%, rgba(253, 224, 71, 0.05), transparent 55%),
+      linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    background-size: auto, auto, 48px 48px, 48px 48px;
+  }
+
+  .nf-container {
+    width: min(100%, 960px);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .nf-header {
+    border-block-end: 1px solid var(--border-subtle);
+    background: rgba(8, 12, 18, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .nf-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.9rem;
+  }
+
+  .nf-main {
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.25rem;
+  }
+
+  .nf-footer {
+    border-block-start: 1px solid var(--border-subtle);
+    padding-block: 1.5rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background: rgba(8, 12, 18, 0.92);
+  }
+}
+
+@layer components {
+  .nf-brand {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+
+  .nf-brand span {
+    color: var(--text-main);
+    margin-inline-end: 0.35rem;
+  }
+
+  .nf-brand:hover,
+  .nf-brand:focus-visible {
+    color: var(--accent-cyan);
+  }
+
+  .nf-card {
+    width: min(100%, 820px);
+    background-color: var(--bg-card);
+    background-image: var(--noise-grain), var(--surface-elevated-gradient);
+    border: 1px solid var(--border-glow);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--rim-specular), var(--shadow-optical-lg);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+  }
+
+  .nf-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--accent-green);
+    margin-block-end: 1.25rem;
+  }
+
+  .nf-status-dot {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    flex: none;
+  }
+
+  .nf-code {
+    font-family: var(--font-mono);
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--accent-bright);
+    margin-block-end: 0.5rem;
+  }
+
+  .nf-title {
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    line-height: 1.15;
+    color: var(--text-main);
+    margin-block-end: 0.75rem;
+  }
+
+  .nf-lead {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-inline-size: 56ch;
+    margin-block-end: 1.5rem;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-end: 2rem;
+  }
+
+  .nf-cta,
+  .nf-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    padding: 0.65rem 1.2rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-optical),
+      border-color var(--duration-fast) var(--ease-optical),
+      color var(--duration-fast) var(--ease-optical);
+  }
+
+  .nf-cta {
+    background: var(--accent-bright);
+    border: 1px solid var(--accent-bright);
+    color: var(--bg-pure);
+  }
+
+  .nf-cta:hover,
+  .nf-cta:focus-visible {
+    background: #fef08a;
+    border-color: #fef08a;
+    color: var(--bg-pure);
+  }
+
+  .nf-cta--sm {
+    padding: 0.45rem 0.95rem;
+    font-size: 0.82rem;
+  }
+
+  .nf-cta-secondary {
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.42);
+    color: var(--accent-cyan);
+  }
+
+  .nf-cta-secondary:hover,
+  .nf-cta-secondary:focus-visible {
+    background: rgba(34, 211, 238, 0.16);
+    border-color: var(--accent-cyan);
+    color: #fff;
+  }
+
+  .nf-routes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .nf-route-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: rgba(13, 19, 31, 0.88);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 3px solid var(--accent-cyan);
+    text-decoration: none;
+    min-block-size: 44px;
+    transition:
+      border-color var(--duration-fast) var(--ease-optical),
+      background-color var(--duration-fast) var(--ease-optical);
+  }
+
+  .nf-route-card:hover,
+  .nf-route-card:focus-visible {
+    border-color: var(--accent-cyan);
+    background: rgba(18, 28, 44, 0.96);
+  }
+
+  .nf-route-path {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    letter-spacing: 0.04em;
+  }
+
+  .nf-route-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .nf-route-desc {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .nf-footer a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .nf-footer a:hover,
+  .nf-footer a:focus-visible {
+    color: var(--accent-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .nf-routes {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nf-card,
+    .nf-status-pill,
+    .nf-cta,
+    .nf-cta-secondary,
+    .nf-route-card {
+      border: 1px solid CanvasText;
+    }
+  }
+}
