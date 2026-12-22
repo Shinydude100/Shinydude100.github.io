@@ -197,6 +197,7 @@
     font-size: 0.85rem;
     font-weight: 500;
     padding: 0.45rem 0;
+    min-block-size: 44px;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -215,7 +216,7 @@
   /* Pill buttons — mirrors .nav-pill tokens on daca.me/ (assets/home.css) */
   .nav-item.nav-pill a {
     padding: 0.42rem 0.88rem;
-    min-block-size: 36px;
+    min-block-size: 44px;
     border-radius: var(--radius-sm);
     font-size: 0.82rem;
     font-weight: 600;
@@ -1072,8 +1073,11 @@
   pre {
     padding: 1rem 1.2rem;
     overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    tab-size: 4;
     font-family: var(--font-mono);
-    font-size: clamp(0.78rem, 0.72rem + 0.35vw, 0.88rem);
+    font-size: clamp(0.75rem, 0.7rem + 0.22vw, 0.84rem);
     line-height: 1.6;
     color: #f1f5f9;
     -webkit-overflow-scrolling: touch;

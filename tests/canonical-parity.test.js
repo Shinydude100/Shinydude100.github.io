@@ -110,7 +110,7 @@ describe('Canonical GBP Parity, Cloudflare Pages Headers & Zero-Drift Guardrails
           validFrom: '2027-01-18',
           validThrough: '2027-01-18',
           opens: '18:30',
-          closes: '20:30'
+          closes: '20:00'
         })
       ])
     );
