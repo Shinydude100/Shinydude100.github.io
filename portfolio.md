@@ -112,7 +112,6 @@ Whether managing `24/7` commercial display and kiosk fleets, building instant **
 Reach out directly to discuss endpoint & network reliability projects, custom workstation deployments, Cloudflare Pages/Workers & MCP consulting, or senior infrastructure roles.
 - **Email:** hugo.luna.sec@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/hugoaluna
-- **Resume (PDF):** https://daca.me/Hugo%20Luna%20Resume%202027.pdf
 - **GitHub:** https://github.com/Shinydude100
 
 ### Channel 02 // Irving Computer & Tech Support (`On-Site & Remote Tech Support — Irving, Las Colinas & DFW`)
