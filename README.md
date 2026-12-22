@@ -88,7 +88,7 @@ The live stateless Streamable HTTP MCP server (`Shinydude100/remote-mcp-server` 
 | `get_contact` | Returns contact information, verified GBP hours & holiday schedule, cached social proof (`5.0 ★`), and professional links |
 | `get_llms_txt` | Fetches and returns the `/llms.txt` content for LLM context ingestion |
 | `get_portfolio` | Fetches and returns the live `/portfolio.md` content |
-| `get_track_record` | Returns track record including `DaedalusX64` (Core Contributor `Shinydude100`), 170-endpoint 24/7 commercial display fleet lifecycle, `daca.me`, and custom workstations |
+| `get_track_record` | Returns track record including `DaedalusX64` (Core Contributor `Shinydude100`), 24/7 commercial display & endpoint fleet lifecycle, `daca.me`, and custom workstations |
 | `get_availability` | Returns current consulting & local DFW dispatch availability, hours, and verified holiday overrides |
 | `get_case_study` | Returns detailed case study by project name (`DaedalusX64`, `Zero-Trust` / `Fleet-Lifecycle`, `daca.me`, `Workstations`) |
 | `check_irving_support_slots` | Queries live `daca-crm` D1 appointments + GBP holiday `blackout_dates` in `America/Chicago` (up to 14 days) |

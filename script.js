@@ -406,7 +406,7 @@ function initWebMCP() {
                     return {
                         business_name: 'Irving Computer & Tech Support',
                         not_affiliated_with: ['Irving ISD'],
-                        hours: 'Mon–Fri 9:00 AM – 8:00 PM | Sat 10:00 AM – 6:00 PM | Sun 10:00 AM – 6:00 PM (America/Chicago)',
+                        hours: 'Mon–Fri 6:30 PM – 8:00 PM (evening appointments: 6:30 / 7:15 / 8:00 PM) | Sat 10:00 AM – 6:00 PM | Sun 10:00 AM – 6:00 PM (America/Chicago)',
                         enterprise_consulting: [
                             { name: 'Agentic Web & Security Engineering Transformations', price: '$5,000–$10,000' },
                             { name: 'Cloudflare Worker MCP Deployments', price: 'Custom' },

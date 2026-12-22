@@ -40,13 +40,13 @@ export const CANONICAL_GBP = {
   languages_display: ['English', 'Spanish'],
   timezone: 'America/Chicago',
   regular_hours_summary:
-    'Mon–Fri 9:00 AM – 8:00 PM | Sat 10:00 AM – 6:00 PM | Sun 10:00 AM – 6:00 PM (America/Chicago)',
+    'Mon–Fri 6:30 PM – 8:00 PM (evening appointments: 6:30 / 7:15 / 8:00 PM) | Sat 10:00 AM – 6:00 PM | Sun 10:00 AM – 6:00 PM (America/Chicago)',
   regular_hours: [
     {
       days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
+      opens: '18:30',
       closes: '20:00',
-      display: 'Mon–Fri 9:00 AM – 8:00 PM'
+      display: 'Mon–Fri 6:30 PM – 8:00 PM (evening appointments: 6:30 / 7:15 / 8:00 PM)'
     },
     {
       days: ['Saturday'],
@@ -69,9 +69,9 @@ export const CANONICAL_GBP = {
     {
       date: '2027-01-18',
       closed: false,
-      opens: '09:00',
+      opens: '18:30',
       closes: '20:00',
-      label: 'Martin Luther King Jr. Day (Open 9:00 AM – 8:00 PM)'
+      label: 'Martin Luther King Jr. Day (Evening appointments: 6:30 / 7:15 / 8:00 PM)'
     }
   ],
   service_boundary:
