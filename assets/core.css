@@ -95,8 +95,8 @@
   --in-oklch: ;
 
   /* Machined Obsidian Surfaces */
-  --bg-obsidian: #05070c;
-  --bg-pure: #07090e;
+  --bg-obsidian: #080c12;
+  --bg-pure: #080c12;
   --bg-elevated: #0c1018;
   --bg-card: rgba(15, 21, 34, 0.78);
   --bg-card-hover: rgba(19, 27, 43, 0.94);
@@ -165,24 +165,24 @@
 
 /* Route-Level Accent Overrides */
 [data-route="support"] {
-  --route-accent: #00e5ff;
+  --route-accent: #22d3ee;
   --route-accent-hover: #00b4d8;
-  --route-green: #00e676;
-  --route-border-glow: rgba(0, 229, 255, 0.28);
+  --route-green: #10b981;
+  --route-border-glow: rgba(34, 211, 238, 0.28);
 }
 
 [data-route="daedalus"] {
-  --route-accent: #00f0ff;
-  --route-green: #00e676;
-  --route-gold: #ffb300;
+  --route-accent: #22d3ee;
+  --route-green: #10b981;
+  --route-gold: #fde047;
   --route-magenta: #ff2a6d;
-  --route-border-glow: rgba(0, 240, 255, 0.28);
+  --route-border-glow: rgba(34, 211, 238, 0.28);
 }
 
 [data-route="admin"] {
-  --route-accent: #00e5ff;
-  --route-green: #00e676;
-  --route-orange: #ffb300;
+  --route-accent: #22d3ee;
+  --route-green: #10b981;
+  --route-orange: #fde047;
 }
 
 @layer reset {
@@ -864,6 +864,13 @@
   .cmd-foot-label {
     color: var(--text-muted);
     letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 768px) {
+    .copy-button,
+    .cmd-palette-trigger {
+      min-block-size: 44px;
+    }
   }
 
   @media (pointer: coarse) {

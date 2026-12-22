@@ -30,9 +30,9 @@
     background-color: var(--bg-dark);
     background-image:
       var(--noise-grain),
-      radial-gradient(ellipse 72% 46% at 14% 0% var(--in-oklab), rgba(0, 240, 255, 0.085), transparent 62%),
+      radial-gradient(ellipse 72% 46% at 14% 0% var(--in-oklab), rgba(34, 211, 238, 0.085), transparent 62%),
       radial-gradient(ellipse 58% 38% at 86% 12% var(--in-oklab), rgba(245, 158, 11, 0.06), transparent 58%),
-      radial-gradient(ellipse 64% 42% at 50% 48% var(--in-oklab), rgba(0, 230, 118, 0.04), transparent 65%);
+      radial-gradient(ellipse 64% 42% at 50% 48% var(--in-oklab), rgba(16, 185, 129, 0.04), transparent 65%);
     color: var(--text-main);
     line-height: 1.65;
     -webkit-text-size-adjust: 100%;
@@ -73,16 +73,16 @@
 
   .exhibit-nav a.nav-lab-pill {
     color: var(--accent-green);
-    border-color: rgba(0, 230, 118, 0.38);
-    background: linear-gradient(160deg var(--in-oklab), rgba(0, 230, 118, 0.13) 0%, rgba(5, 14, 14, 0.88) 100%);
+    border-color: rgba(16, 185, 129, 0.38);
+    background: linear-gradient(160deg var(--in-oklab), rgba(16, 185, 129, 0.13) 0%, rgba(5, 14, 14, 0.88) 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
 
   .exhibit-nav a:hover,
   .exhibit-nav a:focus-visible {
     color: var(--accent-cyan);
-    border-color: rgba(0, 240, 255, 0.52);
-    background: rgba(0, 240, 255, 0.11);
+    border-color: rgba(34, 211, 238, 0.52);
+    background: rgba(34, 211, 238, 0.11);
   }
 
   .copy-tip {
@@ -117,7 +117,7 @@
 
   .sys-header.scrolled {
     background: rgba(7, 9, 14, 0.96);
-    border-block-end-color: rgba(0, 230, 118, 0.28);
+    border-block-end-color: rgba(16, 185, 129, 0.28);
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
   }
 
@@ -441,7 +441,7 @@
       rgba(7, 11, 19, 0.99) 100%
     );
     color: var(--accent-cyan);
-    border: 1px solid rgba(0, 240, 255, 0.28);
+    border: 1px solid rgba(34, 211, 238, 0.28);
     border-inline-start: 3px solid var(--accent-gold);
     padding: 0.36rem 0.78rem;
     border-radius: 4px;
@@ -534,7 +534,7 @@
     width: 7px;
     height: 7px;
     background-color: var(--accent-green);
-    box-shadow: 0 0 8px rgba(0, 230, 118, 0.55);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
     border-radius: 50%;
     display: inline-block;
     flex-shrink: 0;
@@ -602,8 +602,8 @@
 
   .history-link-card:hover,
   .history-link-card:focus-visible {
-    border-color: rgba(0, 230, 118, 0.55);
-    background: rgba(0, 230, 118, 0.09);
+    border-color: rgba(16, 185, 129, 0.55);
+    background: rgba(16, 185, 129, 0.09);
     color: #fff;
   }
 
@@ -688,9 +688,9 @@
   .exhibit-header-actions { display: inline-flex; align-items: center; gap: 0.75rem; }
 
   .tag {
-    background: rgba(0, 240, 255, 0.09);
+    background: rgba(34, 211, 238, 0.09);
     color: var(--accent-cyan);
-    border: 1px solid rgba(0, 240, 255, 0.32);
+    border: 1px solid rgba(34, 211, 238, 0.32);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
     font-size: 0.71rem;
     font-weight: 700;
@@ -732,8 +732,8 @@
     background:
       radial-gradient(
         ellipse 46% 58% at var(--split-pct, 50%) 50% var(--in-oklab),
-        rgba(0, 240, 255, 0.24) 0%,
-        rgba(0, 230, 118, 0.14) 44%,
+        rgba(34, 211, 238, 0.24) 0%,
+        rgba(16, 185, 129, 0.14) 44%,
         transparent 76%
       ),
       radial-gradient(
@@ -743,7 +743,7 @@
       ),
       radial-gradient(
         ellipse 52% 56% at 76% 48% var(--in-oklab),
-        rgba(0, 230, 118, 0.13) 0%,
+        rgba(16, 185, 129, 0.13) 0%,
         transparent 72%
       );
     filter: blur(22px);
@@ -816,7 +816,7 @@
     width: 5px;
     height: 5px;
     background-color: var(--accent-green);
-    box-shadow: 0 0 6px rgba(0, 230, 118, 0.7);
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
     border-radius: 50%;
     flex-shrink: 0;
   }
@@ -874,13 +874,13 @@
     pointer-events: none;
   }
 
-  .layer-patched .comparison-img { filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.6)) brightness(110%); }
+  .layer-patched .comparison-img { filter: drop-shadow(0 0 20px rgba(34, 211, 238, 0.6)) brightness(110%); }
 
   .patched-glow-bg {
     position: absolute;
     width: 140px;
     height: 140px;
-    background: radial-gradient(circle, rgba(0, 240, 255, 0.25) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.25) 0%, transparent 70%);
     pointer-events: none;
     border-radius: 50%;
   }
@@ -905,7 +905,7 @@
   }
 
   .badge-left { left: clamp(4px, 1vw, 8px); background: rgba(18, 8, 16, 0.82); color: #ff5c93; border: 1px solid rgba(255, 42, 109, 0.55); }
-  .badge-right { right: clamp(4px, 1vw, 8px); background: rgba(6, 22, 17, 0.84); color: #00e676; border: 1px solid rgba(0, 230, 118, 0.55); }
+  .badge-right { right: clamp(4px, 1vw, 8px); background: rgba(6, 22, 17, 0.84); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.55); }
 
   .slider-divider-line {
     position: absolute;
@@ -913,7 +913,7 @@
     bottom: 0;
     width: 2px;
     background: linear-gradient(180deg var(--in-oklab), #fff 0%, var(--accent-cyan) 42%, var(--accent-green) 100%);
-    box-shadow: 0 0 12px rgba(0, 240, 255, 0.72);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.72);
     z-index: 10;
     transform: translateX(-50%);
     pointer-events: none;
@@ -936,11 +936,11 @@
       rgba(14, 22, 39, 0.95) 56%,
       rgba(5, 8, 16, 0.99) 100%
     );
-    border: 1.5px solid rgba(0, 240, 255, 0.85);
+    border: 1.5px solid rgba(34, 211, 238, 0.85);
     border-radius: 50%;
     box-shadow:
       0 4px 16px rgba(0, 0, 0, 0.82),
-      0 0 14px rgba(0, 240, 255, 0.42),
+      0 0 14px rgba(34, 211, 238, 0.42),
       inset 0 1px 1px rgba(255, 255, 255, 0.45),
       inset 0 -2px 3px rgba(0, 0, 0, 0.72);
     display: flex;
@@ -1008,9 +1008,9 @@
 
   .preset-chip:hover,
   .preset-chip.active {
-    background: rgba(0, 240, 255, 0.16);
+    background: rgba(34, 211, 238, 0.16);
     color: var(--accent-cyan);
-    border-color: rgba(0, 240, 255, 0.65);
+    border-color: rgba(34, 211, 238, 0.65);
   }
 
   /* Machined C++ Microcode Container Chrome */
@@ -1065,7 +1065,7 @@
     block-size: 6px;
     border-radius: 1.5px;
     background: var(--accent-gold);
-    box-shadow: 0 0 6px rgba(255, 179, 0, 0.55);
+    box-shadow: 0 0 6px rgba(253, 224, 71, 0.55);
     flex-shrink: 0;
   }
 
@@ -1115,13 +1115,23 @@
   .footer-container { padding-top: 0; padding-bottom: 0; }
   .footer-subnote { margin-top: 0.6rem; font-size: 0.85rem; color: #94a3b8; }
 
-  footer a { color: var(--accent-green); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
+  footer a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  footer a:hover,
+  footer a:focus-visible {
+    color: var(--accent-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 
   /* Interactive N64 Combiner Lab */
   .combiner-lab-card {
     margin-bottom: 2.5rem;
-    border-color: rgba(0, 230, 118, 0.3);
+    border-color: rgba(16, 185, 129, 0.3);
     box-shadow: var(--daedalus-rim-specular), 0 10px 28px rgba(0, 0, 0, 0.6), 0 28px 64px -14px rgba(0, 0, 0, 0.85);
   }
 
@@ -1159,11 +1169,11 @@
   }
 
   .lab-preset-btn:hover,
-  .lab-preset-btn:focus-visible { border-color: rgba(0, 240, 255, 0.65); color: var(--accent-cyan); }
+  .lab-preset-btn:focus-visible { border-color: rgba(34, 211, 238, 0.65); color: var(--accent-cyan); }
 
   .lab-preset-btn[aria-pressed="true"] {
-    background: linear-gradient(160deg var(--in-oklab), rgba(0, 230, 118, 0.16) 0%, rgba(6, 18, 16, 0.92) 100%);
-    border-color: rgba(0, 230, 118, 0.68);
+    background: linear-gradient(160deg var(--in-oklab), rgba(16, 185, 129, 0.16) 0%, rgba(6, 18, 16, 0.92) 100%);
+    border-color: rgba(16, 185, 129, 0.68);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     color: var(--accent-green);
     font-weight: 700;
@@ -1171,10 +1181,10 @@
 
   /* Live 2-Cycle N64 RDP -> Sony PSP GU Silicon Signal-Flow Schematic */
   .lab-signal-schematic {
-    --schem-parity-color: #ffb300;
+    --schem-parity-color: #fde047;
     margin-bottom: 1.4rem;
     border-radius: 12px;
-    border: 1px solid rgba(0, 240, 255, 0.24);
+    border: 1px solid rgba(34, 211, 238, 0.24);
     background-color: #060a13;
     background-image: linear-gradient(
       172deg var(--in-oklab),
@@ -1190,12 +1200,12 @@
   }
 
   .lab-signal-schematic[data-parity-state="exact"] {
-    --schem-parity-color: #00e676;
-    border-color: rgba(0, 230, 118, 0.3);
+    --schem-parity-color: #10b981;
+    border-color: rgba(16, 185, 129, 0.3);
   }
 
   .lab-signal-schematic[data-parity-state="approx"] {
-    --schem-parity-color: #ffb300;
+    --schem-parity-color: #fde047;
   }
 
   .lab-signal-schematic[data-parity-state="divergent"] {
@@ -1241,8 +1251,8 @@
     font-weight: 600;
     padding: 0.14rem 0.48rem;
     border-radius: 4px;
-    background: rgba(0, 240, 255, 0.08);
-    border: 1px solid rgba(0, 240, 255, 0.24);
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.24);
   }
 
   .lab-schematic-svg {
@@ -1266,9 +1276,9 @@
     stroke-width: 1.15;
   }
 
-  .schem-stage-box--c0 { stroke: rgba(0, 240, 255, 0.36); }
-  .schem-stage-box--c1 { stroke: rgba(255, 179, 0, 0.36); }
-  .schem-stage-box--psp { stroke: rgba(0, 230, 118, 0.4); }
+  .schem-stage-box--c0 { stroke: rgba(34, 211, 238, 0.36); }
+  .schem-stage-box--c1 { stroke: rgba(253, 224, 71, 0.36); }
+  .schem-stage-box--psp { stroke: rgba(16, 185, 129, 0.4); }
 
   .schem-stage-heading {
     font-family: var(--font-mono);
@@ -1300,7 +1310,7 @@
 
   .schem-reg-node.is-active .schem-reg-chip {
     fill: #101b30;
-    stroke: rgba(0, 240, 255, 0.48);
+    stroke: rgba(34, 211, 238, 0.48);
   }
 
   .schem-reg-name {
@@ -1325,7 +1335,7 @@
   .schem-swatch--prim { fill: var(--reg-prim, #cbd5e1); }
   .schem-swatch--env { fill: var(--reg-env, #1d4ed8); }
   .schem-swatch--shade { fill: var(--reg-shade, #e2e8f0); }
-  .schem-swatch--lod { fill: #ffb300; }
+  .schem-swatch--lod { fill: #fde047; }
   .schem-swatch--c0 { fill: var(--reg-c0, #38bdf8); }
   .schem-swatch--n64 { fill: var(--out-n64, #cbd5e1); }
   .schem-swatch--cf { fill: var(--reg-cf, #1d4ed8); }
@@ -1355,7 +1365,7 @@
 
   .schem-alpha-bar {
     fill: #060a14;
-    stroke: rgba(0, 240, 255, 0.22);
+    stroke: rgba(34, 211, 238, 0.22);
     stroke-width: 1;
   }
 
@@ -1367,12 +1377,12 @@
 
   .schem-latch-box {
     fill: #0b1526;
-    stroke: rgba(0, 240, 255, 0.36);
+    stroke: rgba(34, 211, 238, 0.36);
     stroke-width: 1;
   }
 
   .schem-latch-box--n64 {
-    stroke: rgba(255, 179, 0, 0.44);
+    stroke: rgba(253, 224, 71, 0.44);
   }
 
   .schem-latch-box--parity {
@@ -1397,7 +1407,7 @@
 
   .schem-gu-row--tfx {
     fill: #07131c;
-    stroke: rgba(0, 230, 118, 0.34);
+    stroke: rgba(16, 185, 129, 0.34);
   }
 
   .schem-gu-key {
@@ -1457,7 +1467,7 @@
   }
 
   .schem-trace--bypass {
-    stroke: rgba(255, 179, 0, 0.14);
+    stroke: rgba(253, 224, 71, 0.14);
     stroke-dasharray: 4 4;
   }
 
@@ -1469,13 +1479,13 @@
 
   .schem-bus-pill {
     fill: #071422;
-    stroke: rgba(0, 240, 255, 0.55);
+    stroke: rgba(34, 211, 238, 0.55);
     stroke-width: 1;
   }
 
   .schem-bus-pill--hle {
     fill: #071914;
-    stroke: rgba(0, 230, 118, 0.58);
+    stroke: rgba(16, 185, 129, 0.58);
   }
 
   .schem-bus-text {
@@ -1566,13 +1576,21 @@
     font-family: var(--font-mono);
     font-size: 0.74rem;
     color: var(--text-main);
-    background: rgba(0, 240, 255, 0.07);
-    border: 1px solid rgba(0, 240, 255, 0.24);
+    background: rgba(34, 211, 238, 0.07);
+    border: 1px solid rgba(34, 211, 238, 0.24);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     border-radius: 6px;
     padding: 0.4rem 0.6rem;
     margin-bottom: 0.7rem;
-    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 480px) {
+    .mux-equation-badge {
+      font-size: 0.64rem;
+      padding: 0.35rem 0.45rem;
+      line-height: 1.45;
+    }
   }
 
   .mux-row-label {
@@ -1706,7 +1724,7 @@
     --slider-track-radius: 999px;
     --slider-thumb-radius: 50%;
     --slider-track-color: #1e293b;
-    --slider-fill-color: #00f0ff;
+    --slider-fill-color: #22d3ee;
     --slider-thumb-color: #f8fafc;
     --slider-direction: to right;
 
@@ -1827,7 +1845,7 @@
     border: 1px solid rgba(148, 163, 184, 0.26);
     box-shadow:
       inset 0 2px 12px rgba(0, 0, 0, 0.86),
-      inset 0 0 0 1px rgba(0, 240, 255, 0.08),
+      inset 0 0 0 1px rgba(34, 211, 238, 0.08),
       0 1px 0 rgba(255, 255, 255, 0.06);
     overflow: hidden;
     cursor: crosshair;
@@ -1930,8 +1948,8 @@
     font-size: 0.76rem;
   }
 
-  .lab-parity-banner[data-state="exact"] { border-color: rgba(0, 230, 118, 0.45); color: var(--accent-green); }
-  .lab-parity-banner[data-state="approx"] { border-color: rgba(255, 179, 0, 0.5); color: var(--accent-gold); }
+  .lab-parity-banner[data-state="exact"] { border-color: rgba(16, 185, 129, 0.45); color: var(--accent-green); }
+  .lab-parity-banner[data-state="approx"] { border-color: rgba(253, 224, 71, 0.5); color: var(--accent-gold); }
   .lab-parity-banner[data-state="divergent"] { border-color: rgba(255, 42, 109, 0.55); color: #ff6b98; }
 
   .lab-diagnostic-msg {
@@ -1949,7 +1967,17 @@
   .lab-telemetry-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.72rem; }
   .lab-telemetry-table caption { text-align: left; color: var(--text-muted); font-size: 0.7rem; margin-bottom: 0.35rem; }
   .lab-telemetry-table th, .lab-telemetry-table td { border: 1px solid var(--border-color); padding: 0.38rem 0.55rem; text-align: left; }
-  .lab-telemetry-table th { color: var(--accent-cyan); background: rgba(0, 240, 255, 0.06); }
+  .lab-telemetry-table th { color: var(--accent-cyan); background: rgba(34, 211, 238, 0.06); }
+
+  @media (max-width: 768px) {
+    .nav-item.nav-pill a,
+    .lab-preset-btn,
+    .lab-select,
+    .lab-color-input,
+    .lab-checkbox-label {
+      min-block-size: 44px;
+    }
+  }
 
   @media (pointer: coarse) {
     :where(.nav-item a, .cmd-palette-trigger, #mobile-toggle, .exec-context-link, .exhibit-nav a, .history-link-card, .lab-preset-btn, .copy-button) {
