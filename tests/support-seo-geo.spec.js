@@ -13,7 +13,7 @@ test.describe('/support/ SEO, Zero-JS GEO FAQ & Responsive Viewport Verification
 
     await page.goto('/support/', { waitUntil: 'networkidle' });
 
-    await expect(page).toHaveTitle('Irving Computer & Laptop Repair | From $49 · Fast Booking');
+    await expect(page).toHaveTitle('Irving IT Support & Laptop Repair, TX | Flat-Rate From $49');
     await expect(page.locator('main h1')).toHaveText(
       'Fast On-Site IT Support, Laptop & Computer Repair in Irving, TX.'
     );

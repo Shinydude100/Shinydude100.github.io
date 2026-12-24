@@ -16,9 +16,9 @@ describe('Support SEO, Intent Alignment, Zero-JS GEO FAQ & Agentic Discovery Par
   });
 
   it('enforces concise SERP title (<= 60 chars), synced OG/Twitter tags, single canonical URL, and sitemap parity', () => {
-    const expectedTitle = 'Irving Computer & Laptop Repair | From $49 · Fast Booking';
+    const expectedTitle = 'Irving IT Support & Laptop Repair, TX | Flat-Rate From $49';
     const expectedDesc =
-      'Fast computer & laptop repair in Irving & Las Colinas, TX. Flat pricing from $49, evening & weekend appointments & online booking. Se habla Español.';
+      'On-site & remote IT & tech support, laptop & computer repair in Irving, TX. Flat-rate labor from $49, evening & weekend hours. Book online · Se habla Español.';
     const expectedCanonical = 'https://daca.me/support/';
     const expectedImage = 'https://daca.me/assets/og-support-en.png?v=2';
 
