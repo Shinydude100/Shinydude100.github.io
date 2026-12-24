@@ -18,6 +18,8 @@ test.describe('/privacy/ and /privacy/es/ i18n, Switcher, CSP & Responsive Verif
       { width: 1440, height: 900 }
     ];
 
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+
     const enRes = await page.goto('/privacy/', { waitUntil: 'networkidle' });
     expect(enRes.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -32,11 +34,6 @@ test.describe('/privacy/ and /privacy/es/ i18n, Switcher, CSP & Responsive Verif
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.locator('main h1')).toHaveText('Política de Privacidad');
 
-    // Allow cross-document @view-transition animations to settle before clicking again
-    await page.evaluate(() =>
-      Promise.allSettled(document.getAnimations({ subtree: true }).map((a) => a.finished))
-    );
-
     // Switch ES -> EN via header language switcher
     await Promise.all([
       page.waitForURL('**/privacy/'),
@@ -44,6 +41,7 @@ test.describe('/privacy/ and /privacy/es/ i18n, Switcher, CSP & Responsive Verif
     ]);
     await page.waitForLoadState('networkidle');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('main h1')).toHaveText('Privacy Policy');
 
     // Verify /privacy/es/ overflow across all viewports and internal link resolution cleanly
     const esRes = await page.goto('/privacy/es/', { waitUntil: 'networkidle' });
