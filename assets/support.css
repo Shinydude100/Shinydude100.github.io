@@ -837,6 +837,9 @@
   }
 
   .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-block-size: 36px;
     padding: 6px 10px;
     background: transparent;
@@ -845,12 +848,27 @@
     font-family: var(--font-mono);
     font-size: 0.74rem;
     font-weight: 700;
+    text-decoration: none;
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .lang-btn:hover { color: var(--text); }
-  .lang-btn[aria-pressed="true"] { background: var(--cta); color: var(--bg); }
+  .lang-btn[aria-pressed="true"],
+  .lang-btn[aria-current="page"] { background: var(--cta); color: var(--bg); }
+
+  @media (pointer: coarse) {
+    .lang-btn {
+      min-block-size: 44px;
+      min-inline-size: 44px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .lang-toggle {
+      border: 1px solid CanvasText;
+    }
+  }
 
   @media (max-width: 1080px) {
     .nav-links-bar { display: none; }

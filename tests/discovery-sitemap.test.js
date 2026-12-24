@@ -18,7 +18,8 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
       'https://daca.me/support/',
       'https://daca.me/support/es/',
       'https://daca.me/DaedalusX64/',
-      'https://daca.me/privacy/'
+      'https://daca.me/privacy/',
+      'https://daca.me/privacy/es/'
     ]);
 
     // Never expose internal /admin/ CRM or non-HTML discovery artifacts in the XML sitemap
@@ -73,7 +74,9 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     const publicRoutes = [
       { file: 'index.html', canonical: 'https://daca.me/' },
       { file: 'support/index.html', canonical: 'https://daca.me/support/' },
-      { file: 'DaedalusX64/index.html', canonical: 'https://daca.me/DaedalusX64/' }
+      { file: 'DaedalusX64/index.html', canonical: 'https://daca.me/DaedalusX64/' },
+      { file: 'privacy/index.html', canonical: 'https://daca.me/privacy/' },
+      { file: 'privacy/es/index.html', canonical: 'https://daca.me/privacy/es/' }
     ];
 
     for (const { file, canonical } of publicRoutes) {
@@ -222,6 +225,58 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     expect(techArticle.author.jobTitle).toBe(
       'DaedalusX64 Core Contributor (Shinydude100) · Systems & Security Architect'
     );
+  });
+
+  it('keeps /privacy/ and /privacy/es/ aligned with reciprocal hreflang, language switchers, strict CSP, and /support/es/ links', () => {
+    const enHtml = fs.readFileSync(path.join(rootDir, 'privacy/index.html'), 'utf8');
+    const esHtml = fs.readFileSync(path.join(rootDir, 'privacy/es/index.html'), 'utf8');
+    const supportEsHtml = fs.readFileSync(path.join(rootDir, 'support/es/index.html'), 'utf8');
+
+    const enDoc = new DOMParser().parseFromString(enHtml, 'text/html');
+    const esDoc = new DOMParser().parseFromString(esHtml, 'text/html');
+    const supportEsDoc = new DOMParser().parseFromString(supportEsHtml, 'text/html');
+
+    expect(enDoc.documentElement.getAttribute('lang')).toBe('en');
+    expect(esDoc.documentElement.getAttribute('lang')).toBe('es');
+
+    for (const doc of [enDoc, esDoc]) {
+      const hreflangs = Array.from(doc.head.querySelectorAll('link[rel="alternate"][hreflang]')).map(
+        (el) => [el.getAttribute('hreflang'), el.getAttribute('href')]
+      );
+      expect(hreflangs).toEqual([
+        ['en', 'https://daca.me/privacy/'],
+        ['es', 'https://daca.me/privacy/es/'],
+        ['x-default', 'https://daca.me/privacy/']
+      ]);
+
+      const csp = doc.head
+        .querySelector('meta[http-equiv="Content-Security-Policy"]')
+        .getAttribute('content');
+      expect(csp).toContain("script-src 'self' https://static.cloudflareinsights.com;");
+      expect(csp).toContain("style-src 'self';");
+      expect(csp).not.toContain('unsafe-inline');
+    }
+
+    // Active language switcher markers & reciprocal links
+    expect(enDoc.querySelector('.lang-toggle a[href="/privacy/"]').getAttribute('aria-current')).toBe('page');
+    expect(enDoc.querySelector('.lang-toggle a[href="/privacy/es/"]').getAttribute('hreflang')).toBe('es');
+    expect(esDoc.querySelector('.lang-toggle a[href="/privacy/es/"]').getAttribute('aria-current')).toBe('page');
+    expect(esDoc.querySelector('.lang-toggle a[href="/privacy/"]').getAttribute('hreflang')).toBe('en');
+
+    // Spanish privacy page preserves key legal/contact details
+    expect(esHtml).toContain('Irving Computer &amp; Tech Support');
+    expect(esHtml).toContain('tel:9724457413');
+    expect(esHtml).toContain('mailto:hugo.luna.sec@gmail.com');
+    expect(esHtml).toContain('Cloudflare Web Analytics');
+
+    // /support/es/ privacy links point to /privacy/es/
+    const supportEsPrivacyLinks = Array.from(
+      supportEsDoc.querySelectorAll('a[href*="daca.me/privacy"]')
+    ).map((el) => el.getAttribute('href'));
+    expect(supportEsPrivacyLinks.length).toBe(2);
+    for (const href of supportEsPrivacyLinks) {
+      expect(href).toBe('https://daca.me/privacy/es/');
+    }
   });
 
   it('keeps package.json free of flattened transitive runtime dependencies', () => {
