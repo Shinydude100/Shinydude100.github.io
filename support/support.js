@@ -515,6 +515,15 @@
         el.setAttribute('placeholder', I18N[currentLang][key]);
       }
     });
+    const privacyPath = currentLang === 'es' ? '/privacy/es/' : '/privacy/';
+    document.querySelectorAll('a[href*="/privacy/"]').forEach((link) => {
+      try {
+        const url = new URL(link.getAttribute('href'), window.location.href);
+        if (url.origin === window.location.origin && url.pathname.startsWith('/privacy/')) {
+          link.setAttribute('href', url.origin + privacyPath + url.hash);
+        }
+      } catch {}
+    });
     if (persist) {
       try {
         localStorage.setItem('daca_support_lang', currentLang);
