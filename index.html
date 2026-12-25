@@ -165,7 +165,7 @@
                     <li class="nav-sep" aria-hidden="true"></li>
                     <li class="nav-item nav-pill nav-pill--support"><a href="/support/">Irving IT Support</a></li>
                     <li class="nav-item nav-pill nav-pill--cta"><a href="#contact">Contact</a></li>
-                    <li class="nav-cmd-item"><button type="button" class="cmd-palette-trigger" data-open-command-palette aria-label="Open Command Palette (Ctrl+K)" title="Open Command Palette (Ctrl+K)"><kbd>⌘K</kbd></button></li>
+                    <li class="nav-cmd-item"><button type="button" class="cmd-palette-trigger" data-open-command-palette aria-label="Open Command Palette (Cmd+K or Ctrl+K)" title="Open Command Palette (Cmd+K or Ctrl+K)"><span class="cmd-trigger-glyph" aria-hidden="true">&gt;_</span><span class="cmd-trigger-text">CMD</span><kbd>⌘K</kbd></button></li>
                 </ul>
             </nav>
         </div>
@@ -228,6 +228,13 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 <div class="kpi-val">Direct</div>
 <div class="kpi-label">Engineer-Led</div>
 <div class="kpi-sub">Practical remote &amp; DFW triage</div>
+</div>
+</div>
+<div class="arch-spec-bar sys-reveal" role="region" aria-label="Edge Architecture Summary and Quick Commands">
+<span class="arch-spec-text">ARCH // ZERO-FRAMEWORK HTML·CSS·JS · CSP 'SELF' · CF PAGES + WORKERS + D1 · STATELESS /mcp</span>
+<div class="arch-spec-actions">
+<button type="button" id="arch-drawer-open" class="arch-spec-btn" command="show-modal" commandfor="arch-spec-drawer" aria-haspopup="dialog" aria-label="View Edge Spec — sanitized architecture specification" title="View Edge Spec — sanitized architecture specification">View Edge Spec</button>
+<button type="button" class="arch-spec-btn arch-spec-btn--cmd" data-open-command-palette aria-label="Command Palette (Cmd+K or Ctrl+K)" title="Command Palette (Cmd+K or Ctrl+K)">Command <kbd aria-hidden="true">⌘K</kbd></button>
 </div>
 </div>
 </div>
@@ -376,56 +383,41 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 <article class="interactive-card is-inspectable bento-flagship-card" data-node-id="node-01">
 <div class="widget-topbar" aria-hidden="true">
 <div class="topbar-id">
-<span class="status-led"></span>
 <span class="topbar-node">NODE-01 // FLEET_OPS</span>
 </div>
-<div class="topbar-status">FLAGSHIP // 24/7_ACTIVE</div>
+<div class="topbar-status">24/7_ACTIVE</div>
 </div>
 
 <div class="card-body">
 <span class="card-index">01 // 24/7 HARDWARE LIFECYCLE &amp; UPTIME</span>
 <h3 class="card-heading"><span>Budget-Smart Reliability</span>24/7 Commercial Display &amp; Endpoint Fleet Operations</h3>
-<div class="bento-split-layout">
-<div>
 <p class="card-text">I manage hardware lifecycle, OS migrations, and continuous 24/7 playback across large commercial display and kiosk fleets without wasteful rip-and-replace spend.</p>
-<div class="card-spec-pills" aria-label="Fleet Lifecycle Technologies">
-<span class="spec-pill">24/7 COMMERCIAL DISPLAYS</span>
-<span class="spec-pill">LINUX LTS RESCUE</span>
-<span class="spec-pill">OFFLINE ISOLATION</span>
-<span class="spec-pill">FLEET LIFECYCLE</span>
-</div>
-</div>
-<ul class="bento-proof-list" aria-label="Verified Fleet Safeguards">
-<li><strong>Always-On Screens:</strong> Simple, standardized playback that runs around the clock</li>
-<li><strong>Old Hardware Revived:</strong> Unsupported mini PCs moved to a current, supported Linux LTS release instead of being replaced</li>
-<li><strong>Safety &amp; Lockdown:</strong> Offline machines kept off the internet, and swollen batteries retired before they become a hazard</li>
-</ul>
-</div>
 
-<div class="metric-grid" aria-hidden="true">
-<div class="metric">
-<span class="metric-label">AVAILABILITY (DEMO)</span>
-<span class="metric-value node-uptime">24/7</span>
-</div>
-<div class="metric">
-<span class="metric-label">EDGE RTT</span>
-<span class="metric-value telemetry-latency">12<small>ms</small></span>
-</div>
-<div class="metric">
-<span class="metric-label">DEMO LOAD</span>
-<span class="metric-value node-load">0.34</span>
-</div>
-</div>
+<table class="swiss-kv-table" aria-label="Fleet Lifecycle Specifications">
+<tbody>
+<tr>
+<th scope="row">Schedule</th>
+<td>24/7 · 365d continuous commercial display loop</td>
+</tr>
+<tr>
+<th scope="row">EOL Migration</th>
+<td>Unsupported mini PCs moved to supported Linux LTS</td>
+</tr>
+<tr>
+<th scope="row">Isolation</th>
+<td>Air-gapped single-purpose nodes &amp; locked touchscreens</td>
+</tr>
+<tr>
+<th scope="row">Safety</th>
+<td>Proactive swollen-battery retirement &amp; hardware swap</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="card-footer">
-<div class="footer-nodes" aria-hidden="true">
-<span class="node-dot ok"></span><span class="node-dot ok"></span>
-<span class="node-dot ok"></span><span class="node-dot ok"></span>
-<span class="node-dot ok"></span><span class="node-dot ok"></span>
-<span class="node-cluster">DEMO FLEET // 24/7 ACTIVE</span>
-</div>
+<span class="node-cluster">SPEC // FLEET LIFECYCLE</span>
 <div class="card-footer-actions">
-<span class="sys-badge"><span class="badge-dot" aria-hidden="true"></span>24/7 Fleet Lifecycle</span>
+<span class="sys-badge">24/7 Fleet Lifecycle</span>
 <button type="button" class="node-inspect-btn" command="show-modal" commandfor="node-inspector-dialog" data-inspect-node="node-01" aria-haspopup="dialog">Inspect <span class="visually-hidden">NODE-01 Fleet Operations Telemetry</span></button>
 </div>
 </div>
@@ -436,7 +428,6 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 <article class="interactive-card is-inspectable bento-cyan-card" data-node-id="node-03">
 <div class="widget-topbar" aria-hidden="true">
 <div class="topbar-id">
-<span class="status-led cyan"></span>
 <span class="topbar-node">NODE-03 // ZERO_TRUST</span>
 </div>
 <div class="topbar-status">POLICY_ENFORCED</div>
@@ -446,42 +437,32 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 <span class="card-index">02 // PROACTIVE CYBERSECURITY</span>
 <h3 class="card-heading"><span>Defensive Systems</span>Endpoint Protection &amp; Web Platform Hardening</h3>
 <p class="card-text">I lock down kiosks, workstations, and web platforms so an unsupported OS, rogue script, or misconfigured setting never turns into a costly outage or breach.</p>
-<ul class="card-tech-list" aria-label="Security Controls">
-<li>Machines kept offline, locked-down public touchscreens, and guest and smart-device Wi-Fi kept separate from your business network</li>
-<li>Websites built so injected or third-party scripts can't run in your visitors' browsers</li>
-</ul>
 
-<div class="card-spec-pills" aria-label="Security Governance Controls">
-<span class="spec-pill">AIR-GAPPED NODES</span>
-<span class="spec-pill">KIOSK LOCKDOWN</span>
-<span class="spec-pill">DISM / SFC RECOVERY</span>
-<span class="spec-pill">STRICT CSP / HSTS</span>
-</div>
-
-<div class="metric-grid" aria-hidden="true">
-<div class="metric">
-<span class="metric-label">DOM XSS SINKS</span>
-<span class="metric-value metric-ok">0</span>
-</div>
-<div class="metric">
-<span class="metric-label">PAGESPEED</span>
-<span class="metric-value metric-cyan">100</span>
-</div>
-<div class="metric">
-<span class="metric-label">FRAME POLICY</span>
-<span class="metric-value">DENY</span>
-</div>
-</div>
+<table class="swiss-kv-table" aria-label="Security Control Specifications">
+<tbody>
+<tr>
+<th scope="row">DOM XSS Sinks</th>
+<td class="kv-val-ok">0 (textContent / DOM APIs only)</td>
+</tr>
+<tr>
+<th scope="row">CSP Script</th>
+<td><code>script-src 'self'; style-src 'self'</code></td>
+</tr>
+<tr>
+<th scope="row">Frame Policy</th>
+<td><code>DENY</code> · <code>frame-ancestors 'none'</code></td>
+</tr>
+<tr>
+<th scope="row">Network Seg.</th>
+<td>Guest/IoT Wi-Fi isolated · Offline nodes</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="card-footer">
-<div class="footer-nodes" aria-hidden="true">
-<span class="node-dot ok"></span><span class="node-dot ok"></span>
-<span class="node-dot ok"></span><span class="node-dot ok"></span>
-<span class="node-dot ok"></span><span class="node-dot ok"></span>
-<span class="node-cluster">POLICY_LOCKED</span>
-</div>
+<span class="node-cluster">SPEC // ZERO TRUST</span>
 <div class="card-footer-actions">
-<span class="sys-badge"><span class="badge-dot" aria-hidden="true"></span>Zero Trust</span>
+<span class="sys-badge">Zero Trust</span>
 <button type="button" class="node-inspect-btn" command="show-modal" commandfor="node-inspector-dialog" data-inspect-node="node-03" aria-haspopup="dialog">Inspect <span class="visually-hidden">NODE-03 Zero Trust Telemetry</span></button>
 </div>
 </div>
@@ -492,7 +473,6 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 <article class="interactive-card is-inspectable bento-showcase-card" data-node-id="node-02">
 <div class="widget-topbar" aria-hidden="true">
 <div class="topbar-id">
-<span class="status-led green"></span>
 <span class="topbar-node">NODE-02 // MIPS_VFPU</span>
 </div>
 <div class="topbar-status">NATIVE_GU // HARDWARE_PATH</div>
@@ -505,50 +485,75 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 <h3 class="card-heading"><span>Bare-Metal Problem Solving</span>DaedalusX64 Nintendo 64 Emulator</h3>
 <p class="card-hook">Contributed Nintendo 64 graphics emulation passes for the Sony PSP starting at age 16—proof of deep, bare-metal problem solving when off-the-shelf tools fall short.</p>
 <p class="card-text">Mapped Nintendo 64 two-cycle color combiners directly into native Sony PSP GU hardware passes inside just 2.0MB of video memory.</p>
-<div class="card-spec-pills" aria-label="DaedalusX64 Architecture Technologies">
-<span class="spec-pill">MIPS R4300i → VFPU</span>
-<span class="spec-pill">N64 RDP COMBINER</span>
-<span class="spec-pill">2.0MB EDRAM</span>
-<span class="spec-pill">LOW-LEVEL C++</span>
-</div>
-<div class="metric-grid" aria-hidden="true">
-<div class="metric">
-<span class="metric-label">BLEND PATH</span>
-<span class="metric-value metric-ok">1-PASS</span>
-</div>
-<div class="metric">
-<span class="metric-label">VFPU SIMD</span>
-<span class="metric-value">128<small>-bit</small></span>
-</div>
-<div class="metric">
-<span class="metric-label">EDRAM GU</span>
-<span class="metric-value metric-cyan">2.0<small>MB</small></span>
-</div>
-</div>
+<table class="swiss-kv-table swiss-kv-table--compact" aria-label="DaedalusX64 Hardware Constraints">
+<tbody>
+<tr>
+<th scope="row">Blend Path</th>
+<td class="kv-val-ok">1-Pass PSP GU</td>
+<th scope="row">VFPU SIMD</th>
+<td>128-bit Vector</td>
+</tr>
+<tr>
+<th scope="row">eDRAM Budget</th>
+<td class="kv-val-cyan">2.0 MB</td>
+<th scope="row">CPU Arch</th>
+<td>MIPS32r2 · C++</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="daedalus-callout daedalus-callout--showcase">
-    <div class="daedalus-callout-title">🎮 INTERACTIVE LAB // N64 COLOR COMBINER PLAYGROUND</div>
+    <div class="daedalus-callout-title">INTERACTIVE LAB // N64 COLOR COMBINER PLAYGROUND</div>
     <p class="daedalus-callout-desc">Explore how console graphics hardware works under the hood—test live 2-cycle combiner math and inspect C++ <code>BlendModes</code> code generation side by side.</p>
     <a href="/DaedalusX64/" class="daedalus-callout-btn" aria-label="Launch DaedalusX64 Interactive Telemetry Lab" title="Launch DaedalusX64 Interactive Telemetry Lab">
-        ▶ Launch DaedalusX64 Lab →
+        Launch DaedalusX64 Lab →
     </a>
 </div>
 </div>
 </div>
 <div class="card-footer">
-<div class="footer-nodes" aria-hidden="true">
-<span class="node-dot ok"></span><span class="node-dot ok"></span>
-<span class="node-dot ok"></span><span class="node-dot ok"></span>
-<span class="node-dot on"></span><span class="node-dot ok"></span>
 <span class="node-cluster">ALLEGREX R4000 // PSP GU</span>
-</div>
 <div class="card-footer-actions">
-<a href="/DaedalusX64/" class="sys-badge" aria-label="Explore DaedalusX64 Microcode Exhibits"><span class="badge-dot" aria-hidden="true"></span>Explore Lab →</a>
+<a href="/DaedalusX64/" class="sys-badge" aria-label="Explore DaedalusX64 Microcode Exhibits">Explore Lab →</a>
 <button type="button" class="node-inspect-btn" command="show-modal" commandfor="node-inspector-dialog" data-inspect-node="node-02" aria-haspopup="dialog">Inspect <span class="visually-hidden">NODE-02 MIPS VFPU Telemetry</span></button>
 </div>
 </div>
 </article>
 </div>
+</div>
+
+<div tabindex="0" role="region" aria-labelledby="consulting-spec-caption" class="swiss-table-wrap reveal-element">
+<table class="swiss-spec-table swiss-spec-table--consulting">
+<caption id="consulting-spec-caption">01.B // CONSULTING SCOPE, DELIVERABLES, RESPONSE &amp; RATE SCHEDULE</caption>
+<thead>
+<tr>
+<th scope="col">Practice Area</th>
+<th scope="col">Included Technical Scope</th>
+<th scope="col">Response SLA</th>
+<th scope="col">Engagement Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">24/7 Fleet &amp; Endpoint Lifecycle</th>
+<td>Commercial 24/7 display standardization, Linux LTS EOL migrations, air-gapped &amp; touchscreen kiosk lockdown</td>
+<td class="cell-mono">≤ 1 Business Day</td>
+<td class="cell-rate">Scoped Project / Retainer</td>
+</tr>
+<tr>
+<th scope="row">Edge Web, Strict CSP &amp; MCP Systems</th>
+<td>Zero-framework static architecture, <code>script-src</code> / <code>style-src 'self'</code> hardening, Cloudflare Workers + D1, stateless <code>/mcp</code></td>
+<td class="cell-mono">≤ 1 Business Day</td>
+<td class="cell-rate">$5,000–$10,000</td>
+</tr>
+<tr>
+<th scope="row">Systems &amp; Security Leadership</th>
+<td>Principal/Lead infrastructure, endpoint reliability &amp; security architecture roles (DFW or Remote)</td>
+<td class="cell-mono">≤ 1 Business Day</td>
+<td class="cell-rate">Direct Hiring Inquiry</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </section>
@@ -574,7 +579,6 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 <article class="interactive-card is-inspectable" data-node-id="node-rx1">
 <div class="widget-topbar" aria-hidden="true">
 <div class="topbar-id">
-<span class="status-led"></span>
 <span class="topbar-node">NODE-RX1 // STUDIO_PRO</span>
 </div>
 <div class="topbar-status">PCIe_5.0_X16</div>
@@ -585,36 +589,31 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 <h3 class="card-heading"><span>Sustained Render Performance</span>Custom Creative &amp; CAD Workstations</h3>
 <p class="card-text">Custom-built desktop workstations engineered so 8K video editors, architects, and 3D teams can render all day without thermal slowdowns, loud fans, or mid-deadline crashes.</p>
 
-<div class="card-spec-pills" aria-label="Creative Workstation Specifications">
-<span class="spec-pill">PCIe 5.0 NVMe SCRATCH</span>
-<span class="spec-pill">24GB+ CUDA VRAM</span>
-<span class="spec-pill">10GbE NAS UPLINK</span>
-</div>
-
-<div class="metric-grid" aria-hidden="true">
-<div class="metric">
-<span class="metric-label">SEQ READ</span>
-<span class="metric-value">14.2<small>GB/s</small></span>
-</div>
-<div class="metric">
-<span class="metric-label">FULL LOAD ΔT</span>
-<span class="metric-value metric-ok">54<small>°C</small></span>
-</div>
-<div class="metric">
-<span class="metric-label">RENDER LOAD</span>
-<span class="metric-value node-load metric-warn">0.88</span>
-</div>
-</div>
+<table class="swiss-kv-table" aria-label="Creative Workstation Specifications">
+<tbody>
+<tr>
+<th scope="row">I/O &amp; Storage</th>
+<td>PCIe 5.0 NVMe Scratch (14.2 GB/s seq) · 10GbE</td>
+</tr>
+<tr>
+<th scope="row">Compute &amp; VRAM</th>
+<td>24GB+ CUDA VRAM · CPU-Direct PCIe 5.0 x16</td>
+</tr>
+<tr>
+<th scope="row">Thermal / Acoustic</th>
+<td class="kv-val-ok">54°C Full-Load ΔT · ≤ 21 dBA Sustained</td>
+</tr>
+<tr>
+<th scope="row">Build &amp; Burn-In Fee</th>
+<td class="cell-rate">$149 + Parts at Cost (24h Stress Test)</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="card-footer">
-<div class="footer-nodes" aria-hidden="true">
-<span class="node-dot on"></span><span class="node-dot on"></span>
-<span class="node-dot on"></span><span class="node-dot on"></span>
-<span class="node-dot on"></span><span class="node-dot ok"></span>
-<span class="node-cluster">BURN-IN VERIFIED</span>
-</div>
+<span class="node-cluster">SPEC // BURN-IN VERIFIED</span>
 <div class="card-footer-actions">
-<a href="/support/#book" class="sys-badge" aria-label="Commission a Custom Workstation Build"><span class="badge-dot" aria-hidden="true"></span>Commission Build →</a>
+<a href="/support/#book" class="sys-badge" aria-label="Commission a Custom Workstation Build">Commission Build →</a>
 <button type="button" class="node-inspect-btn" command="show-modal" commandfor="node-inspector-dialog" data-inspect-node="node-rx1" aria-haspopup="dialog">Inspect <span class="visually-hidden">NODE-RX1 Studio Pro Telemetry</span></button>
 </div>
 </div>
@@ -625,7 +624,6 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 <article class="interactive-card is-inspectable bento-cyan-card" data-node-id="node-rx2">
 <div class="widget-topbar" aria-hidden="true">
 <div class="topbar-id">
-<span class="status-led cyan"></span>
 <span class="topbar-node">NODE-RX2 // EDGE_KVM</span>
 </div>
 <div class="topbar-status">IOMMU_ISOLATED</div>
@@ -636,36 +634,31 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 <h3 class="card-heading"><span>On-Premise Data Privacy</span>Local AI &amp; Virtualization Servers</h3>
 <p class="card-text">Quiet, encrypted office servers built to run private AI models and isolated virtual machines in-house—keeping sensitive client and company data off third-party clouds.</p>
 
-<div class="card-spec-pills" aria-label="Edge Compute Specifications">
-<span class="spec-pill">DDR5 ECC MEMORY</span>
-<span class="spec-pill">PROXMOX KVM / IOMMU</span>
-<span class="spec-pill">TPM 2.0 LUKS CRYPTO</span>
-</div>
-
-<div class="metric-grid" aria-hidden="true">
-<div class="metric">
-<span class="metric-label">RAND IOPS</span>
-<span class="metric-value metric-cyan">1.42<small>M</small></span>
-</div>
-<div class="metric">
-<span class="metric-label">ACOUSTIC</span>
-<span class="metric-value metric-ok">21<small>dBA</small></span>
-</div>
-<div class="metric">
-<span class="metric-label">MEM ALLOC</span>
-<span class="metric-value node-mem">42.5<small>%</small></span>
-</div>
-</div>
+<table class="swiss-kv-table" aria-label="Local AI and Virtualization Specifications">
+<tbody>
+<tr>
+<th scope="row">I/O &amp; Storage</th>
+<td>1.42M Rand IOPS · TPM 2.0 LUKS2 ZFS Crypto</td>
+</tr>
+<tr>
+<th scope="row">Compute &amp; Memory</th>
+<td>DDR5 ECC Registered · Proxmox KVM / IOMMU</td>
+</tr>
+<tr>
+<th scope="row">Thermal / Acoustic</th>
+<td class="kv-val-ok">21 dBA Office-Quiet · Positive Pressure</td>
+</tr>
+<tr>
+<th scope="row">Build &amp; Burn-In Fee</th>
+<td class="cell-rate">$149 + Parts at Cost (24h Stress Test)</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="card-footer">
-<div class="footer-nodes" aria-hidden="true">
-<span class="node-dot ok"></span><span class="node-dot ok"></span>
-<span class="node-dot ok"></span><span class="node-dot ok"></span>
-<span class="node-dot ok"></span><span class="node-dot ok"></span>
-<span class="node-cluster">ECC_VERIFIED</span>
-</div>
+<span class="node-cluster">SPEC // ECC VERIFIED</span>
 <div class="card-footer-actions">
-<a href="/support/#book" class="sys-badge" aria-label="Configure Edge Compute Node"><span class="badge-dot" aria-hidden="true"></span>Configure Node →</a>
+<a href="/support/#book" class="sys-badge" aria-label="Configure Edge Compute Node">Configure Node →</a>
 <button type="button" class="node-inspect-btn" command="show-modal" commandfor="node-inspector-dialog" data-inspect-node="node-rx2" aria-haspopup="dialog">Inspect <span class="visually-hidden">NODE-RX2 Edge KVM Telemetry</span></button>
 </div>
 </div>
@@ -957,10 +950,9 @@ Verify how this platform runs in production right now—test live Cloudflare Edg
 <div class="hero-hud-panel" role="region" aria-label="Live Edge and MCP Command Deck">
 <div class="hud-header">
 <div class="hud-title-group">
-<span class="status-led green" aria-hidden="true"></span>
 <span>COMMAND_DECK // DACA-EDGE-01</span>
 </div>
-<span class="hud-badge">LIVE TELEMETRY</span>
+<span class="hud-badge">EDGE INSPECTOR</span>
 </div>
 
 <div class="hud-tablist" role="tablist" aria-label="Command Deck Telemetry Views">
@@ -980,7 +972,7 @@ Verify how this platform runs in production right now—test live Cloudflare Edg
 </div>
 <div class="topo-node-right">
 <span class="topo-signal-meter" aria-hidden="true"><span class="topo-signal-fill"></span></span>
-<span class="topo-node-stat telemetry-latency">12ms</span>
+<span class="topo-node-stat telemetry-latency">ANYCAST</span>
 </div>
 </div>
 <div class="topo-node" data-topo-node="1">
@@ -1112,43 +1104,39 @@ Whether managing 24/7 commercial display and kiosk fleets, building instant Clou
 </p>
 </div>
 
-<div class="competency-grid" aria-label="Core Architecture Competencies">
-<div class="comp-card">
-<h3>01 // 24/7 FLEET &amp; NETWORKS</h3>
-<p>Keep public displays, kiosks, and office networks running year-round within real budgets.</p>
-<div class="comp-tags">
-<span class="spec-pill">Linux LTS</span>
-<span class="spec-pill">802.1Q VLANs</span>
-<span class="spec-pill">Wi-Fi 6/6E</span>
-</div>
-</div>
-<div class="comp-card">
-<h3>02 // SECURITY &amp; RECOVERY</h3>
-<p>Protect devices through offline isolation, kiosk lockdown, and fast OS crash recovery.</p>
-<div class="comp-tags">
-<span class="spec-pill">Offline Isolation</span>
-<span class="spec-pill">Strict CSP</span>
-<span class="spec-pill">DISM / SFC</span>
-</div>
-</div>
-<div class="comp-card">
-<h3>03 // CUSTOM HARDWARE &amp; C++</h3>
-<p>Eliminate hardware bottlenecks through custom builds and bare-metal optimization.</p>
-<div class="comp-tags">
-<span class="spec-pill">PCIe 5.0</span>
-<span class="spec-pill">DDR5 ECC</span>
-<span class="spec-pill">MIPS / VFPU C++</span>
-</div>
-</div>
-<div class="comp-card">
-<h3>04 // CLOUDFLARE EDGE &amp; AI</h3>
-<p>Deliver instant 100-PageSpeed websites and AI-ready business automation.</p>
-<div class="comp-tags">
-<span class="spec-pill">Cloudflare Pages</span>
-<span class="spec-pill">Workers &amp; D1</span>
-<span class="spec-pill">MCP / WebMCP</span>
-</div>
-</div>
+<div tabindex="0" role="region" aria-labelledby="competency-spec-caption" class="swiss-table-wrap u-mt-1">
+<table class="swiss-spec-table swiss-spec-table--competency">
+<caption id="competency-spec-caption">06.A // CORE ARCHITECTURE COMPETENCY MATRIX</caption>
+<thead>
+<tr>
+<th scope="col">Domain</th>
+<th scope="col">Production Stack</th>
+<th scope="col">Operational Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">01 // 24/7 Fleet &amp; Networks</th>
+<td class="cell-mono">Linux LTS · 802.1Q VLANs · Wi-Fi 6/6E</td>
+<td>Year-round display, kiosk &amp; office uptime within real budgets</td>
+</tr>
+<tr>
+<th scope="row">02 // Security &amp; Recovery</th>
+<td class="cell-mono">Offline Isolation · Strict CSP · DISM / SFC</td>
+<td>Air-gapped endpoints, locked kiosks &amp; fast OS crash recovery</td>
+</tr>
+<tr>
+<th scope="row">03 // Custom Hardware &amp; C++</th>
+<td class="cell-mono">PCIe 5.0 · DDR5 ECC · MIPS / VFPU C++</td>
+<td>Sustained 24h burn-in reliability &amp; bare-metal optimization</td>
+</tr>
+<tr>
+<th scope="row">04 // Cloudflare Edge &amp; AI</th>
+<td class="cell-mono">Cloudflare Pages · Workers &amp; D1 · MCP / WebMCP</td>
+<td>100 PageSpeed static delivery &amp; agent-ready automation</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 
@@ -1191,6 +1179,11 @@ Whether managing 24/7 commercial display and kiosk fleets, building instant Clou
 <span class="dispatch-channel-tag">CHANNEL 01 // CONSULTING, INFRASTRUCTURE &amp; HIRING</span>
 <h3 id="contact-form-heading" class="dispatch-heading">Systems &amp; Security Engineering</h3>
 <p class="card-text">Reach out directly to discuss network reliability projects, custom workstation deployments, Cloudflare Edge &amp; MCP consulting, or senior infrastructure leadership roles.</p>
+<dl class="intake-spec-strip" aria-label="Inquiry Intake and Response Expectations">
+<div><dt>Reviewer</dt><dd>Hugo Luna (Direct)</dd></div>
+<div><dt>Response</dt><dd>≤ 1 Business Day</dd></div>
+<div><dt>Endpoint</dt><dd><code>POST /api/contact</code> (D1 + Mailto)</dd></div>
+</dl>
 <p class="form-req-legend">Fields marked <span class="req-star" aria-hidden="true">*</span> are required.</p>
 
 <form id="contact-form" novalidate
@@ -1294,28 +1287,62 @@ Whether managing 24/7 commercial display and kiosk fleets, building instant Clou
 <span class="dispatch-channel-tag">CHANNEL 02 // IRVING COMPUTER &amp; TECH SUPPORT</span>
 <h3 class="dispatch-heading">On-Site &amp; Remote Tech Support</h3>
 <p class="card-text">Need fast laptop or desktop repair, BSOD crash recovery, NVMe SSD speed upgrades, Wi-Fi 6/6E mesh setup, or a custom PC build in Irving &amp; DFW? Check live appointment slots online or call/text directly. Se habla Español.</p>
-<div class="card-spec-pills">
-<span class="spec-pill">📞 (972) 445-7413</span>
-<span class="spec-pill">UPFRONT FLAT PRICING</span>
-<span class="spec-pill">5.0 ★ GOOGLE RATING</span>
+<div tabindex="0" role="region" aria-labelledby="dfw-rates-caption" class="swiss-table-wrap">
+<table class="swiss-spec-table swiss-spec-table--rates">
+<caption id="dfw-rates-caption">07.B // DFW FLAT-RATE SERVICE &amp; SCOPE SCHEDULE</caption>
+<thead>
+<tr>
+<th scope="col">Service</th>
+<th scope="col">Scope &amp; Boundary</th>
+<th scope="col">Flat Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Remote IT Triage</th>
+<td>Diagnostics, malware cleanup &amp; OS tuning (EN / ES)</td>
+<td class="cell-rate">$49</td>
+</tr>
+<tr>
+<th scope="row">Laptop / Desktop &amp; BSOD Repair</th>
+<td>Screens, batteries, thermal service &amp; crash recovery</td>
+<td class="cell-rate">$69–$99</td>
+</tr>
+<tr>
+<th scope="row">NVMe SSD / RAM Upgrade</th>
+<td>Healthy-drive OS cloning &amp; hardware install</td>
+<td class="cell-rate">From $99 + parts</td>
+</tr>
+<tr>
+<th scope="row">Wi-Fi 6/6E &amp; VLAN Setup</th>
+<td>Mesh coverage, guest/IoT isolation &amp; router hardening</td>
+<td class="cell-rate">$129 flat</td>
+</tr>
+<tr>
+<th scope="row">Custom Workstation Build</th>
+<td>Assembly, cabling &amp; 24h Prime95 + MemTest86 burn-in</td>
+<td class="cell-rate">$149</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 <dl class="support-dispatch-ledger" aria-label="DFW Service Coverage and Standards">
 <div class="ledger-item">
-<dt>DFW Coverage &amp; Hours</dt>
-<dd>Irving, Las Colinas &amp; Valley Ranch ($0 travel) + Extended DFW · Mon–Fri evenings (by appointment), Sat–Sun 10a–6p CT</dd>
+<dt>DFW Coverage</dt>
+<dd>Irving, Las Colinas &amp; Valley Ranch ($0 travel) + Extended DFW</dd>
 </div>
 <div class="ledger-item">
-<dt>Hardware &amp; Workstation Builds</dt>
-<dd>24-hour Prime95 + MemTest86 burn-in, clean cable routing &amp; healthy-drive SSD upgrades</dd>
+<dt>Service Hours</dt>
+<dd>Mon–Fri 6:30p–8:00p (by appt) · Sat–Sun 10a–6p CT</dd>
 </div>
 <div class="ledger-item">
-<dt>Crash &amp; Network Triage</dt>
-<dd>Laptop screens/batteries, BSOD repair, Wi-Fi 6/6E mesh (no physical/forensic data recovery)</dd>
+<dt>Service Boundary</dt>
+<dd>No physical/forensic failed-drive recovery; healthy-drive cloning only</dd>
 </div>
 <div class="ledger-item">
-<dt>Independent Local Provider</dt>
-<dd>Work directly with Hugo in English or Español — not affiliated with Irving ISD student helpdesks</dd>
+<dt>Disambiguation</dt>
+<dd>Independent local provider (EN / ES) — not affiliated with Irving ISD</dd>
 </div>
 </dl>
 </div>
@@ -1334,12 +1361,68 @@ Whether managing 24/7 commercial display and kiosk fleets, building instant Clou
 <div class="container">
 <div class="footer-inner">
 <p>&copy; <span id="year">2026</span> DFW_CORE_INFRA // WORKSPACE_ONLINE [<span data-telemetry="ray">CF-RAY</span>] [<span data-telemetry="colo">DFW</span>]</p>
-<p class="footer-loc">NODE_LOC // <span data-telemetry="region">DALLAS_FORT_WORTH_METRO</span> // <span data-telemetry="protocol">HTTP/3</span> // <span data-telemetry="tls">TLSv1.3</span> // <span class="telemetry-latency">--ms</span></p>
+<p class="footer-loc">NODE_LOC // <span data-telemetry="region">DALLAS_FORT_WORTH_METRO</span> // <span data-telemetry="protocol">HTTP/3</span> // <span data-telemetry="tls">TLSv1.3</span> // CSP_SELF</p>
 <p class="footer-meta"><a href="https://daca.me/privacy/">Privacy Policy</a></p>
 </div>
 </div>
 </footer>
 </div>
+
+<dialog id="arch-spec-drawer" class="arch-drawer" closedby="any" aria-labelledby="arch-drawer-title">
+<div class="inspector-head">
+<div>
+<div class="inspector-head-meta">
+<span class="inspector-node-code">EDGE ARCHITECTURE // SANITIZED SPECIFICATION</span>
+</div>
+<h2 id="arch-drawer-title" class="inspector-title">daca.me Runtime &amp; Security Stack</h2>
+</div>
+<button type="button" id="arch-drawer-close" class="inspector-close-btn" command="close" commandfor="arch-spec-drawer" autofocus><span aria-hidden="true">ESC //</span> Close <span class="visually-hidden">Edge Architecture Drawer</span></button>
+</div>
+
+<div class="arch-drawer-body">
+<p class="inspector-summary">Public runtime architecture for this site. Zero runtime npm dependencies, zero third-party trackers, and strict origin-locked browser execution.</p>
+
+<table class="swiss-kv-table" aria-label="Sanitized Edge Stack Specification">
+<tbody>
+<tr>
+<th scope="row">Build &amp; Runtime</th>
+<td>Zero-framework static HTML/CSS/JS (0 runtime npm packages; self-hosted WOFF2 variable fonts)</td>
+</tr>
+<tr>
+<th scope="row">Browser Sandbox</th>
+<td>Strict CSP (<code>script-src 'self'</code>; <code>style-src 'self'</code>; <code>object-src 'none'</code>; <code>frame-ancestors 'none'</code>); 0 <code>innerHTML</code> sinks</td>
+</tr>
+<tr>
+<th scope="row">Edge Compute &amp; Intake</th>
+<td>Cloudflare Pages static origin + Cloudflare Worker (<code>POST /api/contact</code>) + parameterized D1 SQLite storage</td>
+</tr>
+<tr>
+<th scope="row">Agentic Transport</th>
+<td>Stateless Streamable HTTP JSON-RPC 2.0 (<code>/mcp</code>, MCP <code>2025-03-26</code>), WebMCP <code>&lt;form toolname="contactForm"&gt;</code>, <code>/.well-known/mcp.json</code>, <code>/llms.txt</code></td>
+</tr>
+</tbody>
+</table>
+
+<div class="arch-snippet-block">
+<span class="arch-snippet-label">SANITIZED PUBLIC EDGE HEADERS &amp; ROUTE SURFACE</span>
+<div class="code-copy-box">
+<pre><code id="arch-sanitized-snippet">Origin:        Cloudflare Pages (Static HTML / CSS / JS)
+CSP:           script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'
+Transport:     HSTS preload · X-Content-Type-Options: nosniff · COOP: same-origin
+Contact API:   POST /api/contact (Cloudflare Worker + parameterized D1)
+MCP Endpoint:  POST /mcp (Stateless Streamable HTTP JSON-RPC 2.0)
+Discovery:     /.well-known/mcp.json · /llms.txt · /schema.jsonld</code></pre>
+<span class="copy-wrap">
+<button type="button" class="copy-button" command="--copy" commandfor="arch-sanitized-snippet" aria-label="Copy sanitized edge specification">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy
+</button>
+<span class="copy-tip" role="status"></span>
+</span>
+</div>
+<p class="arch-sanitized-note">Strictly sanitized public surface: database IDs, Access policy identifiers, secrets, and internal Worker bindings are intentionally omitted.</p>
+</div>
+</div>
+</dialog>
 
 <dialog id="node-inspector-dialog" class="node-inspector" closedby="any" aria-labelledby="node-inspector-title">
 <div class="inspector-head">

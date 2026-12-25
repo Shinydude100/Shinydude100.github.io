@@ -3,7 +3,8 @@ const path = require('path');
 const {
     initParallaxArchitecture,
     initDynamicTelemetry,
-    initCaseStudyAccordion
+    initCaseStudyAccordion,
+    initArchSpecDrawer
 } = require('../script.js');
 
 describe('UI Interactions', () => {
@@ -282,6 +283,74 @@ describe('UI Interactions', () => {
             expect(fs.existsSync(path.join(__dirname, '..', 'llms.txt'))).toBe(true);
             const supportHtml = fs.readFileSync(path.join(__dirname, '..', 'support/index.html'), 'utf8');
             expect(supportHtml).toContain('toolname="book_support_appointment"');
+        });
+    });
+
+    describe('Swiss Engineering-First Home Redesign invariants', () => {
+        it('omits hardcoded fake latency tickers, renders sanitized #arch-spec-drawer without UUIDs, and uses semantic spec tables', () => {
+            const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+            const parsed = new DOMParser().parseFromString(html, 'text/html');
+
+            expect(html).not.toContain('12ms');
+            expect(html).not.toContain('--ms');
+            expect(parsed.querySelector('.arch-spec-bar')).not.toBeNull();
+
+            const drawer = parsed.getElementById('arch-spec-drawer');
+            expect(drawer).not.toBeNull();
+            expect(drawer.getAttribute('closedby')).toBe('any');
+            expect(drawer.textContent).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+
+            const specTables = Array.from(parsed.querySelectorAll('.swiss-spec-table'));
+            expect(specTables).toHaveLength(3);
+            specTables.forEach((table) => {
+                expect(table.querySelector('caption')).not.toBeNull();
+                expect(table.querySelectorAll('thead th[scope="col"]').length).toBeGreaterThanOrEqual(3);
+                expect(table.querySelectorAll('tbody th[scope="row"]').length).toBeGreaterThanOrEqual(3);
+            });
+        });
+
+        it('does not fabricate latency when /api/telemetry fails', async () => {
+            document.body.innerHTML = '<span class="telemetry-latency">ANYCAST</span>';
+            global.fetch = jest.fn(() => Promise.reject(new Error('Network offline')));
+            try {
+                initDynamicTelemetry();
+                await Promise.resolve();
+                await Promise.resolve();
+                expect(document.querySelector('.telemetry-latency').textContent).toBe('ANYCAST');
+            } finally {
+                delete global.fetch;
+            }
+        });
+
+        it('opens #arch-spec-drawer, closes cleanly, and restores focus to trigger', () => {
+            const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+            const parsed = new DOMParser().parseFromString(html, 'text/html');
+            const trigger = parsed.getElementById('arch-drawer-open');
+            const drawer = parsed.getElementById('arch-spec-drawer');
+            document.body.replaceChildren(trigger, drawer);
+
+            const liveDrawer = document.getElementById('arch-spec-drawer');
+            liveDrawer.open = false;
+            liveDrawer.showModal = jest.fn(() => {
+                liveDrawer.open = true;
+                liveDrawer.setAttribute('open', '');
+            });
+            liveDrawer.close = jest.fn(() => {
+                liveDrawer.open = false;
+                liveDrawer.removeAttribute('open');
+                liveDrawer.dispatchEvent(new Event('close'));
+            });
+
+            const api = initArchSpecDrawer();
+            const liveTrigger = document.getElementById('arch-drawer-open');
+            api.openDrawer(liveTrigger);
+            expect(liveDrawer.showModal).toHaveBeenCalledTimes(1);
+            expect(liveDrawer.open).toBe(true);
+
+            api.closeDrawer();
+            expect(liveDrawer.close).toHaveBeenCalledTimes(1);
+            expect(liveDrawer.open).toBe(false);
+            expect(document.activeElement).toBe(liveTrigger);
         });
     });
 });
