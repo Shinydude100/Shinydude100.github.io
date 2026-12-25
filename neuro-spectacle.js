@@ -685,43 +685,17 @@ function initNeuroCanvas(audioApi) {
 
   if (!canvas || typeof canvas.getContext !== 'function') return null;
 
-  // High-luminance 4-tier Dual-WAN / 802.1Q VLAN light-transport stage (with optional WebGL2 shader companion)
+  // Crisp 2D Swiss CAD wireframe stage (WebGL2 soft caustic underlay removed to preserve flat #080c12 surface)
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
 
-  const isCompactViewport =
-    typeof window !== 'undefined' &&
-    window.matchMedia &&
-    window.matchMedia('(max-width: 768px)').matches;
+  const glShader = null;
 
-  let glShader = null;
-  if (!isCompactViewport && typeof document !== 'undefined' && heroSection && !heroSection.querySelector('.neuro-webgl-underlay')) {
-    try {
-      const glCanvas = document.createElement('canvas');
-      glCanvas.className = 'neuro-webgl-underlay';
-      glCanvas.setAttribute('aria-hidden', 'true');
-      const gl = glCanvas.getContext('webgl2', {
-        antialias: false,
-        depth: false,
-        stencil: false,
-        failIfMajorPerformanceCaveat: true
-      });
-      if (gl && typeof gl.createShader === 'function') {
-        const compiled = initWebglBackdropShader(gl);
-        if (compiled) {
-          heroSection.insertBefore(glCanvas, canvas);
-          glShader = { canvas: glCanvas, api: compiled };
-        }
-      }
-    } catch {
-      glShader = null;
-    }
-  }
-
-  const prefersReduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionMql =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+  let prefersReduced = Boolean(motionMql && motionMql.matches);
 
   const NODE_COUNT = WAN_TOPOLOGY_NODES.length;
   const MAX_SPIKES = 72;
@@ -1026,21 +1000,10 @@ function initNeuroCanvas(audioApi) {
   }
 
   function renderFrame() {
-    if (glShader) {
-      glShader.api.draw(
-        tickCount * 0.016,
-        shockwaveOriginX,
-        shockwaveOriginY,
-        shockwaveProgress * 0.55,
-        glShader.canvas.width,
-        glShader.canvas.height
-      );
-    }
-
     ctx.clearRect(0, 0, width, height);
     const prevComp = ctx.globalCompositeOperation;
     if (typeof ctx.globalCompositeOperation === 'string') {
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalCompositeOperation = 'source-over';
     }
 
     const canDash = typeof ctx.setLineDash === 'function';
@@ -1059,23 +1022,6 @@ function initNeuroCanvas(audioApi) {
       const failoverActive = isFailoverTrunk(e);
       const standbyIdle = severedNodeIdx < 0 && isStandbyRole(role);
       const energy = Math.max(nodeVm[a], nodeVm[b]);
-
-      // Outer optical fiber bloom on active primary or warm golden BGP failover trunks
-      if (!severed && !standbyIdle && (failoverActive || energy > 0.42)) {
-        if (canDash) ctx.setLineDash(EMPTY_DASH);
-        ctx.beginPath();
-        if (typeof ctx.quadraticCurveTo === 'function') {
-          ctx.moveTo(ax, ay);
-          ctx.quadraticCurveTo(cp.cx, cp.cy, bx, by);
-        } else {
-          ctx.moveTo(ax, ay);
-          ctx.lineTo(bx, by);
-        }
-        ctx.strokeStyle = failoverActive || severedNodeIdx >= 0 ? '#f59e0b' : '#22d3ee';
-        ctx.lineWidth = failoverActive ? 5.6 : 3.6 + energy * 2.1;
-        ctx.globalAlpha = failoverActive ? 0.19 : 0.045 + energy * 0.085;
-        ctx.stroke();
-      }
 
       if (canDash) {
         if (standbyIdle) {
@@ -1098,24 +1044,24 @@ function initNeuroCanvas(audioApi) {
 
       if (severed) {
         ctx.strokeStyle = '#ef4444';
-        ctx.lineWidth = 1.75;
+        ctx.lineWidth = 1.2;
         ctx.globalAlpha = 0.56;
       } else if (failoverActive) {
         ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 2.35;
-        ctx.globalAlpha = 0.78;
+        ctx.lineWidth = 1.4;
+        ctx.globalAlpha = 0.72;
       } else if (standbyIdle) {
         ctx.strokeStyle = '#10b981';
-        ctx.lineWidth = 1.25;
-        ctx.globalAlpha = 0.28;
+        ctx.lineWidth = 1.0;
+        ctx.globalAlpha = 0.22;
       } else if (role === ROLE_HA_VRRP) {
         ctx.strokeStyle = '#22d3ee';
-        ctx.lineWidth = 1.5;
-        ctx.globalAlpha = 0.42;
+        ctx.lineWidth = 1.0;
+        ctx.globalAlpha = 0.28;
       } else {
-        ctx.strokeStyle = severedNodeIdx >= 0 ? '#fde047' : '#06b6d4';
-        ctx.lineWidth = (role <= ROLE_STANDBY_DIST ? 1.55 : 1.1) + energy * 0.95;
-        ctx.globalAlpha = (role <= ROLE_STANDBY_DIST ? 0.28 : 0.18) + energy * 0.28;
+        ctx.strokeStyle = severedNodeIdx >= 0 ? '#fde047' : '#22d3ee';
+        ctx.lineWidth = role <= ROLE_STANDBY_DIST ? 1.15 : 0.9;
+        ctx.globalAlpha = (role <= ROLE_STANDBY_DIST ? 0.24 : 0.16) + energy * 0.12;
       }
       ctx.stroke();
     }
@@ -1124,37 +1070,30 @@ function initNeuroCanvas(audioApi) {
       ctx.setLineDash(EMPTY_DASH);
     }
 
-    // Multi-ring optical shockwave diffraction on WAN-A fiber cut / BGP failover reroute
+    // Crisp hairline shockwave ring on EOL tablet fault / 24/7 commercial display swap
     if (shockwaveProgress > 0) {
       const ox = shockwaveOriginX * width;
       const oy = shockwaveOriginY * height;
-      const maxR = Math.max(width, height) * 0.46;
-      const r = 18 + shockwaveProgress * maxR;
+      const maxR = Math.max(width, height) * 0.4;
+      const r = 16 + shockwaveProgress * maxR;
       const fade = 1 - shockwaveProgress;
 
       ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 3.4 * (1 - shockwaveProgress * 0.65);
-      ctx.globalAlpha = fade * 0.88;
+      ctx.lineWidth = 1.25;
+      ctx.globalAlpha = fade * 0.68;
       ctx.beginPath();
       ctx.arc(ox, oy, r, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.strokeStyle = '#22d3ee';
-      ctx.lineWidth = 1.6;
-      ctx.globalAlpha = fade * 0.48;
+      ctx.lineWidth = 1.0;
+      ctx.globalAlpha = fade * 0.36;
       ctx.beginPath();
-      ctx.arc(ox, oy, r * 0.85, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 1.4;
-      ctx.globalAlpha = fade * 0.58;
-      ctx.beginPath();
-      ctx.arc(ox, oy, r * 0.68, 0, Math.PI * 2);
+      ctx.arc(ox, oy, r * 0.82, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    // Multi-layer HDR telemetry packets + tapering Bezier comet wakes along curved fiber trunks
+    // Crisp 2px schematic telemetry pips with a single tight trailing tick
     for (let s = 0; s < MAX_SPIKES; s++) {
       if (!spikeActive[s]) continue;
       const e = spikeEdge[s];
@@ -1179,79 +1118,49 @@ function initNeuroCanvas(audioApi) {
       const sy = invT * invT * ay + 2 * invT * t * cp.cy + t * t * by;
       const rerouted = spikeRerouted[s] === 1;
 
-      if (t > 0.04) {
-        const t1 = t - 0.045;
+      if (t > 0.03) {
+        const t1 = t - 0.03;
         const inv1 = 1 - t1;
         const wx1 = inv1 * inv1 * ax + 2 * inv1 * t1 * cp.cx + t1 * t1 * bx;
         const wy1 = inv1 * inv1 * ay + 2 * inv1 * t1 * cp.cy + t1 * t1 * by;
-        ctx.fillStyle = rerouted ? '#f59e0b' : '#22d3ee';
-        ctx.globalAlpha = rerouted ? 0.44 : 0.34;
+        ctx.strokeStyle = rerouted ? '#f59e0b' : '#22d3ee';
+        ctx.lineWidth = 1.1;
+        ctx.globalAlpha = rerouted ? 0.48 : 0.34;
         ctx.beginPath();
-        ctx.arc(wx1, wy1, rerouted ? 4.2 : 3.1, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (t > 0.088) {
-          const t2 = t - 0.088;
-          const inv2 = 1 - t2;
-          const wx2 = inv2 * inv2 * ax + 2 * inv2 * t2 * cp.cx + t2 * t2 * bx;
-          const wy2 = inv2 * inv2 * ay + 2 * inv2 * t2 * cp.cy + t2 * t2 * by;
-          ctx.globalAlpha = rerouted ? 0.24 : 0.18;
-          ctx.beginPath();
-          ctx.arc(wx2, wy2, rerouted ? 2.6 : 2.0, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.moveTo(wx1, wy1);
+        ctx.lineTo(sx, sy);
+        ctx.stroke();
       }
 
-      ctx.fillStyle = rerouted ? '#f59e0b' : '#22d3ee';
-      ctx.globalAlpha = rerouted ? 0.34 : 0.23;
-      ctx.beginPath();
-      ctx.arc(sx, sy, rerouted ? 14.0 : 10.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = rerouted ? '#fde047' : '#67e8f9';
-      ctx.globalAlpha = rerouted ? 0.56 : 0.44;
-      ctx.beginPath();
-      ctx.arc(sx, sy, rerouted ? 6.0 : 4.6, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = rerouted ? '#ffffff' : '#e0f2fe';
-      ctx.globalAlpha = 0.97;
-      ctx.beginPath();
-      ctx.arc(sx, sy, rerouted ? 3.4 : 2.6, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = rerouted ? '#fde047' : '#22d3ee';
+      ctx.globalAlpha = rerouted ? 0.9 : 0.78;
+      ctx.fillRect(sx - 2, sy - 2, 4, 4);
     }
 
-    // Render 4-Tier Hardware Chassis Glyphs (ISP Gateways, HA Core Routers, 802.1Q VLAN Switches, 174 Endpoints)
+    // Render 4-Tier Crisp CAD Hardware Symbols (zero soft glow halos)
     for (let i = 0; i < NODE_COUNT; i++) {
       const nx = nodeX[i] * width;
       const ny = nodeY[i] * height;
       const tier = nodeTier[i];
 
       if (nodeSevered[i]) {
-        // Severed WAN-A / Core fiber fault beacon + precision target reticle
-        ctx.fillStyle = '#ef4444';
-        ctx.globalAlpha = 0.34;
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 1.25;
+        ctx.globalAlpha = 0.88;
         ctx.beginPath();
-        ctx.arc(nx, ny, 24, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = '#f87171';
-        ctx.lineWidth = 2;
-        ctx.globalAlpha = 0.94;
-        ctx.beginPath();
-        ctx.arc(nx, ny, 12, 0, Math.PI * 2);
-        ctx.moveTo(nx - 18, ny);
-        ctx.lineTo(nx - 13.5, ny);
-        ctx.moveTo(nx + 13.5, ny);
-        ctx.lineTo(nx + 18, ny);
-        ctx.moveTo(nx, ny - 18);
-        ctx.lineTo(nx, ny - 13.5);
-        ctx.moveTo(nx, ny + 13.5);
-        ctx.lineTo(nx, ny + 18);
+        ctx.arc(nx, ny, 11, 0, Math.PI * 2);
+        ctx.moveTo(nx - 16, ny);
+        ctx.lineTo(nx - 12, ny);
+        ctx.moveTo(nx + 12, ny);
+        ctx.lineTo(nx + 16, ny);
+        ctx.moveTo(nx, ny - 16);
+        ctx.lineTo(nx, ny - 12);
+        ctx.moveTo(nx, ny + 12);
+        ctx.lineTo(nx, ny + 16);
         ctx.stroke();
 
         ctx.fillStyle = '#ef4444';
-        drawGatewayDiamond(nx, ny, 6.5);
+        drawGatewayDiamond(nx, ny, 4.5);
         ctx.fill();
         continue;
       }
@@ -1262,88 +1171,58 @@ function initNeuroCanvas(audioApi) {
       const isWarm = isFailoverHero || vm > 0.72;
 
       if (tier === 0) {
-        // Tier 0: Dual-ISP Optical Uplink Gateway (Machined Diamond + Outer Ring)
-        ctx.fillStyle = isFailoverHero ? '#f59e0b' : isStandbyGateway ? '#10b981' : '#06b6d4';
-        ctx.globalAlpha = isFailoverHero ? 0.34 : 0.18 + vm * 0.22;
-        ctx.beginPath();
-        ctx.arc(nx, ny, 15 + vm * 6, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = isFailoverHero ? '#fde047' : isStandbyGateway ? '#10b981' : '#22d3ee';
-        ctx.lineWidth = 1.6;
-        ctx.globalAlpha = isFailoverHero ? 0.92 : 0.65;
-        drawGatewayDiamond(nx, ny, 10.5);
-        ctx.stroke();
-
-        ctx.fillStyle = isFailoverHero ? '#fde047' : isStandbyGateway ? '#34d399' : '#67e8f9';
-        ctx.globalAlpha = 0.88;
-        drawGatewayDiamond(nx, ny, 5.2);
-        ctx.fill();
-      } else if (tier === 1) {
-        // Tier 1: Redundant HA Core Router / Firewall (Multi-Ring Optical Halo + Hex ASIC)
-        ctx.fillStyle = isFailoverHero ? '#f59e0b' : isStandbyGateway ? '#10b981' : '#06b6d4';
-        ctx.globalAlpha = isFailoverHero ? 0.32 : 0.16 + vm * 0.24;
-        ctx.beginPath();
-        ctx.arc(nx, ny, 16 + vm * 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#080c12';
+        ctx.globalAlpha = 0.92;
+        drawGatewayDiamond(nx, ny, 9.5);
         ctx.fill();
 
         ctx.strokeStyle = isFailoverHero ? '#fde047' : isStandbyGateway ? '#10b981' : '#22d3ee';
         ctx.lineWidth = 1.25;
-        ctx.globalAlpha = isFailoverHero ? 0.78 : 0.38 + vm * 0.25;
-        ctx.beginPath();
-        ctx.arc(nx, ny, 14.5 + vm * 2.5, 0, Math.PI * 2);
+        ctx.globalAlpha = isFailoverHero ? 0.86 : 0.6;
+        drawGatewayDiamond(nx, ny, 9.5);
         ctx.stroke();
 
-        ctx.lineWidth = 1.65;
-        ctx.globalAlpha = 0.88;
-        drawCoreHexagon(nx, ny, 9.5);
-        ctx.stroke();
-
-        ctx.fillStyle = isFailoverHero ? '#fde047' : '#ffffff';
-        ctx.globalAlpha = 0.9;
-        ctx.beginPath();
-        ctx.arc(nx, ny, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = isFailoverHero ? '#fde047' : isStandbyGateway ? '#10b981' : '#22d3ee';
+        ctx.globalAlpha = 0.85;
+        drawGatewayDiamond(nx, ny, 3.6);
         ctx.fill();
+      } else if (tier === 1) {
+        ctx.fillStyle = '#080c12';
+        ctx.globalAlpha = 0.92;
+        drawCoreHexagon(nx, ny, 9);
+        ctx.fill();
+
+        ctx.strokeStyle = isFailoverHero ? '#fde047' : isStandbyGateway ? '#10b981' : '#22d3ee';
+        ctx.lineWidth = 1.2;
+        ctx.globalAlpha = isFailoverHero ? 0.86 : 0.56;
+        drawCoreHexagon(nx, ny, 9);
+        ctx.stroke();
+
+        ctx.fillStyle = isFailoverHero ? '#fde047' : '#edf2f7';
+        ctx.globalAlpha = 0.85;
+        ctx.fillRect(nx - 2, ny - 2, 4, 4);
       } else if (tier === 2) {
-        // Tier 2: 802.1Q VLAN Distribution Switch (Chamfered Machined Square Switch Chassis)
-        ctx.fillStyle = isWarm ? '#f59e0b' : '#06b6d4';
-        ctx.globalAlpha = 0.15 + vm * 0.24;
-        ctx.beginPath();
-        ctx.arc(nx, ny, 12 + vm * 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#080c12';
+        ctx.globalAlpha = 0.9;
+        drawVlanSwitchChassis(nx, ny, 6.5, 2);
         ctx.fill();
 
         ctx.strokeStyle = isWarm ? '#fde047' : '#22d3ee';
-        ctx.lineWidth = 1.45;
-        ctx.globalAlpha = 0.62 + vm * 0.3;
-        drawVlanSwitchChassis(nx, ny, 7.2, 2.4);
+        ctx.lineWidth = 1.1;
+        ctx.globalAlpha = 0.52 + vm * 0.24;
+        drawVlanSwitchChassis(nx, ny, 6.5, 2);
         ctx.stroke();
 
-        ctx.fillStyle = isWarm ? '#fde047' : '#67e8f9';
-        ctx.globalAlpha = 0.82;
-        ctx.fillRect(nx - 2.6, ny - 2.6, 5.2, 5.2);
+        ctx.fillStyle = isWarm ? '#fde047' : '#22d3ee';
+        ctx.globalAlpha = 0.78;
+        ctx.fillRect(nx - 1.8, ny - 1.8, 3.6, 3.6);
       } else {
-        // Tier 3: Enterprise Endpoint / Workstation Cluster Node
-        ctx.fillStyle = isWarm ? '#f59e0b' : '#06b6d4';
-        ctx.globalAlpha = 0.12 + vm * 0.24;
-        ctx.beginPath();
-        ctx.arc(nx, ny, 5.8 + vm * 6.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = isWarm ? '#fde047' : '#67e8f9';
-        ctx.globalAlpha = 0.62 + vm * 0.36;
-        ctx.beginPath();
-        ctx.arc(nx, ny, 2.4 + vm * 1.6, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.globalAlpha = 0.55 + vm * 0.4;
-        ctx.beginPath();
-        ctx.arc(nx, ny, 1.15, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = isWarm ? '#fde047' : '#22d3ee';
+        ctx.globalAlpha = 0.42 + vm * 0.34;
+        ctx.fillRect(nx - 2, ny - 2, 4, 4);
       }
     }
 
-    // Subtle crisp monospace architectural callouts on desktop/tablet (guarded for unit test mocks)
     if (typeof prevComp === 'string') {
       ctx.globalCompositeOperation = prevComp;
     }
@@ -1357,15 +1236,15 @@ function initNeuroCanvas(audioApi) {
         const activeStandby = severedNodeIdx >= 0 && (i === 1 || i === 3);
 
         ctx.font = '600 9.5px "JetBrains Mono", monospace';
-        ctx.fillStyle = severed ? '#f87171' : activeStandby ? '#fde047' : i === 0 || i === 2 ? '#e2e8f0' : '#94a3b8';
-        ctx.globalAlpha = severed || activeStandby ? 0.94 : 0.74;
-        ctx.fillText(severed ? 'EOL FAULT' : spec.label, nx, ny - 16);
+        ctx.fillStyle = severed ? '#f87171' : activeStandby ? '#fde047' : i === 0 || i === 2 ? '#edf2f7' : '#94a3b8';
+        ctx.globalAlpha = severed || activeStandby ? 0.92 : 0.68;
+        ctx.fillText(severed ? 'EOL FAULT' : spec.label, nx, ny - 15);
 
         if (width >= 960 && spec.sub) {
-          ctx.font = '600 8px "JetBrains Mono", monospace';
-          ctx.fillStyle = severed ? '#ef4444' : activeStandby ? '#f59e0b' : '#67e8f9';
-          ctx.globalAlpha = severed || activeStandby ? 0.88 : 0.54;
-          ctx.fillText(activeStandby ? '24/7 SWAP ACTIVE' : spec.sub, nx, ny + 23);
+          ctx.font = '500 8px "JetBrains Mono", monospace';
+          ctx.fillStyle = severed ? '#ef4444' : activeStandby ? '#f59e0b' : '#22d3ee';
+          ctx.globalAlpha = severed || activeStandby ? 0.85 : 0.48;
+          ctx.fillText(activeStandby ? '24/7 SWAP ACTIVE' : spec.sub, nx, ny + 21);
         }
       }
     }
@@ -1534,6 +1413,23 @@ function initNeuroCanvas(audioApi) {
       { threshold: 0.05 }
     );
     io.observe(heroSection);
+  }
+
+  if (motionMql && typeof motionMql.addEventListener === 'function') {
+    motionMql.addEventListener('change', (event) => {
+      prefersReduced = Boolean(event.matches);
+      if (prefersReduced) {
+        userPaused = true;
+        shockwaveProgress = 0;
+        if (pauseBtn) {
+          pauseBtn.textContent = '▶ Resume Topology';
+          pauseBtn.setAttribute('aria-label', 'Resume Topology — fleet background animation');
+          pauseBtn.setAttribute('title', 'Resume Topology — fleet background animation');
+        }
+        renderFrame();
+      }
+      syncLoop();
+    });
   }
 
   if (typeof document !== 'undefined') {

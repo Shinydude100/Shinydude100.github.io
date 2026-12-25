@@ -322,4 +322,65 @@ test('Marketing Audit Simplification: hero clarity, 2 CTAs, relocated Command De
   expect(consoleErrors).toEqual([]);
 });
 
+test('Swiss monospace redesign: sanitized arch drawer, prominent Cmd+K, spec tables, and zero overflow across 375/390/768/1280/1440px', async ({ page }) => {
+  const consoleErrors = [];
+  const pageErrors = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') {
+      const text = msg.text();
+      if (text.includes('speculation rules')) return;
+      if (text.includes('Failed to load resource: the server responded with a status of 404')) return;
+      consoleErrors.push(text);
+    }
+  });
+  page.on('pageerror', (err) => pageErrors.push(err.message));
+
+  await page.route('https://api.github.com/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+  await page.route('/api/telemetry', (route) => route.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"Not Found"}' }));
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/index.html', { waitUntil: 'networkidle' });
+
+  // Zero fake RTT values on offline/404 static load
+  await expect(page.locator('#panel-topology .telemetry-latency')).toHaveText('ANYCAST');
+  await expect(page.locator('.sys-footer')).not.toContainText('--ms');
+
+  // Structured specification tables render visibly
+  const specTables = page.locator('.swiss-spec-table');
+  await expect(specTables).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    await specTables.nth(i).scrollIntoViewIfNeeded();
+    await expect(specTables.nth(i)).toBeVisible();
+  }
+
+  // Prominent header Cmd+K trigger opens and closes Command Palette
+  await page.locator('#site-header .cmd-palette-trigger').click();
+  const cmdPalette = page.locator('#cmd-palette');
+  await expect(cmdPalette).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(cmdPalette).toBeHidden();
+
+  // Sanitized Architecture Drawer opens, omits UUIDs, closes on Escape, and restores focus
+  const drawerTrigger = page.locator('#arch-drawer-open');
+  await drawerTrigger.scrollIntoViewIfNeeded();
+  await drawerTrigger.click();
+  const archDrawer = page.locator('#arch-spec-drawer');
+  await expect(archDrawer).toBeVisible();
+  const drawerText = await archDrawer.textContent();
+  expect(drawerText).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+  await page.keyboard.press('Escape');
+  await expect(archDrawer).toBeHidden();
+  await expect(drawerTrigger).toBeFocused();
+
+  // Zero horizontal overflow across required breakpoints
+  for (const [w, h] of [[1440, 900], [1280, 800], [768, 1024], [390, 844], [375, 812]]) {
+    await page.setViewportSize({ width: w, height: h });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(overflow).toBe(false);
+  }
+
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});
+
 

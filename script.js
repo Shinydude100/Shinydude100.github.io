@@ -326,7 +326,9 @@ function initDynamicTelemetry() {
             if (!data || typeof data !== 'object') return;
             const latency = Math.max(1, Math.round(performance.now() - pingStart));
 
-            updateLatencyElements(latency);
+            if (typeof data.colo === 'string' && data.colo.length > 0) {
+                updateLatencyElements(latency);
+            }
 
             document.querySelectorAll('[data-telemetry="colo"]').forEach(el => {
                 el.textContent = data.colo || 'DFW';
@@ -357,8 +359,7 @@ function initDynamicTelemetry() {
             });
         })
         .catch(() => {
-            const latency = Math.max(1, Math.round(performance.now() - pingStart));
-            updateLatencyElements(latency);
+            // Static origin or offline endpoint: leave honest static labels untouched (no fake RTT)
         })
         .finally(() => {
             clearTimeout(telemetryTimeoutId);
@@ -536,9 +537,7 @@ function initHeroCommandDeck() {
                 updateLatencyElements(latency);
                 pingReadout.textContent = `PING_OK // ${latency}ms // POP: ${colo}`;
             } catch {
-                const latency = Math.max(1, Math.round(performance.now() - pingStart));
-                updateLatencyElements(latency);
-                pingReadout.textContent = `PING_LOCAL // ${latency}ms // CACHE_READY`;
+                pingReadout.textContent = 'PING_STATIC // EDGE_ENDPOINT_OFFLINE';
             } finally {
                 clearTimeout(timeoutId);
                 pingBtn.disabled = false;
@@ -1544,6 +1543,97 @@ function initContactForm() {
 }
 
 // =================================================================
+// Sanitized Edge Architecture Drawer (<dialog> + Invoker Commands)
+// =================================================================
+function initArchSpecDrawer() {
+    const dialog = document.getElementById('arch-spec-drawer');
+    if (!dialog) return null;
+
+    let lastTrigger = null;
+
+    const rememberTrigger = (el) => {
+        if (el && typeof el.focus === 'function') {
+            lastTrigger = el;
+        } else if (typeof document !== 'undefined' && document.activeElement && typeof document.activeElement.focus === 'function') {
+            lastTrigger = document.activeElement;
+        }
+    };
+
+    const closeDrawer = () => {
+        if (!dialog.open && !dialog.hasAttribute('open')) return;
+        if (typeof dialog.close === 'function') {
+            dialog.close();
+        } else {
+            dialog.removeAttribute('open');
+            dialog.dispatchEvent(new Event('close'));
+        }
+    };
+
+    const openDrawer = (triggerEl) => {
+        rememberTrigger(triggerEl);
+        if (!dialog.open && !dialog.hasAttribute('open')) {
+            if (typeof dialog.showModal === 'function') {
+                dialog.showModal();
+            } else {
+                dialog.setAttribute('open', '');
+            }
+        }
+    };
+
+    // Listen directly on <dialog> because native Invoker 'command' events do not bubble
+    dialog.addEventListener('command', (event) => {
+        if (event.command === 'show-modal') {
+            rememberTrigger(event.source);
+        }
+    });
+
+    if (typeof HTMLButtonElement === 'undefined' || !('commandForElement' in HTMLButtonElement.prototype)) {
+        document.addEventListener('click', (event) => {
+            const showBtn = event.target && event.target.closest
+                ? event.target.closest('button[command="show-modal"][commandfor="arch-spec-drawer"]')
+                : null;
+            if (showBtn) {
+                openDrawer(showBtn);
+                return;
+            }
+            const closeBtn = event.target && event.target.closest
+                ? event.target.closest('button[command="close"][commandfor="arch-spec-drawer"]')
+                : null;
+            if (closeBtn) {
+                closeDrawer();
+            }
+        });
+    }
+
+    dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeDrawer();
+    });
+
+    dialog.addEventListener('close', () => {
+        dialog.returnValue = '';
+        if (lastTrigger && lastTrigger.isConnected && typeof lastTrigger.focus === 'function') {
+            lastTrigger.focus({ preventScroll: true });
+        }
+    });
+
+    if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e) => {
+            if (e.target !== dialog) return false;
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+        dialog.addEventListener('pointerup', (e) => {
+            if (pressedOutside && outside(e)) closeDrawer();
+        });
+    }
+
+    return { openDrawer, closeDrawer };
+}
+
+// =================================================================
 // Runtime Core Execution Mount
 // =================================================================
 if (typeof document !== 'undefined') {
@@ -1586,6 +1676,7 @@ if (typeof document !== 'undefined') {
         initHeroCommandDeck();
         initCopyButtons();
         initNodeInspector();
+        initArchSpecDrawer();
         initCaseStudyAccordion();
         initContactForm();
 
@@ -1704,6 +1795,7 @@ if (typeof module !== 'undefined' && module.exports) {
         NODE_ORDER,
         NODE_TELEMETRY_CATALOG,
         initNodeInspector,
+        initArchSpecDrawer,
         initCaseStudyAccordion,
         initContactForm
     };
