@@ -139,6 +139,9 @@ test.describe('Service Worker (/sw.js), Critical CSS, EN/ES Glyphs & Zero-CLS E2
     });
 
     await page.reload({ waitUntil: 'load' });
+    await expect
+      .poll(() => warmStatic.some((r) => r.pathname === '/neuro-spectacle.js'), { timeout: 3000 })
+      .toBe(true);
 
     for (const expectedPath of [
       '/',

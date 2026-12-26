@@ -4,11 +4,11 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
 describe('Payload Tier Upgrade: Subsetted WOFF2, Critical CSS Split, Service Worker & 103 Early Hints', () => {
-  test('self-hosted variable WOFF2 fonts stay valid wOF2 binaries under 66 KB combined', () => {
+  test('self-hosted variable WOFF2 fonts stay valid wOF2 binaries under 45 KB combined', () => {
     const expectedMax = {
-      'inter-latin-wght-normal.woff2': 25000,
-      'jetbrains-mono-latin-wght-normal.woff2': 28000,
-      'space-grotesk-latin-wght-normal.woff2': 17000,
+      'inter-latin-wght-normal.woff2': 20000,
+      'jetbrains-mono-latin-wght-normal.woff2': 13000,
+      'space-grotesk-latin-wght-normal.woff2': 14500,
     };
     let totalBytes = 0;
 
@@ -20,17 +20,24 @@ describe('Payload Tier Upgrade: Subsetted WOFF2, Critical CSS Split, Service Wor
       totalBytes += buf.length;
     }
 
-    expect(totalBytes).toBeLessThan(66000);
+    expect(totalBytes).toBeLessThan(45000);
   });
 
-  test('splits /assets/critical.css into <head> and defers /assets/home.css after #hero without inline styles or onload handlers', () => {
+  test('splits /assets/critical.css into <head>, defers /assets/home.css after #hero, lazy-loads /neuro-spectacle.js post-load, and keeps index.html dieted', () => {
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    expect(Buffer.byteLength(html, 'utf8')).toBeLessThan(68000);
     const doc = new DOMParser().parseFromString(html, 'text/html');
 
     const headStyles = Array.from(doc.head.querySelectorAll('link[rel="stylesheet"]')).map((el) =>
       el.getAttribute('href')
     );
     expect(headStyles).toEqual(['/assets/core.css', '/assets/critical.css']);
+
+    const eagerScripts = Array.from(doc.querySelectorAll('script[src]')).map((el) =>
+      el.getAttribute('src')
+    );
+    expect(eagerScripts).toEqual(['script.js', 'command-palette.js']);
+    expect(doc.querySelectorAll('.copy-button svg')).toHaveLength(0);
 
     const bodyHomeLink = doc.body.querySelector('link[rel="stylesheet"][href="/assets/home.css"]');
     expect(bodyHomeLink).not.toBeNull();

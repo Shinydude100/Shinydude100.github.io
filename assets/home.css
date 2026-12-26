@@ -169,7 +169,7 @@
   }
   }
 
-  .hud-panel-inner {
+  .hud-panel-inner:not([hidden]) {
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
@@ -238,7 +238,8 @@
     flex-shrink: 0;
   }
 
-  .topo-signal-fill {
+  .topo-signal-meter::before {
+    content: "";
     display: block;
     inline-size: 100%;
     block-size: 100%;
@@ -249,12 +250,12 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .topo-signal-fill {
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+    .topo-signal-meter::before {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   }
 
-  .topo-node.pulsing .topo-signal-fill {
+  .topo-node.pulsing .topo-signal-meter::before {
     background: linear-gradient(90deg var(--in-oklab), var(--accent), var(--accent-bright));
   }
 
@@ -365,7 +366,7 @@
     flex: 1;
   }
 
-  .sec-audit-grid {
+  .sec-audit-grid:not([hidden]) {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0.45rem;
@@ -749,11 +750,13 @@
     color: var(--bg-pure);
   }
 
-  .badge-dot {
+  .sys-badge--dot::before {
+    content: "";
     width: 5px;
     height: 5px;
     border-radius: 50%;
     background: var(--accent-bright);
+    flex: none;
   }
 
   /* Tech Stack Monolith */
@@ -1192,6 +1195,11 @@
     padding: 1.15rem 1.25rem 1.5rem;
     font-size: 0.82rem;
     line-height: 1.45;
+  }
+
+  .wmdt-body p,
+  .wmdt-progress-bar {
+    margin-block-end: 1rem;
   }
 
   .wmdt-yellow {
@@ -2477,9 +2485,9 @@
     outline-offset: -2px;
   }
 
-    .topo-signal-fill {
-    background: Highlight;
-  }
+    .topo-signal-meter::before {
+      background: Highlight;
+    }
 
     .inspector-switch-pill[aria-current="true"] {
     border: 2px solid Highlight;
@@ -3007,11 +3015,8 @@
 
   /* 4. Fix Mobile Overflow Clipping on Long Script Identifiers (win_maintenance_routine.ps1) */
 
-  .tool-meta > div {
-    min-inline-size: 0;
-  }
-
   .tool-title {
+    min-inline-size: 0;
     font-size: clamp(1.02rem, 4.2vw, 1.5rem);
     overflow-wrap: anywhere;
     word-break: break-word;

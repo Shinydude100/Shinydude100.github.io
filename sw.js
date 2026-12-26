@@ -5,7 +5,7 @@
 // =================================================================
 'use strict';
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const ASSET_CACHE = `daca-assets-${CACHE_VERSION}`;
 const PAGE_CACHE = `daca-pages-${CACHE_VERSION}`;
 const MAX_CACHE_ENTRIES = 64;
