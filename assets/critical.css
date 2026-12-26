@@ -767,7 +767,9 @@
     overflow: hidden;
   }
 
-    .synaptic-spine-fill {
+    .synaptic-spine-track::before {
+    content: '';
+    display: block;
     inline-size: 100%;
     block-size: 100%;
     background: linear-gradient(180deg, var(--accent-cyan), var(--accent-bright));
@@ -819,7 +821,7 @@
         50% { opacity: 1; }
       }
 
-      .synaptic-spine-fill {
+      .synaptic-spine-track::before {
     animation: synapticSpineFill auto linear both;
     animation-timeline: scroll(root block);
     animation-range: 0% 100%;
@@ -891,7 +893,7 @@
     transition: none !important;
   }
 
-    .synaptic-spine-fill,
+    .synaptic-spine-track::before,
   .synaptic-node {
     animation: none !important;
     opacity: 0.75 !important;
