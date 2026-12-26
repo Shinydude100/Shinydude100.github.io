@@ -24,12 +24,12 @@
     <meta name="twitter:image:alt" content="DaedalusX64 — Bare-Metal N64 Emulation on Sony PSP by Hugo Luna">
 
     <!-- Security Policy (Sentinel Hardened: Strict External Style/Script Only) -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; upgrade-insecure-requests;">
 
     <!-- Self-Hosted Variable Fonts (Zero-Trust Local WOFF2) -->
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" fetchpriority="low" crossorigin>
 
     <!-- Structured Data (JSON-LD) for TechArticle and SoftwareSourceCode -->
     <script type="application/ld+json">
