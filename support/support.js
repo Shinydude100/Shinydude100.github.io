@@ -738,19 +738,32 @@
     const urlLang = new URLSearchParams(window.location.search).get('lang');
     const pathIsEs = window.location.pathname.startsWith('/support/es');
     const docLangRaw = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    const htmlLang = docLangRaw.startsWith('es') || pathIsEs ? 'es' : 'en';
     const docLang = docLangRaw.startsWith('es') ? 'es' : docLangRaw.startsWith('en') ? 'en' : '';
     const initialLang =
       (urlLang === 'es' || urlLang === 'en' ? urlLang : '') ||
       (pathIsEs ? 'es' : '') ||
       (docLang === 'en' ? 'en' : '') ||
       localStorage.getItem('daca_support_lang') ||
-      docLang;
-    if (initialLang === 'es' || initialLang === 'en') {
-      setLanguage(initialLang, false);
+      htmlLang;
+    currentLang = initialLang === 'es' ? 'es' : 'en';
+    const staticPressed = document.querySelector(`.lang-btn[data-lang="${currentLang}"][aria-pressed="true"]`);
+    if (initialLang !== htmlLang || !staticPressed) {
+      setLanguage(currentLang, false);
+    } else if (!docLangRaw) {
+      document.documentElement.lang = currentLang;
     }
   } catch {}
   updateTzToolbar();
-  updateQuoteEstimator();
+  const hasDefaultQuote =
+    quoteTotalVal &&
+    quoteTotalVal.textContent === '$79' &&
+    (!quoteServiceEl || quoteServiceEl.selectedIndex === 0) &&
+    !document.querySelector('.quote-addon-cb:checked') &&
+    document.getElementById('quote-dispatch-remote')?.checked;
+  if (!hasDefaultQuote) {
+    updateQuoteEstimator();
+  }
 
   if (serviceSelect) {
     serviceSelect.addEventListener('change', updateBookingSummary);

@@ -194,8 +194,11 @@ describe('PR #2 — Inline B2B Contact Form (toolname="contactForm") & Worker /a
       expect(parsed.querySelectorAll('#hero .btn-stack .btn-primitive')).toHaveLength(2);
     });
 
-    it('includes :user-invalid, field-sizing: content, WebMCP pseudo-classes, >=48px targets, and forced-colors in assets/home.css', () => {
-      const css = fs.readFileSync(path.join(__dirname, '..', 'assets/home.css'), 'utf8');
+    it('includes :user-invalid, field-sizing: content, WebMCP pseudo-classes, >=48px targets, and forced-colors across core.css + home.css', () => {
+      const css =
+        fs.readFileSync(path.join(__dirname, '..', 'assets/core.css'), 'utf8') +
+        '\n' +
+        fs.readFileSync(path.join(__dirname, '..', 'assets/home.css'), 'utf8');
       expect(css).toContain(':user-invalid');
       expect(css).toContain('field-sizing: content');
       expect(css).toContain('form:tool-form-active');

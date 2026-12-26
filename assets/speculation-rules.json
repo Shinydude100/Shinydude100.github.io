@@ -1,0 +1,33 @@
+{
+  "prefetch": [
+    {
+      "tag": "daca-same-origin-moderate",
+      "where": {
+        "and": [
+          {
+            "href_matches": [
+              "/",
+              "/support",
+              "/support/*",
+              "/privacy",
+              "/privacy/*",
+              "/DaedalusX64",
+              "/DaedalusX64/*"
+            ]
+          },
+          {
+            "not": {
+              "href_matches": [
+                "/admin",
+                "/admin/*",
+                "/api",
+                "/api/*"
+              ]
+            }
+          }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}

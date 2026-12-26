@@ -165,305 +165,376 @@
     };
   }
 
-  function initCommandPalette() {
-    if (document.getElementById('cmd-palette')) return;
+  const PREFETCH_ROUTES = new Set([
+    '/',
+    '/support/',
+    '/support/es/',
+    '/privacy/',
+    '/privacy/es/',
+    '/DaedalusX64/',
+  ]);
 
-    const dialog = document.createElement('dialog');
-    dialog.id = 'cmd-palette';
-    dialog.className = 'cmd-palette';
-    dialog.setAttribute('closedby', 'any');
-    dialog.setAttribute('aria-labelledby', 'cmd-palette-title');
+  function initIntentPrefetch() {
+    if (typeof document === 'undefined' || !document.head) return;
+    const prefetched = new Set();
 
-    const header = document.createElement('div');
-    header.className = 'cmd-palette-head';
+    function maybePrefetch(target) {
+      if (!target || typeof target.closest !== 'function') return;
+      const link = target.closest('a[href]');
+      if (!link) return;
+      const conn = navigator.connection;
+      if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
 
-    const title = document.createElement('h2');
-    title.id = 'cmd-palette-title';
-    title.className = 'cmd-palette-title';
-
-    const headMeta = document.createElement('div');
-    headMeta.className = 'cmd-palette-head-meta';
-
-    const countBadge = document.createElement('span');
-    countBadge.id = 'cmd-palette-count';
-    countBadge.className = 'cmd-palette-count';
-    countBadge.setAttribute('role', 'status');
-    countBadge.setAttribute('aria-live', 'polite');
-    countBadge.setAttribute('aria-atomic', 'true');
-    countBadge.dataset.filtered = 'false';
-
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'cmd-palette-close';
-    closeBtn.textContent = 'ESC';
-
-    headMeta.appendChild(countBadge);
-    headMeta.appendChild(closeBtn);
-    header.appendChild(title);
-    header.appendChild(headMeta);
-
-    const searchWrap = document.createElement('div');
-    searchWrap.className = 'cmd-palette-search-wrap';
-
-    const promptSpan = document.createElement('span');
-    promptSpan.className = 'cmd-palette-prompt';
-    promptSpan.setAttribute('aria-hidden', 'true');
-    promptSpan.textContent = '>';
-
-    const input = document.createElement('input');
-    input.type = 'search';
-    input.id = 'cmd-palette-input';
-    input.className = 'cmd-palette-input';
-    input.setAttribute('aria-controls', 'cmd-palette-list');
-    input.setAttribute('autocomplete', 'off');
-    input.autofocus = true;
-
-    searchWrap.appendChild(promptSpan);
-    searchWrap.appendChild(input);
-
-    const list = document.createElement('ul');
-    list.id = 'cmd-palette-list';
-    list.className = 'cmd-palette-list';
-    list.setAttribute('role', 'listbox');
-
-    const footer = document.createElement('div');
-    footer.className = 'cmd-palette-foot';
-
-    const legend = document.createElement('div');
-    legend.className = 'cmd-foot-legend';
-    footer.appendChild(legend);
-
-    function applyPaletteLocale() {
-      const s = getPaletteStrings();
-      title.textContent = s.title;
-      closeBtn.setAttribute('aria-label', s.close);
-      closeBtn.setAttribute('title', s.close);
-      input.placeholder = s.placeholder;
-      input.setAttribute('aria-label', s.filterLabel);
-      list.setAttribute('aria-label', s.listLabel);
-      legend.replaceChildren(
-        createFooterKeycapItem('↑↓', s.nav),
-        createFooterKeycapItem('↵', s.open),
-        createFooterKeycapItem('ESC', s.closeKey)
-      );
-      if (!dialog.open) {
-        countBadge.textContent = '0' + s.cmdPlural;
-      }
-      return s;
-    }
-
-    applyPaletteLocale();
-
-    dialog.appendChild(header);
-    dialog.appendChild(searchWrap);
-    dialog.appendChild(list);
-    dialog.appendChild(footer);
-    document.body.appendChild(dialog);
-
-    let filtered = [];
-    let activeIdx = 0;
-    let lastTrigger = null;
-    let suppressFocusRestore = false;
-
-    function updateCountTelemetry(totalCount, matchCount, hasQuery) {
-      const s = getPaletteStrings();
-      if (!hasQuery) {
-        countBadge.dataset.filtered = 'false';
-        countBadge.removeAttribute('data-zero');
-        countBadge.textContent = totalCount + (totalCount === 1 ? s.cmdSingular : s.cmdPlural);
-      } else {
-        countBadge.dataset.filtered = 'true';
-        if (matchCount === 0) {
-          countBadge.setAttribute('data-zero', '');
-        } else {
-          countBadge.removeAttribute('data-zero');
-        }
-        countBadge.textContent = matchCount + (matchCount === 1 ? s.matchSingular : s.matchPlural);
-      }
-    }
-
-    function executeCommand(cmd) {
-      if (!cmd) return;
-      suppressFocusRestore = true;
-      closeTopLayer(dialog).then(() => {
-        suppressFocusRestore = false;
-        if (typeof cmd.action === 'function') {
-          cmd.action();
-        } else if (cmd.href) {
-          if (cmd.href.startsWith('#')) {
-            const target = document.querySelector(cmd.href);
-            if (target) {
-              target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-            }
-          } else {
-            window.location.href = cmd.href;
-          }
-        }
-      });
-    }
-
-    function renderList(query) {
-      const s = getPaletteStrings();
-      const q = (query || '').trim().toLowerCase();
-      const all = getCommands();
-      filtered = q
-        ? all.filter((c) => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q) || (c.hint && c.hint.toLowerCase().includes(q)))
-        : all;
-
-      updateCountTelemetry(all.length, filtered.length, q.length > 0);
-
-      if (activeIdx >= filtered.length) activeIdx = 0;
-      list.replaceChildren();
-
-      if (filtered.length === 0) {
-        input.removeAttribute('aria-activedescendant');
-        const empty = document.createElement('li');
-        empty.className = 'cmd-palette-empty';
-        empty.textContent = s.empty;
-        list.appendChild(empty);
+      let url;
+      try {
+        url = new URL(link.getAttribute('href'), window.location.origin);
+      } catch {
         return;
       }
+      if (url.origin !== window.location.origin) return;
+      const pathname = url.pathname;
+      if (pathname === window.location.pathname) return;
+      if (!PREFETCH_ROUTES.has(pathname) || prefetched.has(pathname)) return;
 
-      const frag = document.createDocumentFragment();
-      filtered.forEach((cmd, idx) => {
-        const li = document.createElement('li');
-        const optId = 'cmd-palette-opt-' + idx;
-        li.id = optId;
-        li.className = 'cmd-palette-item' + (idx === activeIdx ? ' is-active' : '');
-        li.setAttribute('role', 'option');
-        li.setAttribute('aria-selected', idx === activeIdx ? 'true' : 'false');
-
-        const left = document.createElement('span');
-        left.className = 'cmd-item-left';
-
-        const grp = document.createElement('span');
-        grp.className = 'cmd-item-group';
-        grp.textContent = cmd.group;
-
-        const lbl = document.createElement('span');
-        lbl.className = 'cmd-item-label';
-        lbl.textContent = cmd.label;
-
-        left.appendChild(grp);
-        left.appendChild(lbl);
-
-        const hint = document.createElement('span');
-        hint.className = 'cmd-item-hint';
-        hint.textContent = cmd.hint || '';
-
-        li.appendChild(left);
-        li.appendChild(hint);
-
-        li.addEventListener('mouseenter', () => {
-          activeIdx = idx;
-          updateActiveItem();
-        });
-        li.addEventListener('click', () => executeCommand(cmd));
-        frag.appendChild(li);
-      });
-      list.appendChild(frag);
-      input.setAttribute('aria-activedescendant', 'cmd-palette-opt-' + activeIdx);
+      prefetched.add(pathname);
+      const hint = document.createElement('link');
+      hint.rel = 'prefetch';
+      hint.href = pathname;
+      document.head.appendChild(hint);
     }
 
-    function updateActiveItem() {
-      const items = list.querySelectorAll('.cmd-palette-item');
-      items.forEach((el, i) => {
-        const isActive = i === activeIdx;
-        el.classList.toggle('is-active', isActive);
-        el.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        if (isActive) {
-          input.setAttribute('aria-activedescendant', el.id);
-          if (typeof el.scrollIntoView === 'function') {
-            el.scrollIntoView({ block: 'nearest' });
+    document.addEventListener('pointerover', (e) => maybePrefetch(e.target), { passive: true });
+    document.addEventListener('focusin', (e) => maybePrefetch(e.target), { passive: true });
+  }
+
+  function initCommandPalette() {
+    let paletteApi = null;
+
+    function ensurePalette() {
+      if (paletteApi) return paletteApi;
+
+      const existing = document.getElementById('cmd-palette');
+      if (existing) {
+        paletteApi = {
+          dialog: existing,
+          open: () => { if (!existing.open) existing.showModal(); },
+          close: (immediate) => closeTopLayer(existing, immediate),
+        };
+        return paletteApi;
+      }
+
+      const dialog = document.createElement('dialog');
+      dialog.id = 'cmd-palette';
+      dialog.className = 'cmd-palette';
+      dialog.setAttribute('closedby', 'any');
+      dialog.setAttribute('aria-labelledby', 'cmd-palette-title');
+
+      const header = document.createElement('div');
+      header.className = 'cmd-palette-head';
+
+      const title = document.createElement('h2');
+      title.id = 'cmd-palette-title';
+      title.className = 'cmd-palette-title';
+
+      const headMeta = document.createElement('div');
+      headMeta.className = 'cmd-palette-head-meta';
+
+      const countBadge = document.createElement('span');
+      countBadge.id = 'cmd-palette-count';
+      countBadge.className = 'cmd-palette-count';
+      countBadge.setAttribute('role', 'status');
+      countBadge.setAttribute('aria-live', 'polite');
+      countBadge.setAttribute('aria-atomic', 'true');
+      countBadge.dataset.filtered = 'false';
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'cmd-palette-close';
+      closeBtn.textContent = 'ESC';
+
+      headMeta.appendChild(countBadge);
+      headMeta.appendChild(closeBtn);
+      header.appendChild(title);
+      header.appendChild(headMeta);
+
+      const searchWrap = document.createElement('div');
+      searchWrap.className = 'cmd-palette-search-wrap';
+
+      const promptSpan = document.createElement('span');
+      promptSpan.className = 'cmd-palette-prompt';
+      promptSpan.setAttribute('aria-hidden', 'true');
+      promptSpan.textContent = '>';
+
+      const input = document.createElement('input');
+      input.type = 'search';
+      input.id = 'cmd-palette-input';
+      input.className = 'cmd-palette-input';
+      input.setAttribute('aria-controls', 'cmd-palette-list');
+      input.setAttribute('autocomplete', 'off');
+      input.autofocus = true;
+
+      searchWrap.appendChild(promptSpan);
+      searchWrap.appendChild(input);
+
+      const list = document.createElement('ul');
+      list.id = 'cmd-palette-list';
+      list.className = 'cmd-palette-list';
+      list.setAttribute('role', 'listbox');
+
+      const footer = document.createElement('div');
+      footer.className = 'cmd-palette-foot';
+
+      const legend = document.createElement('div');
+      legend.className = 'cmd-foot-legend';
+      footer.appendChild(legend);
+
+      function applyPaletteLocale() {
+        const s = getPaletteStrings();
+        title.textContent = s.title;
+        closeBtn.setAttribute('aria-label', s.close);
+        closeBtn.setAttribute('title', s.close);
+        input.placeholder = s.placeholder;
+        input.setAttribute('aria-label', s.filterLabel);
+        list.setAttribute('aria-label', s.listLabel);
+        legend.replaceChildren(
+          createFooterKeycapItem('↑↓', s.nav),
+          createFooterKeycapItem('↵', s.open),
+          createFooterKeycapItem('ESC', s.closeKey)
+        );
+        if (!dialog.open) {
+          countBadge.textContent = '0' + s.cmdPlural;
+        }
+        return s;
+      }
+
+      applyPaletteLocale();
+
+      dialog.appendChild(header);
+      dialog.appendChild(searchWrap);
+      dialog.appendChild(list);
+      dialog.appendChild(footer);
+      document.body.appendChild(dialog);
+
+      let filtered = [];
+      let activeIdx = 0;
+      let lastTrigger = null;
+      let suppressFocusRestore = false;
+
+      function updateCountTelemetry(totalCount, matchCount, hasQuery) {
+        const s = getPaletteStrings();
+        if (!hasQuery) {
+          countBadge.dataset.filtered = 'false';
+          countBadge.removeAttribute('data-zero');
+          countBadge.textContent = totalCount + (totalCount === 1 ? s.cmdSingular : s.cmdPlural);
+        } else {
+          countBadge.dataset.filtered = 'true';
+          if (matchCount === 0) {
+            countBadge.setAttribute('data-zero', '');
+          } else {
+            countBadge.removeAttribute('data-zero');
           }
+          countBadge.textContent = matchCount + (matchCount === 1 ? s.matchSingular : s.matchPlural);
+        }
+      }
+
+      function executeCommand(cmd) {
+        if (!cmd) return;
+        suppressFocusRestore = true;
+        closeTopLayer(dialog).then(() => {
+          suppressFocusRestore = false;
+          if (typeof cmd.action === 'function') {
+            cmd.action();
+          } else if (cmd.href) {
+            if (cmd.href.startsWith('#')) {
+              const target = document.querySelector(cmd.href);
+              if (target) {
+                target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+              }
+            } else {
+              window.location.href = cmd.href;
+            }
+          }
+        });
+      }
+
+      function renderList(query) {
+        const s = getPaletteStrings();
+        const q = (query || '').trim().toLowerCase();
+        const all = getCommands();
+        filtered = q
+          ? all.filter((c) => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q) || (c.hint && c.hint.toLowerCase().includes(q)))
+          : all;
+
+        updateCountTelemetry(all.length, filtered.length, q.length > 0);
+
+        if (activeIdx >= filtered.length) activeIdx = 0;
+        list.replaceChildren();
+
+        if (filtered.length === 0) {
+          input.removeAttribute('aria-activedescendant');
+          const empty = document.createElement('li');
+          empty.className = 'cmd-palette-empty';
+          empty.textContent = s.empty;
+          list.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach((cmd, idx) => {
+          const li = document.createElement('li');
+          const optId = 'cmd-palette-opt-' + idx;
+          li.id = optId;
+          li.className = 'cmd-palette-item' + (idx === activeIdx ? ' is-active' : '');
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', idx === activeIdx ? 'true' : 'false');
+
+          const left = document.createElement('span');
+          left.className = 'cmd-item-left';
+
+          const grp = document.createElement('span');
+          grp.className = 'cmd-item-group';
+          grp.textContent = cmd.group;
+
+          const lbl = document.createElement('span');
+          lbl.className = 'cmd-item-label';
+          lbl.textContent = cmd.label;
+
+          left.appendChild(grp);
+          left.appendChild(lbl);
+
+          const hint = document.createElement('span');
+          hint.className = 'cmd-item-hint';
+          hint.textContent = cmd.hint || '';
+
+          li.appendChild(left);
+          li.appendChild(hint);
+
+          li.addEventListener('mouseenter', () => {
+            activeIdx = idx;
+            updateActiveItem();
+          });
+          li.addEventListener('click', () => executeCommand(cmd));
+          frag.appendChild(li);
+        });
+        list.appendChild(frag);
+        input.setAttribute('aria-activedescendant', 'cmd-palette-opt-' + activeIdx);
+      }
+
+      function updateActiveItem() {
+        const items = list.querySelectorAll('.cmd-palette-item');
+        items.forEach((el, i) => {
+          const isActive = i === activeIdx;
+          el.classList.toggle('is-active', isActive);
+          el.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            input.setAttribute('aria-activedescendant', el.id);
+            if (typeof el.scrollIntoView === 'function') {
+              el.scrollIntoView({ block: 'nearest' });
+            }
+          }
+        });
+      }
+
+      function openPalette(triggerEl) {
+        if (dialog.open) return;
+        applyPaletteLocale();
+        lastTrigger = triggerEl instanceof HTMLElement
+          ? triggerEl
+          : (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+        suppressFocusRestore = false;
+        dialog.removeAttribute('data-closing');
+        activeIdx = 0;
+        input.value = '';
+        renderList('');
+        dialog.showModal();
+        input.focus();
+      }
+
+      closeBtn.addEventListener('click', () => closeTopLayer(dialog));
+
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeTopLayer(dialog);
+      });
+
+      dialog.addEventListener('close', () => {
+        dialog.returnValue = '';
+        if (
+          !suppressFocusRestore &&
+          lastTrigger &&
+          lastTrigger.isConnected &&
+          (!document.activeElement || document.activeElement === document.body || document.activeElement === dialog)
+        ) {
+          lastTrigger.focus({ preventScroll: true });
         }
       });
-    }
 
-    function openPalette(triggerEl) {
-      if (dialog.open) return;
-      applyPaletteLocale();
-      lastTrigger = triggerEl instanceof HTMLElement
-        ? triggerEl
-        : (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-      suppressFocusRestore = false;
-      dialog.removeAttribute('data-closing');
-      activeIdx = 0;
-      input.value = '';
-      renderList('');
-      dialog.showModal();
-      input.focus();
-    }
-
-    closeBtn.addEventListener('click', () => closeTopLayer(dialog));
-
-    dialog.addEventListener('cancel', (event) => {
-      event.preventDefault();
-      closeTopLayer(dialog);
-    });
-
-    dialog.addEventListener('close', () => {
-      dialog.returnValue = '';
-      if (
-        !suppressFocusRestore &&
-        lastTrigger &&
-        lastTrigger.isConnected &&
-        (!document.activeElement || document.activeElement === document.body || document.activeElement === dialog)
-      ) {
-        lastTrigger.focus({ preventScroll: true });
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e) => {
+          if (e.target !== dialog) return false;
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e)) closeTopLayer(dialog);
+        });
       }
-    });
 
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-      const outside = (e) => {
-        if (e.target !== dialog) return false;
-        const r = dialog.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      let pressedOutside = false;
-      dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
-      dialog.addEventListener('pointerup', (e) => {
-        if (pressedOutside && outside(e)) closeTopLayer(dialog);
+      input.addEventListener('input', () => {
+        activeIdx = 0;
+        renderList(input.value);
       });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' && filtered.length > 0) {
+          e.preventDefault();
+          activeIdx = (activeIdx + 1) % filtered.length;
+          updateActiveItem();
+        } else if (e.key === 'ArrowUp' && filtered.length > 0) {
+          e.preventDefault();
+          activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+          updateActiveItem();
+        } else if (e.key === 'Enter' && filtered[activeIdx]) {
+          e.preventDefault();
+          executeCommand(filtered[activeIdx]);
+        }
+      });
+
+      paletteApi = {
+        dialog,
+        open: openPalette,
+        close: (immediate) => closeTopLayer(dialog, immediate),
+      };
+      return paletteApi;
     }
 
-    input.addEventListener('input', () => {
-      activeIdx = 0;
-      renderList(input.value);
-    });
-
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown' && filtered.length > 0) {
-        e.preventDefault();
-        activeIdx = (activeIdx + 1) % filtered.length;
-        updateActiveItem();
-      } else if (e.key === 'ArrowUp' && filtered.length > 0) {
-        e.preventDefault();
-        activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
-        updateActiveItem();
-      } else if (e.key === 'Enter' && filtered[activeIdx]) {
-        e.preventDefault();
-        executeCommand(filtered[activeIdx]);
+    document.addEventListener('click', (e) => {
+      const btn = e.target && typeof e.target.closest === 'function'
+        ? e.target.closest('[data-open-command-palette]')
+        : null;
+      if (btn) {
+        ensurePalette().open(btn);
       }
-    });
-
-    document.querySelectorAll('[data-open-command-palette]').forEach((btn) => {
-      btn.addEventListener('click', () => openPalette(btn));
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && dialog.open) {
+      if (e.key === 'Escape' && paletteApi && paletteApi.dialog.open) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        closeTopLayer(dialog, true);
+        paletteApi.close(true);
         return;
       }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (dialog.open) closeTopLayer(dialog);
-        else openPalette(document.activeElement);
+        const api = ensurePalette();
+        if (api.dialog.open) api.close();
+        else api.open(document.activeElement);
       }
     }, true);
+
+    initIntentPrefetch();
   }
 
   if (document.readyState === 'loading') {

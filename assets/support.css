@@ -534,9 +534,6 @@
   :is(input, select, textarea):user-invalid + .error-msg { display: block; }
   :is(input, select, textarea):user-valid { border-color: rgba(16, 185, 129, 0.45); }
 
-  form:tool-form-active { outline: 2px dashed var(--accent); outline-offset: 6px; }
-  button:tool-submit-active { outline: 2px dashed var(--green); outline-offset: 4px; }
-
   .tz-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -662,6 +659,9 @@
   .pedigree {
     border-top: 1px solid var(--border);
     padding: 50px 0 60px;
+  }
+
+  [data-route="support"] .pedigree {
     content-visibility: auto;
     contain-intrinsic-size: auto 260px;
   }
@@ -898,7 +898,6 @@
     .faq-item > summary { padding: 16px 18px; }
     .faq-answer { padding: 0 18px 18px 38px; }
     .hero { padding: 36px 0 30px; }
-    .nav-actions .btn-outline,
-    .nav-actions .cmd-palette-btn { display: none; }
+    .nav-actions .btn-outline { display: none; }
   }
 }

@@ -76,19 +76,25 @@ function initRescueVisualizer() {
 
     const totalNodes = 104;
     const nodes = [];
-    const fragment = document.createDocumentFragment();
+    let nodesMounted = false;
 
-    for (let i = 0; i < totalNodes; i++) {
-        const node = document.createElement('div');
-        node.className = 'memory-node safe';
-        fragment.appendChild(node);
-        nodes.push(node);
+    function ensureNodesMounted() {
+        if (nodesMounted) return;
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < totalNodes; i++) {
+            const node = document.createElement('div');
+            node.className = 'memory-node safe';
+            fragment.appendChild(node);
+            nodes.push(node);
+        }
+        grid.appendChild(fragment);
+        nodesMounted = true;
     }
-    grid.appendChild(fragment);
 
     const pendingTimeouts = new Set();
     let activeInterval = 0;
-    let isSectionRendered = true;
+    const canObserve = Boolean(toolsSection && typeof IntersectionObserver === 'function');
+    let isSectionRendered = !canObserve;
     let isDocVisible = typeof document === 'undefined' || document.visibilityState === 'visible';
     let isLoopActive = false;
 
@@ -121,6 +127,7 @@ function initRescueVisualizer() {
 
     function runSimulation() {
         if (!isLoopActive) return;
+        ensureNodesMounted();
         clearAllTimers();
         wmdtScreen.classList.remove('active');
         for (let i = 0; i < totalNodes; i++) {
@@ -232,24 +239,14 @@ function initRescueVisualizer() {
         }
     }
 
-    if (toolsSection) {
-        toolsSection.addEventListener('contentvisibilityautostatechange', (event) => {
-            isSectionRendered = !event.skipped;
-            syncLifecycle();
-        });
-
-        const hasContentVisibility = typeof document !== 'undefined' &&
-            document.documentElement &&
-            'contentVisibility' in document.documentElement.style;
-        if (!hasContentVisibility && typeof IntersectionObserver === 'function') {
-            const io = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    isSectionRendered = entry.isIntersecting;
-                    syncLifecycle();
-                });
-            }, { rootMargin: '200px' });
-            io.observe(toolsSection);
-        }
+    if (canObserve) {
+        const io = new IntersectionObserver((entries) => {
+            if (entries[0]) {
+                isSectionRendered = entries[0].isIntersecting;
+                syncLifecycle();
+            }
+        }, { rootMargin: '250px' });
+        io.observe(toolsSection);
     }
 
     if (typeof document !== 'undefined') {
@@ -330,31 +327,25 @@ function initDynamicTelemetry() {
                 updateLatencyElements(latency);
             }
 
-            document.querySelectorAll('[data-telemetry="colo"]').forEach(el => {
-                el.textContent = data.colo || 'DFW';
-            });
-
-            document.querySelectorAll('[data-telemetry="region"]').forEach(el => {
-                el.textContent = data.city && data.country ? `${data.city}, ${data.country}` : 'DFW Metroplex';
-            });
-
-            document.querySelectorAll('[data-telemetry="tls"]').forEach(el => {
-                el.textContent = data.tlsVersion && data.tlsVersion !== 'unknown' ? data.tlsVersion : 'TLSv1.3';
-            });
-
-            document.querySelectorAll('[data-telemetry="protocol"]').forEach(el => {
-                el.textContent = data.httpProtocol && data.httpProtocol !== 'unknown' ? data.httpProtocol : 'HTTP/3';
-            });
-
-            document.querySelectorAll('[data-telemetry="asn"]').forEach(el => {
-                if (data.asOrganization && data.asOrganization !== 'unknown') {
-                    el.textContent = `AS${data.asn} (${data.asOrganization})`;
-                }
-            });
-
-            document.querySelectorAll('[data-telemetry="ray"]').forEach(el => {
-                if (data.ray && data.ray !== 'unknown') {
-                    el.textContent = data.ray;
+            const telemetryNodes = document.querySelectorAll('[data-telemetry]');
+            telemetryNodes.forEach(el => {
+                const key = el.getAttribute('data-telemetry');
+                if (key === 'colo') {
+                    el.textContent = data.colo || 'DFW';
+                } else if (key === 'region') {
+                    el.textContent = data.city && data.country ? `${data.city}, ${data.country}` : 'DFW Metroplex';
+                } else if (key === 'tls') {
+                    el.textContent = data.tlsVersion && data.tlsVersion !== 'unknown' ? data.tlsVersion : 'TLSv1.3';
+                } else if (key === 'protocol') {
+                    el.textContent = data.httpProtocol && data.httpProtocol !== 'unknown' ? data.httpProtocol : 'HTTP/3';
+                } else if (key === 'asn') {
+                    if (data.asOrganization && data.asOrganization !== 'unknown') {
+                        el.textContent = `AS${data.asn} (${data.asOrganization})`;
+                    }
+                } else if (key === 'ray') {
+                    if (data.ray && data.ray !== 'unknown') {
+                        el.textContent = data.ray;
+                    }
                 }
             });
         })
@@ -1036,7 +1027,6 @@ function initNodeInspector() {
         });
     }
 
-    populateNode(NODE_ORDER[0]);
     return { openNode, populateNode, closeTopLayer: () => closeTopLayer(dialog) };
 }
 
@@ -1638,36 +1628,6 @@ function initArchSpecDrawer() {
 // =================================================================
 if (typeof document !== 'undefined') {
     document.addEventListener('DOMContentLoaded', () => {
-        const supportsViewTimeline = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
-        if (!supportsViewTimeline && !window.sysPrefersReducedMotion) {
-            try {
-                const revealEngine = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                            revealEngine.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.05 });
-                document.querySelectorAll('.reveal-element').forEach(el => {
-                    if (
-                        el.id === 'case-studies-list' ||
-                        el.classList.contains('dispatch-console-grid') ||
-                        (typeof el.closest === 'function' && el.closest('#contact'))
-                    ) {
-                        el.classList.add('visible');
-                    } else {
-                        revealEngine.observe(el);
-                    }
-                });
-            } catch {
-                document.querySelectorAll('.reveal-element').forEach(el => el.classList.add('visible'));
-            }
-        } else {
-            document.querySelectorAll('.reveal-element').forEach(el => el.classList.add('visible'));
-        }
-
-        initParallaxArchitecture();
         initRescueVisualizer();
         runPipelineTelemetry();
         initLinkSecurity();
@@ -1765,23 +1725,31 @@ if (typeof document !== 'undefined') {
 
         sections.forEach(section => scrollSpyObserver.observe(section));
 
-        let isScrolling = false;
-        window.addEventListener('scroll', () => {
-            if (!isScrolling) {
-                window.requestAnimationFrame(() => {
-                    if (header) {
-                        window.scrollY > 40 ? header.classList.add('scrolled') : header.classList.remove('scrolled');
-                    }
-                    if (progressEl && !supportsScrollTimeline && !window.sysPrefersReducedMotion) {
-                        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-                        const pct = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-                        progressEl.style.transform = `scaleX(${pct})`;
-                    }
-                    isScrolling = false;
-                });
-                isScrolling = true;
-            }
-        }, { passive: true });
+        const needsProgressFallback = Boolean(progressEl && !supportsScrollTimeline && !window.sysPrefersReducedMotion);
+        if (header || needsProgressFallback) {
+            let isScrolling = false;
+            let headerScrolled = false;
+            window.addEventListener('scroll', () => {
+                if (!isScrolling) {
+                    window.requestAnimationFrame(() => {
+                        if (header) {
+                            const nextScrolled = window.scrollY > 40;
+                            if (nextScrolled !== headerScrolled) {
+                                headerScrolled = nextScrolled;
+                                header.classList.toggle('scrolled', nextScrolled);
+                            }
+                        }
+                        if (needsProgressFallback) {
+                            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                            const pct = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+                            progressEl.style.transform = `scaleX(${pct})`;
+                        }
+                        isScrolling = false;
+                    });
+                    isScrolling = true;
+                }
+            }, { passive: true });
+        }
     });
 }
 
