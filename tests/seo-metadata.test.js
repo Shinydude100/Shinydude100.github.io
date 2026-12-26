@@ -150,13 +150,29 @@ describe('Google SERP <title>, <meta name="description"> & Social/Canonical Pari
                 directives.get('default-src').includes("'none'")
         ).toBe(true);
         expect(directives.get('script-src')).toContain("'self'");
-        expect(directives.get('script-src')).toContain("'inline-speculation-rules'");
+        expect(directives.get('script-src')).not.toContain("'inline-speculation-rules'");
         expect(directives.get('style-src')).toContain("'self'");
         expect(directives.get('font-src')).toContain("'self'");
         expect(
             directives.get('form-action').includes("'self'") ||
                 directives.get('form-action').includes("'none'")
         ).toBe(true);
+
+        expect(parsedDoc.querySelector('script[type="speculationrules"]')).toBeNull();
+        const specRulesPath = path.join(__dirname, '..', 'assets', 'speculation-rules.json');
+        expect(fs.existsSync(specRulesPath)).toBe(true);
+        const specRules = JSON.parse(fs.readFileSync(specRulesPath, 'utf8'));
+        expect(Array.isArray(specRules.prefetch)).toBe(true);
+        const ruleJson = JSON.stringify(specRules);
+        expect(ruleJson).toContain('"eagerness":"moderate"');
+        expect(ruleJson).toContain('"/admin"');
+        expect(ruleJson).toContain('"/admin/*"');
+        expect(ruleJson).toContain('"/api"');
+        expect(ruleJson).toContain('"/api/*"');
+
+        const headersTxt = fs.readFileSync(path.join(__dirname, '..', '_headers'), 'utf8');
+        expect(headersTxt).toContain('Speculation-Rules: "/assets/speculation-rules.json"');
+        expect(headersTxt).not.toContain("'inline-speculation-rules'");
 
         expect(parsedDoc.head.querySelector('link[rel="alternate"][type="application/ld+json"][href="/schema.jsonld"]')).not.toBeNull();
         expect(parsedDoc.head.querySelector('link[rel="mcp"][href="/mcp"]')).not.toBeNull();

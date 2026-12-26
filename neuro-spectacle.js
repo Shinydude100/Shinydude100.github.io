@@ -1,6 +1,6 @@
 // =================================================================
 // daca.me — High-Impact Silicon, Light-Transport & Scale Spectacle Engine
-// 1. Hero Stage: WebGL2 GLSL Shader + Additive HDR Curved Fiber-Optic / Shockwave Renderer
+// 1. Hero Stage: 2D CAD Hardware Topology & EOL Swap Light-Transport Renderer
 // 2. Bento X-Ray: Graphical SVG Fluoroscope IC Die, PCB Traces & Live Waveforms (Zero Text Boxes)
 // 3. Scale Scrubber: Continuous 9-Orders-of-Magnitude (3.0 ns -> 1.42 s) Hardware-to-WAN Zoom
 // 4. Tactile Audio: Opt-In Web Audio API Mechanical Detent & Harmonic Synthesis (0 KB Assets)
@@ -407,7 +407,8 @@ function initTactileAudio() {
 // =================================================================
 const XRAY_NODE_IDS = ['node-01', 'node-03', 'node-02', 'node-rx1', 'node-rx2'];
 
-function initXrayLens(audioApi) {
+function initXrayLens(audioApi, options = {}) {
+  const deferMount = Boolean(options && options.deferMount);
   const toggleBtn = document.getElementById('neuro-xray-toggle');
   const stateBadge = document.getElementById('neuro-xray-state');
   const cards = Array.from(
@@ -415,20 +416,16 @@ function initXrayLens(audioApi) {
   );
 
   const rectCache = new Map();
-  let resizeObs = null;
+  const mountedCards = new WeakSet();
+  let allMounted = false;
 
-  if (typeof ResizeObserver === 'function') {
-    resizeObs = new ResizeObserver((entries) => {
-      for (let i = 0; i < entries.length; i++) {
-        const target = entries[i].target;
-        rectCache.set(target, target.getBoundingClientRect());
-      }
-    });
-  }
-
-  cards.forEach((card) => {
+  function mountCardXray(card) {
+    if (mountedCards.has(card)) return;
     const nodeId = card.getAttribute('data-node-id');
-    if (!XRAY_NODE_IDS.includes(nodeId) || card.querySelector('.card-xray-layer')) return;
+    if (!XRAY_NODE_IDS.includes(nodeId) || card.querySelector('.card-xray-layer')) {
+      mountedCards.add(card);
+      return;
+    }
 
     const layer = document.createElement('div');
     layer.className = 'card-xray-layer';
@@ -437,12 +434,23 @@ function initXrayLens(audioApi) {
     const schematicSvg = buildGraphicalSchematicSvg(nodeId);
     layer.appendChild(schematicSvg);
     card.appendChild(layer);
+    mountedCards.add(card);
+  }
 
-    if (resizeObs) {
-      resizeObs.observe(card);
+  function mountAllXrayCards() {
+    if (allMounted) return;
+    allMounted = true;
+    for (let i = 0; i < cards.length; i++) {
+      mountCardXray(cards[i]);
     }
+  }
+
+  cards.forEach((card) => {
+    const nodeId = card.getAttribute('data-node-id');
+    if (!XRAY_NODE_IDS.includes(nodeId)) return;
 
     card.addEventListener('pointerenter', () => {
+      mountCardXray(card);
       rectCache.set(card, card.getBoundingClientRect());
     });
 
@@ -456,9 +464,26 @@ function initXrayLens(audioApi) {
     });
   });
 
+  if (typeof window !== 'undefined' && cards.length > 0) {
+    window.addEventListener('resize', () => {
+      rectCache.clear();
+    }, { passive: true });
+  }
+
+  if (deferMount) {
+    if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(mountAllXrayCards, { timeout: 150 });
+    } else {
+      setTimeout(mountAllXrayCards, 32);
+    }
+  } else {
+    mountAllXrayCards();
+  }
+
   let fullMode = false;
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
+      mountAllXrayCards();
       fullMode = !fullMode;
       toggleBtn.setAttribute('aria-pressed', fullMode ? 'true' : 'false');
       if (stateBadge) {
@@ -481,90 +506,8 @@ function initXrayLens(audioApi) {
 }
 
 // =================================================================
-// 3. Hero Stage: WebGL2 GLSL Light-Field Backdrop + HDR Curved Arterial Conduit Engine
+// 3. Hero Stage: 2D CAD Hardware Topology & EOL Swap Light-Transport Renderer
 // =================================================================
-function initWebglBackdropShader(gl) {
-  const vsSource = `#version 300 es
-    in vec2 a_pos;
-    out vec2 v_uv;
-    void main() {
-      v_uv = a_pos * 0.5 + 0.5;
-      gl_Position = vec4(a_pos, 0.0, 1.0);
-    }`;
-  const fsSource = `#version 300 es
-    precision highp float;
-    in vec2 v_uv;
-    uniform float u_time;
-    uniform vec2 u_shock;
-    uniform float u_shockRadius;
-    out vec4 outColor;
-    void main() {
-      vec2 uv = v_uv;
-      float waveA = sin(uv.x * 8.5 + u_time * 0.65) * cos(uv.y * 6.5 - u_time * 0.48);
-      float waveB = sin((uv.x + uv.y) * 11.0 - u_time * 0.38);
-      float caustic = max(0.0, waveA * 0.65 + waveB * 0.35);
-      float cyanPool = smoothstep(0.74, -0.15, length(uv - vec2(0.58, 0.46)));
-      float amberPool = smoothstep(0.58, -0.1, length(uv - vec2(0.76, 0.54)));
-      vec3 col = vec3(0.015, 0.065, 0.12) * cyanPool
-               + vec3(0.11, 0.072, 0.012) * amberPool * 0.65
-               + vec3(0.0, 0.14, 0.19) * caustic * 0.28;
-      if (u_shockRadius > 0.0) {
-        float d = length(uv - u_shock);
-        float ringGold = exp(-abs(d - u_shockRadius) * 30.0);
-        float ringCyan = exp(-abs(d - u_shockRadius * 0.84) * 36.0);
-        col += vec3(0.99, 0.85, 0.24) * ringGold * 0.62 + vec3(0.13, 0.83, 0.93) * ringCyan * 0.34;
-      }
-      outColor = vec4(col, 1.0);
-    }`;
-
-  function compile(type, src) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      gl.deleteShader(s);
-      return null;
-    }
-    return s;
-  }
-
-  const vs = compile(gl.VERTEX_SHADER, vsSource);
-  const fs = compile(gl.FRAGMENT_SHADER, fsSource);
-  if (!vs || !fs) return null;
-
-  const prog = gl.createProgram();
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(
-    gl.ARRAY_BUFFER,
-    new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-    gl.STATIC_DRAW
-  );
-  const loc = gl.getAttribLocation(prog, 'a_pos');
-  const uTime = gl.getUniformLocation(prog, 'u_time');
-  const uShock = gl.getUniformLocation(prog, 'u_shock');
-  const uShockRadius = gl.getUniformLocation(prog, 'u_shockRadius');
-
-  return {
-    draw(timeSec, shockXNorm, shockYNorm, shockRadNorm, w, h) {
-      gl.viewport(0, 0, w, h);
-      gl.useProgram(prog);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      gl.uniform1f(uTime, timeSec);
-      gl.uniform2f(uShock, shockXNorm, 1.0 - shockYNorm);
-      gl.uniform1f(uShockRadius, shockRadNorm);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-    }
-  };
-}
-
 const EMPTY_DASH = [];
 const STANDBY_DASH = [5, 6];
 const VRRP_DASH = [3, 4];
@@ -676,7 +619,8 @@ const WAN_TOPOLOGY_EDGES = [
   [27, 28, ROLE_ACCESS_LEAF, -1]
 ];
 
-function initNeuroCanvas(audioApi) {
+function initNeuroCanvas(audioApi, options = {}) {
+  const { deferInitialDraw = false, initialWidth = 0, initialHeight = 0 } = options;
   const canvas = document.getElementById('neuro-synapse-canvas');
   const heroSection = document.getElementById('hero');
   const faultBtn = document.getElementById('neuro-fault-btn');
@@ -685,11 +629,9 @@ function initNeuroCanvas(audioApi) {
 
   if (!canvas || typeof canvas.getContext !== 'function') return null;
 
-  // Crisp 2D Swiss CAD wireframe stage (WebGL2 soft caustic underlay removed to preserve flat #080c12 surface)
+  // Crisp 2D Swiss CAD wireframe stage
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-
-  const glShader = null;
 
   const motionMql =
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
@@ -709,12 +651,13 @@ function initNeuroCanvas(audioApi) {
   const nodeVm = new Float32Array(NODE_COUNT);
   const nodeRefractory = new Int16Array(NODE_COUNT);
   const nodeSevered = new Uint8Array(NODE_COUNT);
-  const nodeDegree = new Uint8Array(NODE_COUNT);
 
   const edgeFrom = [];
   const edgeTo = [];
   const edgeRole = [];
   const edgeCurveSign = [];
+  const edgeCpX = new Float32Array(WAN_TOPOLOGY_EDGES.length);
+  const edgeCpY = new Float32Array(WAN_TOPOLOGY_EDGES.length);
 
   const spikeActive = new Uint8Array(MAX_SPIKES);
   const spikeEdge = new Int16Array(MAX_SPIKES);
@@ -725,6 +668,9 @@ function initNeuroCanvas(audioApi) {
 
   let width = 1280;
   let height = 720;
+  let canvasSized = false;
+  let didInitialDraw = false;
+  let heroRect = null;
   let pointerX = -9999;
   let pointerY = -9999;
   let userPaused = false;
@@ -773,7 +719,6 @@ function initNeuroCanvas(audioApi) {
       nodeVm[i] = spec.tier <= 2 ? 0.58 + neuroSecureRandom() * 0.25 : 0.32 + neuroSecureRandom() * 0.38;
       nodeRefractory[i] = 0;
       nodeSevered[i] = 0;
-      nodeDegree[i] = 0;
     }
 
     edgeFrom.length = 0;
@@ -787,8 +732,6 @@ function initNeuroCanvas(audioApi) {
       edgeTo.push(def[1]);
       edgeRole.push(def[2]);
       edgeCurveSign.push(def[3]);
-      nodeDegree[def[0]]++;
-      nodeDegree[def[1]]++;
     }
 
     // Seed initial steady-state WAN-A -> CORE-01 -> VLAN packets so frame 0 is immediately alive
@@ -804,21 +747,27 @@ function initNeuroCanvas(audioApi) {
     }
   }
 
-  function resizeCanvas() {
+  function resizeCanvas(prefetchedW, prefetchedH) {
     if (!heroSection) return;
-    const rect = heroSection.getBoundingClientRect();
-    width = Math.min(2560, Math.max(320, Math.round(rect.width || window.innerWidth || 1280)));
-    height = Math.min(1600, Math.max(360, Math.round(rect.height || window.innerHeight || 720)));
+    let rawW = typeof prefetchedW === 'number' && prefetchedW > 0 ? prefetchedW : 0;
+    let rawH = typeof prefetchedH === 'number' && prefetchedH > 0 ? prefetchedH : 0;
+    if (!rawW || !rawH) {
+      rawW = heroSection.clientWidth || 0;
+      rawH = heroSection.clientHeight || 0;
+    }
+    if (!rawW || !rawH) {
+      const rect = heroSection.getBoundingClientRect();
+      rawW = rect.width;
+      rawH = rect.height;
+    }
+    width = Math.min(2560, Math.max(320, Math.round(rawW || window.innerWidth || 1280)));
+    height = Math.min(1600, Math.max(360, Math.round(rawH || window.innerHeight || 720)));
     const dpr = width < 768 ? 1 : Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (glShader) {
-      const glScale = Math.min(1, dpr * 0.5);
-      glShader.canvas.width = Math.max(160, Math.round(width * glScale));
-      glShader.canvas.height = Math.max(120, Math.round(height * glScale));
-    }
-    if (prefersReduced || userPaused) {
+    canvasSized = true;
+    if (didInitialDraw && (prefersReduced || userPaused)) {
       renderFrame();
     }
   }
@@ -862,20 +811,6 @@ function initNeuroCanvas(audioApi) {
         emitted++;
       }
     }
-  }
-
-  function curveControlPoint(ax, ay, bx, by, sign) {
-    const mx = (ax + bx) * 0.5;
-    const my = (ay + by) * 0.5;
-    const dx = bx - ax;
-    const dy = by - ay;
-    const len = Math.sqrt(dx * dx + dy * dy) || 1;
-    const invLen = 1 / len;
-    const bend = Math.min(24, len * 0.13) * sign;
-    return {
-      cx: mx - dy * invLen * bend,
-      cy: my + dx * invLen * bend
-    };
   }
 
   function drawGatewayDiamond(cx, cy, r) {
@@ -1017,7 +952,17 @@ function initNeuroCanvas(audioApi) {
       const ay = nodeY[a] * height;
       const bx = nodeX[b] * width;
       const by = nodeY[b] * height;
-      const cp = curveControlPoint(ax, ay, bx, by, edgeCurveSign[e]);
+      const mx = (ax + bx) * 0.5;
+      const my = (ay + by) * 0.5;
+      const dx = bx - ax;
+      const dy = by - ay;
+      const len = Math.sqrt(dx * dx + dy * dy) || 1;
+      const invLen = 1 / len;
+      const bend = Math.min(24, len * 0.13) * edgeCurveSign[e];
+      const cpx = mx - dy * invLen * bend;
+      const cpy = my + dx * invLen * bend;
+      edgeCpX[e] = cpx;
+      edgeCpY[e] = cpy;
       const severed = isEdgeSevered(e);
       const failoverActive = isFailoverTrunk(e);
       const standbyIdle = severedNodeIdx < 0 && isStandbyRole(role);
@@ -1036,7 +981,7 @@ function initNeuroCanvas(audioApi) {
       ctx.beginPath();
       if (typeof ctx.quadraticCurveTo === 'function') {
         ctx.moveTo(ax, ay);
-        ctx.quadraticCurveTo(cp.cx, cp.cy, bx, by);
+        ctx.quadraticCurveTo(cpx, cpy, bx, by);
       } else {
         ctx.moveTo(ax, ay);
         ctx.lineTo(bx, by);
@@ -1104,25 +1049,20 @@ function initNeuroCanvas(audioApi) {
       const ay = nodeY[a] * height;
       const bx = nodeX[b] * width;
       const by = nodeY[b] * height;
-      const cp = curveControlPoint(
-        edgeFrom[e] === a ? ax : bx,
-        edgeFrom[e] === a ? ay : by,
-        edgeFrom[e] === a ? bx : ax,
-        edgeFrom[e] === a ? by : ay,
-        edgeCurveSign[e]
-      );
+      const cpx = edgeCpX[e];
+      const cpy = edgeCpY[e];
 
       const t = spikeProgress[s];
       const invT = 1 - t;
-      const sx = invT * invT * ax + 2 * invT * t * cp.cx + t * t * bx;
-      const sy = invT * invT * ay + 2 * invT * t * cp.cy + t * t * by;
+      const sx = invT * invT * ax + 2 * invT * t * cpx + t * t * bx;
+      const sy = invT * invT * ay + 2 * invT * t * cpy + t * t * by;
       const rerouted = spikeRerouted[s] === 1;
 
       if (t > 0.03) {
         const t1 = t - 0.03;
         const inv1 = 1 - t1;
-        const wx1 = inv1 * inv1 * ax + 2 * inv1 * t1 * cp.cx + t1 * t1 * bx;
-        const wy1 = inv1 * inv1 * ay + 2 * inv1 * t1 * cp.cy + t1 * t1 * by;
+        const wx1 = inv1 * inv1 * ax + 2 * inv1 * t1 * cpx + t1 * t1 * bx;
+        const wy1 = inv1 * inv1 * ay + 2 * inv1 * t1 * cpy + t1 * t1 * by;
         ctx.strokeStyle = rerouted ? '#f59e0b' : '#22d3ee';
         ctx.lineWidth = 1.1;
         ctx.globalAlpha = rerouted ? 0.48 : 0.34;
@@ -1310,6 +1250,7 @@ function initNeuroCanvas(audioApi) {
     if (audioApi && typeof audioApi.playRerouteLock === 'function') {
       audioApi.playRerouteLock();
     }
+    if (!canvasSized) resizeCanvas();
     renderFrame();
 
     faultTimerId = setTimeout(() => {
@@ -1328,8 +1269,22 @@ function initNeuroCanvas(audioApi) {
   }
 
   buildTopology();
-  resizeCanvas();
-  renderFrame();
+  const deferredFrame =
+    deferInitialDraw && typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function';
+  if (deferredFrame) {
+    window.requestAnimationFrame(() => {
+      if (!canvasSized) resizeCanvas(initialWidth, initialHeight);
+      if (!didInitialDraw) {
+        renderFrame();
+        didInitialDraw = true;
+      }
+      syncLoop();
+    });
+  } else {
+    resizeCanvas(initialWidth, initialHeight);
+    renderFrame();
+    didInitialDraw = true;
+  }
 
   if (faultBtn) {
     faultBtn.addEventListener('click', () => {
@@ -1368,11 +1323,20 @@ function initNeuroCanvas(audioApi) {
 
   if (heroSection) {
     heroSection.addEventListener(
+      'pointerenter',
+      () => {
+        heroRect = heroSection.getBoundingClientRect();
+      },
+      { passive: true }
+    );
+    heroSection.addEventListener(
       'pointermove',
       (e) => {
-        const rect = heroSection.getBoundingClientRect();
-        pointerX = e.clientX - rect.left;
-        pointerY = e.clientY - rect.top;
+        if (!heroRect) {
+          heroRect = heroSection.getBoundingClientRect();
+        }
+        pointerX = e.clientX - heroRect.left;
+        pointerY = e.clientY - heroRect.top;
       },
       { passive: true }
     );
@@ -1391,12 +1355,20 @@ function initNeuroCanvas(audioApi) {
     window.addEventListener(
       'resize',
       () => {
+        heroRect = null;
         if (!resizeRaf && typeof window.requestAnimationFrame === 'function') {
           resizeRaf = window.requestAnimationFrame(() => {
             resizeRaf = 0;
             resizeCanvas();
           });
         }
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (heroRect) heroRect = null;
       },
       { passive: true }
     );
@@ -1439,7 +1411,9 @@ function initNeuroCanvas(audioApi) {
     });
   }
 
-  syncLoop();
+  if (!deferredFrame) {
+    syncLoop();
+  }
 
   return {
     injectFault,
@@ -1551,7 +1525,8 @@ function formatLogTime(norm) {
   return { expLabel: `10${expStr} s`, human };
 }
 
-function initScaleInstrument(audioApi) {
+function initScaleInstrument(audioApi, options = {}) {
+  const { deferInitialDraw = false } = options;
   const slider = document.getElementById('scale-scrubber');
   const canvas = document.getElementById('scale-zoom-canvas');
   if (!slider || !canvas || typeof canvas.getContext !== 'function') return null;
@@ -1573,6 +1548,7 @@ function initScaleInstrument(audioApi) {
   let currentNorm = 0;
   let activeDomainIdx = 0;
   let animPhase = 0;
+  let hasDrawnScale = false;
 
   function syncSliderCssProps() {
     slider.style.setProperty('--attr-min', slider.min || '0');
@@ -1947,7 +1923,7 @@ function initScaleInstrument(audioApi) {
     ctx.globalAlpha = 1;
   }
 
-  function applyScaleValue(rawVal, playDetentSound) {
+  function applyScaleValue(rawVal, playDetentSound, shouldDraw = true) {
     const clamped = Math.max(0, Math.min(1000, Number(rawVal) || 0));
     slider.value = String(clamped);
     syncSliderCssProps();
@@ -1981,34 +1957,69 @@ function initScaleInstrument(audioApi) {
       }
     });
 
+    if (shouldDraw) {
+      animPhase += 0.25;
+      renderScaleCanvas(currentNorm, animPhase);
+      hasDrawnScale = true;
+    }
+  }
+
+  function ensureScaleDrawn() {
+    if (hasDrawnScale) return;
     animPhase += 0.25;
     renderScaleCanvas(currentNorm, animPhase);
+    hasDrawnScale = true;
   }
 
   slider.addEventListener('input', () => {
-    applyScaleValue(slider.value, true);
+    applyScaleValue(slider.value, true, true);
   });
 
   detentBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = Number(btn.getAttribute('data-scale-stop')) || 0;
-      applyScaleValue(target, true);
+      applyScaleValue(target, true, true);
     });
   });
 
-  applyScaleValue(slider.value, false);
+  applyScaleValue(slider.value, false, !deferInitialDraw);
+
+  if (deferInitialDraw) {
+    const scaleHost = document.getElementById('scale-instrument') || canvas;
+    if (typeof IntersectionObserver === 'function' && scaleHost) {
+      const scaleIo = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            ensureScaleDrawn();
+            scaleIo.disconnect();
+          }
+        },
+        { rootMargin: '250px' }
+      );
+      scaleIo.observe(scaleHost);
+    } else {
+      ensureScaleDrawn();
+    }
+  }
 
   return {
-    setScale: (val) => applyScaleValue(val, false),
+    setScale: (val) => applyScaleValue(val, false, true),
     getActiveDomainIndex: () => activeDomainIdx
   };
 }
 
 function initNeuroSpectacle() {
+  const heroEl = document.getElementById('hero');
+  const initW = heroEl ? heroEl.clientWidth || 0 : 0;
+  const initH = heroEl ? heroEl.clientHeight || 0 : 0;
   const audioApi = initTactileAudio();
-  const xrayApi = initXrayLens(audioApi);
-  const canvasApi = initNeuroCanvas(audioApi);
-  const scaleApi = initScaleInstrument(audioApi);
+  const xrayApi = initXrayLens(audioApi, { deferMount: true });
+  const canvasApi = initNeuroCanvas(audioApi, {
+    deferInitialDraw: true,
+    initialWidth: initW,
+    initialHeight: initH
+  });
+  const scaleApi = initScaleInstrument(audioApi, { deferInitialDraw: true });
   return { audioApi, xrayApi, canvasApi, scaleApi };
 }
 
