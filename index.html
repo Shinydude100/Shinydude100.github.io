@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; upgrade-insecure-requests;">
 
 <title>Hugo Luna | Systems &amp; Security Architect · Irving &amp; DFW, TX</title>
 <meta name="description" content="Minimize network downtime and hardware bottlenecks. High-uptime business networks, 24h stress-tested custom workstations, and Irving/DFW IT consulting.">
@@ -125,9 +125,9 @@
 <link rel="expect" href="#hero" blocking="render">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" fetchpriority="low" crossorigin>
 <link rel="stylesheet" href="/assets/core.css">
-<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/critical.css">
 </head>
 <body>
 <div id="scroll-progress" aria-hidden="true"></div>
@@ -288,6 +288,7 @@ I help businesses, studios, and engineering teams fix fragile infrastructure, sl
 </div>
 </section>
 
+<link rel="stylesheet" href="/assets/home.css">
 <section id="scale-instrument" class="scale-instrument-section" aria-labelledby="scale-instrument-heading">
 <div class="container">
     <div class="scale-instrument-shell">

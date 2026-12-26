@@ -535,6 +535,52 @@
     }, true);
 
     initIntentPrefetch();
+    initServiceWorker();
+  }
+
+  function initServiceWorker() {
+    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator) || !navigator.serviceWorker) {
+      return;
+    }
+    const loc = window.location;
+    if (!loc) return;
+    const isLocalhost = loc.hostname === 'localhost' || loc.hostname === '127.0.0.1';
+    if (loc.protocol !== 'https:' && !isLocalhost) return;
+    const pathname = loc.pathname || '/';
+    if (pathname === '/admin' || pathname.startsWith('/admin/')) return;
+
+    // Respect route-level CSP meta tags (e.g. protected routes still enforcing worker-src 'none')
+    const cspMeta = document.head
+      ? document.head.querySelector('meta[http-equiv="Content-Security-Policy"]')
+      : null;
+    if (cspMeta && /worker-src\s+[^;]*'none'/i.test(cspMeta.getAttribute('content') || '')) {
+      return;
+    }
+
+    const registerWorker = () => {
+      try {
+        const result = navigator.serviceWorker.register('/sw.js', { scope: '/' });
+        if (result && typeof result.catch === 'function') {
+          result.catch(() => {});
+        }
+      } catch {
+        // Ignore environments without Service Worker support
+      }
+    };
+
+    const scheduleRegister = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(registerWorker, { timeout: 1500 });
+      } else {
+        setTimeout(registerWorker, 0);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleRegister();
+    } else {
+      window.addEventListener('load', scheduleRegister, { once: true });
+    }
   }
 
   if (document.readyState === 'loading') {
