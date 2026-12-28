@@ -154,7 +154,57 @@
               }
             }
           ]
-        }
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": 5,
+          "reviewCount": 5
+        },
+        "review": [
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Marce B." },
+            "datePublished": "2026-09-25",
+            "inLanguage": "en",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+            "reviewBody": "If you need computer work done, Hugo is the absolute best. He doesn't just fix the problem; he makes sure you understand what went wrong and exactly how it’s being resolved. I love that he takes the time to offer extra information and suggest alternative products that might work better for my setup. Finding reliable tech support with impeccable customer service and highly competitive prices is hard to do, but he nails it every single time."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Tanya C." },
+            "datePublished": "2026-12-22",
+            "inLanguage": "en",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+            "reviewBody": "He was able to figure out what was wrong with my son's computer quickly after another company missed it. He was professional and very knowledgeable! I will definitely be using him for all of my future tech needs."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Celia B." },
+            "datePublished": "2026-09-27",
+            "inLanguage": "en",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+            "reviewBody": "I highly recommend this AMAZING, Engineer he take care of all my business computers for more then 10 yrs, his skills are very impressive, always with very reasonable prices and a big smile!!!"
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Eddie B." },
+            "datePublished": "2026-12-20",
+            "inLanguage": "en",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+            "reviewBody": "We call hugo to come out and help us with ur laptop and we'll he did has us back up and running in no time thank you hugo great service"
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Jason U." },
+            "datePublished": "2026-10-14",
+            "inLanguage": "en",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+            "reviewBody": "Excellent and fast service. Definitely recommend!"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -211,11 +261,12 @@
       </a>
       <nav class="nav-links-bar" aria-label="Support Navigation">
         <a href="/" data-i18n="nav.main">daca.me Main Lab</a>
+        <a href="#who-i-help" data-i18n="nav.who">Who I Help</a>
         <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
         <a href="#quote-estimator" data-i18n="nav.quote">Quote Estimator</a>
         <a href="#book" data-i18n="nav.book">Live Booking</a>
         <a href="#faq">FAQ</a>
-        <a href="/DaedalusX64/">DaedalusX64 Lab</a>
       </nav>
       <div class="nav-actions">
         <div class="lang-toggle" role="group" aria-label="Language / Idioma">
@@ -261,11 +312,29 @@
             </a>
           </div>
 
-          <div class="trust-strip">
-            <span data-i18n="trust.onsite">✔ On-Site &amp; Remote Available</span>
-            <span data-i18n="trust.exp">✔ 10+ Years Systems Experience</span>
-            <span data-i18n="trust.pricing">✔ Transparent Pricing Before Work Starts</span>
-            <span data-i18n="trust.bilingual">✔ Bilingual (English / Español)</span>
+          <ul class="trust-strip" aria-label="Trust and pricing guarantees">
+            <li class="trust-pill">
+              <strong data-i18n="trust.p1Head">Flat-Rate From $49</strong>
+              <span data-i18n="trust.p1Sub">Upfront diagnostic &amp; repair quote · $0 surprise fees</span>
+            </li>
+            <li class="trust-pill">
+              <strong data-i18n="trust.p2Head">Local Irving &amp; DFW</strong>
+              <span data-i18n="trust.p2Sub">$0 travel in Irving &amp; Las Colinas · On-site or remote</span>
+            </li>
+            <li class="trust-pill">
+              <strong data-i18n="trust.p3Head">Bilingual EN / Español</strong>
+              <span data-i18n="trust.p3Sub">Plain-language answers with zero tech jargon</span>
+            </li>
+            <li class="trust-pill">
+              <strong data-i18n="trust.p4Head">5.0 ★ Google Rated</strong>
+              <span data-i18n="trust.p4Sub">10+ years systems experience · Zero monthly lock-in</span>
+            </li>
+          </ul>
+          <div class="trust-fast-bar">
+            <span data-i18n="trust.fastLabel">Fast dispatch:</span>
+            <a href="sms:9724457413" class="trust-fast-link" data-i18n="trust.fastSms">Text (972) 445-7413</a>
+            <span aria-hidden="true">·</span>
+            <a href="#quote-estimator" class="trust-fast-link" data-i18n="trust.fastQuote">Preview Flat-Rate Quote →</a>
           </div>
         </div>
 
@@ -298,6 +367,103 @@
             <strong>EN / ES</strong>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- No-Lock-In / Anti-MSP Promise -->
+    <section class="promise-section" id="no-lock-in" aria-labelledby="promise-heading">
+      <div class="promise-head">
+        <div class="section-title" data-i18n="promise.kicker">// NO-LOCK-IN / ANTI-MSP PROMISE</div>
+        <h2 id="promise-heading" data-i18n="promise.heading">No Monthly IT Contracts. Just Honest, Flat-Rate Fixes.</h2>
+        <p data-i18n="promise.lead">Most IT companies push small offices into recurring Managed Service Provider (MSP) retainers, while big-box counters follow scripted upsells. Here, you get enterprise-grade skill with neighborhood care: work 1-on-1 directly with the technician diagnosing your system and pay only when you actually need help.</p>
+      </div>
+      <ul class="promise-grid">
+        <li class="promise-item">
+          <strong data-i18n="promise.i1Title">Flat-Rate Transparency</strong>
+          <p data-i18n="promise.i1Desc">Exact labor price quoted upfront before any screwdriver turns or remote session starts.</p>
+        </li>
+        <li class="promise-item">
+          <strong data-i18n="promise.i2Title">$0 Monthly Retainers</strong>
+          <p data-i18n="promise.i2Desc">Zero MSP contracts, zero auto-renewing plans, and zero vendor lock-in.</p>
+        </li>
+        <li class="promise-item">
+          <strong data-i18n="promise.i3Title">Zero Surprise Upsells</strong>
+          <p data-i18n="promise.i3Desc">Replacement parts (only if needed) are quoted at exact retail cost before purchase.</p>
+        </li>
+        <li class="promise-item">
+          <strong data-i18n="promise.i4Title">Direct With Your Technician</strong>
+          <p data-i18n="promise.i4Desc">No call-center scripts or junior handoffs—Hugo explains the root cause in plain English or Spanish.</p>
+        </li>
+      </ul>
+      <div class="promise-actions">
+        <a href="#quote-estimator" class="btn btn-outline" data-i18n="promise.ctaQuote">Preview Flat-Rate Estimate →</a>
+        <a href="#book" class="btn btn-primary" data-i18n="promise.ctaBook">Book One-Time Service</a>
+      </div>
+    </section>
+
+    <!-- Who I Help Packaging Section -->
+    <section class="audience-section" id="who-i-help" aria-labelledby="audience-heading">
+      <div class="section-title" data-i18n="who.kicker">// WHO I HELP</div>
+      <h2 id="audience-heading" class="section-heading" data-i18n="who.heading">Built for Homes, Remote Desks &amp; Local Irving Businesses</h2>
+      <p class="section-lead" data-i18n="who.lead">Clear, practical help tailored to how you actually use your technology—without bloated service bundles.</p>
+
+      <div class="audience-grid">
+        <article class="card audience-card">
+          <header>
+            <div class="card-num" data-i18n="who1.num">01 // HOME &amp; PERSONAL</div>
+            <h3 data-i18n="who1.title">Home &amp; Personal PCs / Macs</h3>
+          </header>
+          <div>
+            <p data-i18n="who1.desc">Give slow family laptops and personal computers a clean, fast second life without buying a new machine.</p>
+            <ul class="card-checklist">
+              <li data-i18n="who1.li1">Slowdown tune-ups, NVMe SSD &amp; RAM upgrades</li>
+              <li data-i18n="who1.li2">Clean OS installs &amp; healthy-drive data transfers</li>
+              <li data-i18n="who1.li3">Malware, adware &amp; startup bloatware cleanup</li>
+            </ul>
+          </div>
+          <footer class="card-footer">
+            <span class="price" data-i18n="who1.price">From $49–$99</span>
+            <a href="#book" class="btn btn-outline btn-sm" data-select-service="Computer Repair &amp; Diagnostic" data-i18n="who1.cta">Book Home Repair</a>
+          </footer>
+        </article>
+
+        <article class="card audience-card">
+          <header>
+            <div class="card-num" data-i18n="who2.num">02 // REMOTE &amp; HOME OFFICE</div>
+            <h3 data-i18n="who2.title">Remote Workers &amp; Home Offices</h3>
+          </header>
+          <div>
+            <p data-i18n="who2.desc">Keep video calls steady, desk docks reliable, and work files backed up so tech snags never derail your day.</p>
+            <ul class="card-checklist">
+              <li data-i18n="who2.li1">Wi-Fi 6/6E mesh stability &amp; dead-zone fixes</li>
+              <li data-i18n="who2.li2">Dual-monitor, USB-C / Thunderbolt dock &amp; webcam fixes</li>
+              <li data-i18n="who2.li3">Verified backups &amp; practical home-office security hygiene</li>
+            </ul>
+          </div>
+          <footer class="card-footer">
+            <span class="price" data-i18n="who2.price">$49 Remote · $129 On-Site</span>
+            <a href="#book" class="btn btn-outline btn-sm" data-select-service="Wi-Fi &amp; Mesh Network Setup" data-i18n="who2.cta">Fix Home Office</a>
+          </footer>
+        </article>
+
+        <article class="card audience-card">
+          <header>
+            <div class="card-num" data-i18n="who3.num">03 // IRVING &amp; DFW SMALL BUSINESS</div>
+            <h3 data-i18n="who3.title">Small Local Businesses in Irving / DFW</h3>
+          </header>
+          <div>
+            <p data-i18n="who3.desc">On-demand senior troubleshooting for local offices, clinics, and shops—with zero monthly MSP retainer.</p>
+            <ul class="card-checklist">
+              <li data-i18n="who3.li1">Workstation troubleshooting &amp; Windows 11 Pro setups</li>
+              <li data-i18n="who3.li2">Office network, shared printer &amp; NAS storage fixes</li>
+              <li data-i18n="who3.li3">Practical security basics &amp; guest Wi-Fi isolation ($0 lock-in)</li>
+            </ul>
+          </div>
+          <footer class="card-footer">
+            <span class="price" data-i18n="who3.price">$129 Flat · $0 Retainer</span>
+            <a href="#book" class="btn btn-outline btn-sm" data-select-service="Wi-Fi &amp; Mesh Network Setup" data-i18n="who3.cta">Book Office Visit</a>
+          </footer>
+        </article>
       </div>
     </section>
 
@@ -373,6 +539,68 @@
             <span class="price">$149</span>
             <a href="#book" class="btn btn-outline btn-sm" data-select-service="Custom PC / Workstation Build" data-i18n="card4.cta">Build PC</a>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Verified Google Reviews Social-Proof Block -->
+    <section class="reviews-section" id="reviews" aria-labelledby="reviews-heading">
+      <div class="reviews-header">
+        <div>
+          <div class="section-title" data-i18n="reviews.kicker">// VERIFIED GOOGLE BUSINESS PROFILE REVIEWS</div>
+          <h2 id="reviews-heading" class="section-heading" data-i18n="reviews.heading">What Irving &amp; DFW Neighbors Say</h2>
+          <div class="reviews-summary">
+            <strong class="reviews-score">5.0</strong>
+            <span class="review-stars" aria-hidden="true">★★★★★</span>
+            <span class="visually-hidden" data-i18n="reviews.starsSr">Rated 5.0 out of 5 stars</span>
+            <span class="reviews-count" data-i18n="reviews.count">5 Verified Google Reviews</span>
+          </div>
+        </div>
+        <div class="reviews-actions">
+          <a href="https://maps.app.goo.gl/od8rUAnA3K1s3oxe7" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn btn-outline" data-i18n="reviews.readAll">View on Google Maps ↗</a>
+          <a href="https://search.google.com/local/writereview?placeid=ChIJ1ceeQYJlWyARoo9PS0Bn71w" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn btn-outline" data-i18n="reviews.writeBtn">Leave a Review ↗</a>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card review-card--featured">
+          <blockquote class="review-quote" data-i18n="reviews.r1Body">“If you need computer work done, Hugo is the absolute best. He doesn't just fix the problem; he makes sure you understand what went wrong and exactly how it’s being resolved. I love that he takes the time to offer extra information and suggest alternative products that might work better for my setup. Finding reliable tech support with impeccable customer service and highly competitive prices is hard to do, but he nails it every single time.”</blockquote>
+          <footer class="review-footer">
+            <span><cite class="review-author">Marce B.</cite> · <span class="review-stars" aria-hidden="true">★★★★★</span></span>
+            <span class="review-meta" data-i18n="reviews.r1Meta">Verified Google Review · Sep 2026</span>
+          </footer>
+        </article>
+
+        <article class="review-card">
+          <blockquote class="review-quote" data-i18n="reviews.r2Body">“He was able to figure out what was wrong with my son's computer quickly after another company missed it. He was professional and very knowledgeable! I will definitely be using him for all of my future tech needs.”</blockquote>
+          <footer class="review-footer">
+            <span><cite class="review-author">Tanya C.</cite> · <span class="review-stars" aria-hidden="true">★★★★★</span></span>
+            <span class="review-meta" data-i18n="reviews.r2Meta">Verified Google Review · Dec 2026</span>
+          </footer>
+        </article>
+
+        <article class="review-card">
+          <blockquote class="review-quote" data-i18n="reviews.r3Body">“I highly recommend this AMAZING, Engineer he take care of all my business computers for more then 10 yrs, his skills are very impressive, always with very reasonable prices and a big smile!!!”</blockquote>
+          <footer class="review-footer">
+            <span><cite class="review-author">Celia B.</cite> · <span class="review-stars" aria-hidden="true">★★★★★</span></span>
+            <span class="review-meta" data-i18n="reviews.r3Meta">Verified Google Review · Sep 2026</span>
+          </footer>
+        </article>
+
+        <article class="review-card">
+          <blockquote class="review-quote" data-i18n="reviews.r4Body">“We call hugo to come out and help us with ur laptop and we'll he did has us back up and running in no time thank you hugo great service”</blockquote>
+          <footer class="review-footer">
+            <span><cite class="review-author">Eddie B.</cite> · <span class="review-stars" aria-hidden="true">★★★★★</span></span>
+            <span class="review-meta" data-i18n="reviews.r4Meta">Verified Google Review · Dec 2026</span>
+          </footer>
+        </article>
+
+        <article class="review-card">
+          <blockquote class="review-quote" data-i18n="reviews.r5Body">“Excellent and fast service. Definitely recommend!”</blockquote>
+          <footer class="review-footer">
+            <span><cite class="review-author">Jason U.</cite> · <span class="review-stars" aria-hidden="true">★★★★★</span></span>
+            <span class="review-meta" data-i18n="reviews.r5Meta">Verified Google Review · Oct 2026</span>
+          </footer>
         </article>
       </div>
     </section>
