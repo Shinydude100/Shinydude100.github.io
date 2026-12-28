@@ -90,6 +90,56 @@
           {"@type": "City", "name": "Dallas"},
           {"@type": "City", "name": "Arlington"},
           {"@type": "City", "name": "Fort Worth"}
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": 5,
+          "reviewCount": 5
+        },
+        "review": [
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Marce B." },
+            "datePublished": "2026-09-25",
+            "inLanguage": "en",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+            "reviewBody": "If you need computer work done, Hugo is the absolute best. He doesn't just fix the problem; he makes sure you understand what went wrong and exactly how it’s being resolved. I love that he takes the time to offer extra information and suggest alternative products that might work better for my setup. Finding reliable tech support with impeccable customer service and highly competitive prices is hard to do, but he nails it every single time."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Tanya C." },
+            "datePublished": "2026-12-22",
+            "inLanguage": "en",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+            "reviewBody": "He was able to figure out what was wrong with my son's computer quickly after another company missed it. He was professional and very knowledgeable! I will definitely be using him for all of my future tech needs."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Celia B." },
+            "datePublished": "2026-09-27",
+            "inLanguage": "en",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+            "reviewBody": "I highly recommend this AMAZING, Engineer he take care of all my business computers for more then 10 yrs, his skills are very impressive, always with very reasonable prices and a big smile!!!"
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Eddie B." },
+            "datePublished": "2026-12-20",
+            "inLanguage": "en",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+            "reviewBody": "We call hugo to come out and help us with ur laptop and we'll he did has us back up and running in no time thank you hugo great service"
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Jason U." },
+            "datePublished": "2026-10-14",
+            "inLanguage": "en",
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1" },
+            "reviewBody": "Excellent and fast service. Definitely recommend!"
+          }
         ]
       },
       {
@@ -147,11 +197,12 @@
       </a>
       <nav class="nav-links-bar" aria-label="Navegación de Soporte">
         <a href="/" data-i18n="nav.main">Laboratorio Principal</a>
+        <a href="#who-i-help" data-i18n="nav.who">A Quién Ayudo</a>
         <a href="#services" data-i18n="nav.services">Servicios</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reseñas</a>
         <a href="#quote-estimator" data-i18n="nav.quote">Cotizador</a>
         <a href="#book" data-i18n="nav.book">Reservar Cita</a>
         <a href="#faq">FAQ</a>
-        <a href="/DaedalusX64/">DaedalusX64 Lab</a>
       </nav>
       <div class="nav-actions">
         <div class="lang-toggle" role="group" aria-label="Selector de idioma">
@@ -197,11 +248,29 @@
             </a>
           </div>
 
-          <div class="trust-strip">
-            <span data-i18n="trust.onsite">✔ Servicio a Domicilio y Remoto</span>
-            <span data-i18n="trust.exp">✔ 10+ Años de Experiencia</span>
-            <span data-i18n="trust.pricing">✔ Precio Claro Antes de Empezar</span>
-            <span data-i18n="trust.bilingual">✔ Bilingüe (English / Español)</span>
+          <ul class="trust-strip" aria-label="Garantías de confianza y precios">
+            <li class="trust-pill">
+              <strong data-i18n="trust.p1Head">Tarifa Fija Desde $49</strong>
+              <span data-i18n="trust.p1Sub">Diagnóstico y cotización antes de empezar · $0 cargos sorpresa</span>
+            </li>
+            <li class="trust-pill">
+              <strong data-i18n="trust.p2Head">Local en Irving y DFW</strong>
+              <span data-i18n="trust.p2Sub">$0 traslado en Irving y Las Colinas · A domicilio o remoto</span>
+            </li>
+            <li class="trust-pill">
+              <strong data-i18n="trust.p3Head">Atención Bilingüe ES / EN</strong>
+              <span data-i18n="trust.p3Sub">Explicaciones claras en tu idioma y sin tecnicismos</span>
+            </li>
+            <li class="trust-pill">
+              <strong data-i18n="trust.p4Head">5.0 ★ en Google</strong>
+              <span data-i18n="trust.p4Sub">10+ años de experiencia · Cero contratos mensuales</span>
+            </li>
+          </ul>
+          <div class="trust-fast-bar">
+            <span data-i18n="trust.fastLabel">Atención rápida:</span>
+            <a href="sms:9724457413" class="trust-fast-link" data-i18n="trust.fastSms">Enviar SMS al (972) 445-7413</a>
+            <span aria-hidden="true">·</span>
+            <a href="#quote-estimator" class="trust-fast-link" data-i18n="trust.fastQuote">Ver Cotizador Fijo →</a>
           </div>
         </div>
 
@@ -234,6 +303,103 @@
             <strong>ES / EN</strong>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- No-Lock-In / Anti-MSP Promise -->
+    <section class="promise-section" id="no-lock-in" aria-labelledby="promise-heading">
+      <div class="promise-head">
+        <div class="section-title" data-i18n="promise.kicker">// COMPROMISO SIN CONTRATOS NI IGUALAS</div>
+        <h2 id="promise-heading" data-i18n="promise.heading">Sin Contratos Mensuales. Solo Soluciones Honestas con Tarifa Fija.</h2>
+        <p data-i18n="promise.lead">Muchas empresas de TI intentan atar a negocios locales a costosas igualas mensuales (MSP), mientras las grandes tiendas siguen guiones de venta. Aquí recibes nivel empresarial con trato cercano: trabajas directo con el técnico que revisa tu equipo y pagas solo cuando realmente necesitas ayuda.</p>
+      </div>
+      <ul class="promise-grid">
+        <li class="promise-item">
+          <strong data-i18n="promise.i1Title">Tarifa Fija Transparente</strong>
+          <p data-i18n="promise.i1Desc">Conoces el costo exacto de mano de obra antes de abrir tu equipo o iniciar sesión remota.</p>
+        </li>
+        <li class="promise-item">
+          <strong data-i18n="promise.i2Title">$0 Igualas Mensuales</strong>
+          <p data-i18n="promise.i2Desc">Cero contratos recurrentes tipo MSP, cero cobros automáticos y cero ataduras.</p>
+        </li>
+        <li class="promise-item">
+          <strong data-i18n="promise.i3Title">Cero Ventas Sorpresa</strong>
+          <p data-i18n="promise.i3Desc">Si se requiere una pieza de repuesto, se cotiza primero al costo real de tienda antes de comprar.</p>
+        </li>
+        <li class="promise-item">
+          <strong data-i18n="promise.i4Title">Trato Directo con Tu Técnico</strong>
+          <p data-i18n="promise.i4Desc">Sin centros de llamadas ni intermediarios—Hugo diagnostica y te explica la causa raíz en español o inglés.</p>
+        </li>
+      </ul>
+      <div class="promise-actions">
+        <a href="#quote-estimator" class="btn btn-outline" data-i18n="promise.ctaQuote">Calcular Tarifa Fija →</a>
+        <a href="#book" class="btn btn-primary" data-i18n="promise.ctaBook">Agendar Servicio Único</a>
+      </div>
+    </section>
+
+    <!-- Who I Help Packaging Section -->
+    <section class="audience-section" id="who-i-help" aria-labelledby="audience-heading">
+      <div class="section-title" data-i18n="who.kicker">// A QUIÉN AYUDO</div>
+      <h2 id="audience-heading" class="section-heading" data-i18n="who.heading">Pensado para Tu Casa, Oficina en Casa y Negocios en Irving</h2>
+      <p class="section-lead" data-i18n="who.lead">Ayuda práctica adaptada a cómo usas tus equipos todos los días—sin paquetes inflados ni servicios innecesarios.</p>
+
+      <div class="audience-grid">
+        <article class="card audience-card">
+          <header>
+            <div class="card-num" data-i18n="who1.num">01 // HOGAR Y USO PERSONAL</div>
+            <h3 data-i18n="who1.title">PCs y Macs de Uso Personal</h3>
+          </header>
+          <div>
+            <p data-i18n="who1.desc">Devuélvele la rapidez a tu laptop o computadora familiar sin gastar de más en comprar un equipo nuevo.</p>
+            <ul class="card-checklist">
+              <li data-i18n="who1.li1">Solución de lentitud y mejoras de SSD NVMe y RAM</li>
+              <li data-i18n="who1.li2">Instalación limpia de sistema y traspaso de archivos</li>
+              <li data-i18n="who1.li3">Limpieza de virus, anuncios molestos y programas basura</li>
+            </ul>
+          </div>
+          <footer class="card-footer">
+            <span class="price" data-i18n="who1.price">Desde $49–$99</span>
+            <a href="#book" class="btn btn-outline btn-sm" data-select-service="Computer Repair &amp; Diagnostic" data-i18n="who1.cta">Agendar Revisión</a>
+          </footer>
+        </article>
+
+        <article class="card audience-card">
+          <header>
+            <div class="card-num" data-i18n="who2.num">02 // TRABAJO REMOTO Y HOME OFFICE</div>
+            <h3 data-i18n="who2.title">Trabajo Remoto y Oficina en Casa</h3>
+          </header>
+          <div>
+            <p data-i18n="who2.desc">Mantén tus videollamadas estables, tus monitores listos y tus archivos respaldados sin interrupciones en tu jornada.</p>
+            <ul class="card-checklist">
+              <li data-i18n="who2.li1">Estabilidad Wi-Fi 6/6E mesh y fin a las zonas sin señal</li>
+              <li data-i18n="who2.li2">Ajuste de doble monitor, docks USB-C/Thunderbolt y cámaras</li>
+              <li data-i18n="who2.li3">Respaldos verificados e higiene de seguridad práctica</li>
+            </ul>
+          </div>
+          <footer class="card-footer">
+            <span class="price" data-i18n="who2.price">$49 Remoto · $129 Domicilio</span>
+            <a href="#book" class="btn btn-outline btn-sm" data-select-service="Wi-Fi &amp; Mesh Network Setup" data-i18n="who2.cta">Mejorar Mi Oficina</a>
+          </footer>
+        </article>
+
+        <article class="card audience-card">
+          <header>
+            <div class="card-num" data-i18n="who3.num">03 // PEQUEÑOS NEGOCIOS EN IRVING Y DFW</div>
+            <h3 data-i18n="who3.title">Pequeños Negocios Locales en Irving / DFW</h3>
+          </header>
+          <div>
+            <p data-i18n="who3.desc">Soporte experto bajo demanda para oficinas, consultorios y comercios locales—sin igualas ni contratos MSP.</p>
+            <ul class="card-checklist">
+              <li data-i18n="who3.li1">Diagnóstico de estaciones de trabajo y Windows 11 Pro</li>
+              <li data-i18n="who3.li2">Redes de oficina, impresoras compartidas y almacenamiento NAS</li>
+              <li data-i18n="who3.li3">Seguridad esencial y Wi-Fi de invitados aislado ($0 mensualidad)</li>
+            </ul>
+          </div>
+          <footer class="card-footer">
+            <span class="price" data-i18n="who3.price">$129 Fijo · $0 Mensualidad</span>
+            <a href="#book" class="btn btn-outline btn-sm" data-select-service="Wi-Fi &amp; Mesh Network Setup" data-i18n="who3.cta">Agendar Visita</a>
+          </footer>
+        </article>
       </div>
     </section>
 
@@ -309,6 +475,68 @@
             <span class="price">$149</span>
             <a href="#book" class="btn btn-outline btn-sm" data-select-service="Custom PC / Workstation Build" data-i18n="card4.cta">Armar PC</a>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Verified Google Reviews Social-Proof Block -->
+    <section class="reviews-section" id="reviews" aria-labelledby="reviews-heading">
+      <div class="reviews-header">
+        <div>
+          <div class="section-title" data-i18n="reviews.kicker">// RESEÑAS VERIFICADAS EN GOOGLE BUSINESS PROFILE</div>
+          <h2 id="reviews-heading" class="section-heading" data-i18n="reviews.heading">Lo Que Dicen Nuestros Clientes en Irving y DFW</h2>
+          <div class="reviews-summary">
+            <strong class="reviews-score">5.0</strong>
+            <span class="review-stars" aria-hidden="true">★★★★★</span>
+            <span class="visually-hidden" data-i18n="reviews.starsSr">Calificación de 5.0 sobre 5 estrellas</span>
+            <span class="reviews-count" data-i18n="reviews.count">5 reseñas verificadas en Google</span>
+          </div>
+        </div>
+        <div class="reviews-actions">
+          <a href="https://maps.app.goo.gl/od8rUAnA3K1s3oxe7" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn btn-outline" data-i18n="reviews.readAll">Ver en Google Maps ↗</a>
+          <a href="https://search.google.com/local/writereview?placeid=ChIJ1ceeQYJlWyARoo9PS0Bn71w" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn btn-outline" data-i18n="reviews.writeBtn">Dejar una Reseña ↗</a>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card review-card--featured">
+          <blockquote class="review-quote" data-i18n="reviews.r1Body">“Si necesitas trabajo en tu computadora, Hugo es simplemente el mejor. No solo arregla el problema; se asegura de que entiendas qué falló y exactamente cómo se está resolviendo. Me encanta que se toma el tiempo de dar información adicional y sugerir productos alternativos que pueden funcionar mejor para mi equipo. Encontrar soporte técnico confiable con atención al cliente impecable y precios muy competitivos es difícil, pero él lo logra siempre.”</blockquote>
+          <footer class="review-footer">
+            <span><cite class="review-author">Marce B.</cite> · <span class="review-stars" aria-hidden="true">★★★★★</span></span>
+            <span class="review-meta" data-i18n="reviews.r1Meta">Reseña en Google · Sep 2026 · Traducida del inglés</span>
+          </footer>
+        </article>
+
+        <article class="review-card">
+          <blockquote class="review-quote" data-i18n="reviews.r2Body">“Pudo descubrir rápidamente qué fallaba en la computadora de mi hijo después de que otra compañía lo pasó por alto. ¡Fue profesional y con muchísimo conocimiento! Definitivamente acudiré a él para todas mis necesidades tecnológicas futuras.”</blockquote>
+          <footer class="review-footer">
+            <span><cite class="review-author">Tanya C.</cite> · <span class="review-stars" aria-hidden="true">★★★★★</span></span>
+            <span class="review-meta" data-i18n="reviews.r2Meta">Reseña en Google · Dic 2026 · Traducida del inglés</span>
+          </footer>
+        </article>
+
+        <article class="review-card">
+          <blockquote class="review-quote" data-i18n="reviews.r3Body">“Recomiendo ampliamente a este INCREÍBLE ingeniero; se ha encargado de todas las computadoras de mi negocio por más de 10 años, sus habilidades son muy impresionantes, ¡¡¡siempre con precios muy razonables y una gran sonrisa!!!”</blockquote>
+          <footer class="review-footer">
+            <span><cite class="review-author">Celia B.</cite> · <span class="review-stars" aria-hidden="true">★★★★★</span></span>
+            <span class="review-meta" data-i18n="reviews.r3Meta">Reseña en Google · Sep 2026 · Traducida del inglés</span>
+          </footer>
+        </article>
+
+        <article class="review-card">
+          <blockquote class="review-quote" data-i18n="reviews.r4Body">“Llamamos a Hugo para que viniera a ayudarnos con nuestra laptop y nos dejó funcionando de nuevo en muy poco tiempo. Gracias Hugo, excelente servicio.”</blockquote>
+          <footer class="review-footer">
+            <span><cite class="review-author">Eddie B.</cite> · <span class="review-stars" aria-hidden="true">★★★★★</span></span>
+            <span class="review-meta" data-i18n="reviews.r4Meta">Reseña en Google · Dic 2026 · Traducida del inglés</span>
+          </footer>
+        </article>
+
+        <article class="review-card">
+          <blockquote class="review-quote" data-i18n="reviews.r5Body">“Servicio excelente y rápido. ¡Definitivamente lo recomiendo!”</blockquote>
+          <footer class="review-footer">
+            <span><cite class="review-author">Jason U.</cite> · <span class="review-stars" aria-hidden="true">★★★★★</span></span>
+            <span class="review-meta" data-i18n="reviews.r5Meta">Reseña en Google · Oct 2026 · Traducida del inglés</span>
+          </footer>
         </article>
       </div>
     </section>
