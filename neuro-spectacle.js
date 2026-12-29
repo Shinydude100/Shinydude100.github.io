@@ -1217,6 +1217,31 @@ function initNeuroCanvas(audioApi, options = {}) {
     }
   }
 
+  const defaultFaultNodes = faultBtn && faultBtn.childNodes.length > 0
+    ? Array.from(faultBtn.childNodes).map((n) => n.cloneNode(true))
+    : null;
+
+  function buildFaultLabelNodes(text) {
+    const icon = document.createElement('span');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '⚡';
+    return [icon, document.createTextNode(` ${text}`)];
+  }
+
+  function setFaultButtonSimulating(active) {
+    if (!faultBtn) return;
+    if (active) {
+      faultBtn.setAttribute('data-simulating', 'true');
+      faultBtn.replaceChildren(...buildFaultLabelNodes('Swapping EOL Node…'));
+    } else {
+      faultBtn.removeAttribute('data-simulating');
+      const restored = defaultFaultNodes
+        ? defaultFaultNodes.map((n) => n.cloneNode(true))
+        : buildFaultLabelNodes('Simulate EOL Display Swap');
+      faultBtn.replaceChildren(...restored);
+    }
+  }
+
   function injectFault() {
     if (faultTimerId) {
       clearTimeout(faultTimerId);
@@ -1231,6 +1256,7 @@ function initNeuroCanvas(audioApi, options = {}) {
     shockwaveOriginX = nodeX[hubIdx];
     shockwaveOriginY = nodeY[hubIdx];
     shockwaveProgress = 0.14;
+    setFaultButtonSimulating(true);
 
     // Clear retired node spikes and immediately burst standardized 24/7 USB loop telemetry
     for (let s = 0; s < MAX_SPIKES; s++) {
@@ -1258,6 +1284,7 @@ function initNeuroCanvas(audioApi, options = {}) {
       severedNodeIdx = -1;
       shockwaveProgress = 0;
       faultTimerId = 0;
+      setFaultButtonSimulating(false);
       if (readoutEl) {
         readoutEl.textContent =
           'DEMO TOPOLOGY // STANDARDIZED · 24/7 DISPLAY FLEET ACTIVE (ILLUSTRATIVE)';
@@ -1288,6 +1315,14 @@ function initNeuroCanvas(audioApi, options = {}) {
 
   if (faultBtn) {
     faultBtn.addEventListener('click', () => {
+      if (
+        heroSection &&
+        typeof heroSection.getBoundingClientRect === 'function' &&
+        typeof heroSection.scrollIntoView === 'function' &&
+        heroSection.getBoundingClientRect().top < -120
+      ) {
+        heroSection.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      }
       injectFault();
     });
   }

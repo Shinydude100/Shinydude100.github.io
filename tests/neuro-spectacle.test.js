@@ -177,10 +177,14 @@ describe('Silicon, Light-Transport & 9-Magnitude Scale Spectacle Engine', () => 
 
     faultBtn.click();
     expect(api.getSeveredNode()).toBeGreaterThanOrEqual(0);
+    expect(faultBtn.getAttribute('data-simulating')).toBe('true');
+    expect(faultBtn.textContent).toContain('Swapping EOL Node');
     expect(readout.textContent).toContain('SWAPPED TO 24/7 COMMERCIAL DISPLAY');
 
     jest.advanceTimersByTime(4300);
     expect(api.getSeveredNode()).toBe(-1);
+    expect(faultBtn.hasAttribute('data-simulating')).toBe(false);
+    expect(faultBtn.textContent).toContain('Simulate EOL Display Swap');
     expect(readout.textContent).toContain('STANDARDIZED');
     expect(readout.textContent).toContain('24/7 DISPLAY FLEET ACTIVE');
 

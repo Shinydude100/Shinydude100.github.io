@@ -68,30 +68,9 @@ function scheduleIdleWork(fn, timeoutMs = 800) {
   }
 }
 
-// Inertial Matrix Card Parallax
+// Flat Swiss Architectural Planes (3D card tilt & --m-x/--m-y retired)
 function initParallaxArchitecture() {
-  if (window.sysPrefersReducedMotion) return;
-  document.querySelectorAll('.interactive-card').forEach((card) => {
-    let isTicking = false;
-    card.addEventListener('mousemove', (e) => {
-      if (isTicking) return;
-      isTicking = true;
-      requestAnimationFrame(() => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const normX = (x / rect.width) * 2 - 1;
-        const normY = (y / rect.height) * 2 - 1;
-        card.style.setProperty('--m-x', `${x}px`);
-        card.style.setProperty('--m-y', `${y}px`);
-        card.style.transform = `rotateX(${normY * -4}deg) rotateY(${normX * 4}deg) translateZ(5px)`;
-        isTicking = false;
-      });
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
-    });
-  });
+  // Retained as an exported no-op so flat Swiss cards never incur inline rotateX/rotateY transforms.
 }
 
 // Terminal Execution & Pre-OS Remediation Visualizer Simulation
@@ -304,7 +283,6 @@ function updateTopoSignalMeters(latency) {
   const tierQualities = [edgeQuality, 96, 100, 95];
   document.querySelectorAll('.topo-node').forEach((node, idx) => {
     const pct = tierQualities[idx] ?? edgeQuality;
-    node.style.setProperty('--signal-pct', `${pct}%`);
     node.style.setProperty('--signal-scale', (pct / 100).toFixed(2));
   });
 }
@@ -498,11 +476,9 @@ function initHeroCommandDeck() {
     document.querySelectorAll('.topo-node').forEach((node, i) => {
       node.classList.remove('pulsing', 'is-ping-verified');
       if (!window.sysPrefersReducedMotion) {
-        node.style.setProperty('--signal-pct', '24%');
         node.style.setProperty('--signal-scale', '0.24');
         setTimeout(() => {
           node.classList.add('pulsing');
-          node.style.setProperty('--signal-pct', '100%');
           node.style.setProperty('--signal-scale', '1');
         }, i * 110);
         setTimeout(() => {
@@ -510,7 +486,6 @@ function initHeroCommandDeck() {
           node.classList.add('is-ping-verified');
         }, i * 110 + 700);
       } else {
-        node.style.setProperty('--signal-pct', '100%');
         node.style.setProperty('--signal-scale', '1');
         node.classList.add('is-ping-verified');
       }

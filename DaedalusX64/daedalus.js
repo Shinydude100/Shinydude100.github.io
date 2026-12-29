@@ -553,7 +553,6 @@ function updateComparisonSlider(id, val) {
     || (patchedLayer && typeof patchedLayer.closest === 'function' && patchedLayer.closest('.psp-hardware-frame'));
   if (hwFrame) {
     hwFrame.style.setProperty('--split-pct', `${numericVal}%`);
-    hwFrame.style.setProperty('--split-ratio', (numericVal / 100).toFixed(3));
   }
 
   if (readout) {
@@ -1370,7 +1369,6 @@ function initDaedalusExhibits() {
     if (hwFrame) {
       const initVal = Math.max(0, Math.min(100, Number(input.value) || 50));
       hwFrame.style.setProperty('--split-pct', `${initVal}%`);
-      hwFrame.style.setProperty('--split-ratio', (initVal / 100).toFixed(3));
     }
     input.addEventListener('input', () => {
       updateComparisonSlider(sliderId, input.value);

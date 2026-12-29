@@ -57,42 +57,11 @@ describe('UI Interactions', () => {
         jest.restoreAllMocks();
     });
 
-    function parseCardTransform(transformStr) {
-        const rxMatch = transformStr.match(/rotateX\(([-\d.]+)deg\)/);
-        const ryMatch = transformStr.match(/rotateY\(([-\d.]+)deg\)/);
-        const tzMatch = transformStr.match(/translateZ\(([-\d.]+)px\)/);
-        expect(rxMatch).not.toBeNull();
-        expect(ryMatch).not.toBeNull();
-        expect(tzMatch).not.toBeNull();
-        const norm = (n) => (n === 0 ? 0 : n);
-        return {
-            rotateX: norm(Number(rxMatch[1])),
-            rotateY: norm(Number(ryMatch[1])),
-            translateZ: norm(Number(tzMatch[1])),
-        };
-    }
-
-    describe('initParallaxArchitecture', () => {
-        it('should update css custom properties and transform on mousemove via requestAnimationFrame', () => {
+    describe('initParallaxArchitecture (flat Swiss card invariant)', () => {
+        it('keeps interactive cards flat on mousemove and mouseleave without scheduling 3D tilt transforms or --m-x/--m-y properties', () => {
             initParallaxArchitecture();
 
             const card = document.querySelector('.interactive-card');
-
-            card.dispatchEvent(new MouseEvent('mousemove', {
-                clientX: 50,
-                clientY: 50,
-                bubbles: true
-            }));
-
-            expect(mockRequestAnimationFrame).toHaveBeenCalled();
-            rafCallbacks[0]();
-
-            expect(card.style.getPropertyValue('--m-x')).toBe('50px');
-            expect(card.style.getPropertyValue('--m-y')).toBe('50px');
-            const centerTilt = parseCardTransform(card.style.transform);
-            expect(centerTilt.rotateX).toBe(0);
-            expect(centerTilt.rotateY).toBe(0);
-            expect(centerTilt.translateZ).toBeGreaterThan(0);
 
             card.dispatchEvent(new MouseEvent('mousemove', {
                 clientX: 100,
@@ -100,35 +69,13 @@ describe('UI Interactions', () => {
                 bubbles: true
             }));
 
-            rafCallbacks[1]();
-
-            expect(card.style.getPropertyValue('--m-x')).toBe('100px');
-            expect(card.style.getPropertyValue('--m-y')).toBe('100px');
-            const cornerTilt = parseCardTransform(card.style.transform);
-            expect(cornerTilt.rotateX).toBeLessThan(0);
-            expect(cornerTilt.rotateY).toBeGreaterThan(0);
-            expect(cornerTilt.translateZ).toBeGreaterThan(0);
-        });
-
-        it('should reset transform on mouseleave', () => {
-            initParallaxArchitecture();
-            const card = document.querySelector('.interactive-card');
-
-            card.dispatchEvent(new MouseEvent('mousemove', {
-                clientX: 100,
-                clientY: 100,
-                bubbles: true
-            }));
-            rafCallbacks[0]();
-            expect(parseCardTransform(card.style.transform).translateZ).toBeGreaterThan(0);
+            expect(mockRequestAnimationFrame).not.toHaveBeenCalled();
+            expect(card.style.transform).toBe('');
+            expect(card.style.getPropertyValue('--m-x')).toBe('');
+            expect(card.style.getPropertyValue('--m-y')).toBe('');
 
             card.dispatchEvent(new Event('mouseleave'));
-
-            expect(parseCardTransform(card.style.transform)).toEqual({
-                rotateX: 0,
-                rotateY: 0,
-                translateZ: 0,
-            });
+            expect(card.style.transform).toBe('');
         });
     });
 

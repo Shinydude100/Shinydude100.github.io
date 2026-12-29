@@ -4,18 +4,14 @@
 
 @layer pages {
   :root {
-    --bg-dark: var(--bg-pure, #080c12);
-    --bg-card: #0b101b;
-    --bg-code: #080c16;
+    --bg-dark: var(--bg-pure);
+    --bg-card: var(--bg-elevated);
+    --bg-code: var(--bg-recessed);
     --accent-green: #10b981;
-    --accent-green-glow: rgba(16, 185, 129, 0.35);
     --accent-cyan: #22d3ee;
-    --accent-cyan-glow: rgba(34, 211, 238, 0.35);
-    --accent-blue: #0ea5e9;
-    --accent-gold: var(--accent-bright, #fde047);
-    --accent-magenta: #ff2a6d;
+    --accent-gold: var(--accent-bright);
     --text-main: #f8fafc;
-    --border-color: rgba(148, 163, 184, 0.2);
+    --border-color: rgba(148, 163, 184, 0.22);
     --daedalus-die-surface: linear-gradient(
       165deg var(--in-oklab),
       rgba(19, 27, 44, 0.94) 0%,
@@ -213,11 +209,11 @@
     color: var(--accent-green);
   }
 
-  /* Pill buttons — mirrors .nav-pill tokens on daca.me/ (assets/home.css) */
+  /* Pill buttons — mirrors .nav-pill tokens on daca.me/ (assets/critical.css) */
   .nav-item.nav-pill a {
     padding: 0.42rem 0.88rem;
     min-block-size: 44px;
-    border-radius: var(--radius-sm);
+    border-radius: 2px;
     font-size: 0.82rem;
     font-weight: 600;
   }
@@ -709,7 +705,6 @@
   /* PSP-1000 Hardware Frame & Studio Backlight Halo */
   .psp-hardware-frame {
     --split-pct: 50%;
-    --split-ratio: 0.5;
     width: 100%;
     max-width: 681px;
     aspect-ratio: 681 / 302;
@@ -1984,7 +1979,7 @@
   }
 
   @media (pointer: coarse) {
-    :where(.nav-item a, .cmd-palette-trigger, #mobile-toggle, .exec-context-link, .exhibit-nav a, .history-link-card, .lab-preset-btn, .copy-button) {
+    :is(.nav-item a, .cmd-palette-trigger, #mobile-toggle, .exec-context-link, .exhibit-nav a, .history-link-card, .lab-preset-btn, .copy-button) {
       min-block-size: 44px;
       min-inline-size: 44px;
     }
