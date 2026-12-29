@@ -152,27 +152,15 @@ describe('Clickable Infrastructure Node Inspector (<dialog>)', () => {
     expect(dialog.returnValue).toBe('');
   });
 
-  it('preserves parallax card tilt physics for existing cards', () => {
-    Element.prototype.getBoundingClientRect = jest.fn(() => ({
-      width: 200,
-      height: 200,
-      left: 0,
-      top: 0,
-    }));
-    const rafQueue = [];
-    window.requestAnimationFrame = jest.fn((cb) => {
-      rafQueue.push(cb);
-      return 1;
-    });
+  it('keeps Swiss interactive cards flat without inline 3D tilt transforms on pointer movement', () => {
+    window.requestAnimationFrame = jest.fn();
 
     initParallaxArchitecture();
     const card = document.querySelector('.interactive-card[data-node-id="node-01"]');
     card.dispatchEvent(new MouseEvent('mousemove', { clientX: 200, clientY: 200, bubbles: true }));
-    expect(rafQueue.length).toBeGreaterThan(0);
-    rafQueue[0]();
-    const cornerTilt = parseCardTransform(card.style.transform);
-    expect(cornerTilt.rotateX).toBeLessThan(0);
-    expect(cornerTilt.rotateY).toBeGreaterThan(0);
-    expect(cornerTilt.translateZ).toBeGreaterThan(0);
+    expect(window.requestAnimationFrame).not.toHaveBeenCalled();
+    expect(card.style.transform).toBe('');
+    expect(card.style.getPropertyValue('--m-x')).toBe('');
+    expect(card.style.getPropertyValue('--m-y')).toBe('');
   });
 });

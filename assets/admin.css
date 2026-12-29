@@ -4,14 +4,14 @@
 
 @layer pages {
   :root {
-    --bg: #080c14;
-    --card-bg: #131b26;
-    --border: rgba(255, 255, 255, 0.09);
-    --accent: #00e5ff;
-    --green: #00e676;
-    --orange: #ffb300;
+    --bg: var(--bg-pure);
+    --card-bg: var(--bg-elevated);
+    --border: rgba(148, 163, 184, 0.22);
+    --accent: var(--route-accent, var(--accent-cyan));
+    --green: var(--accent-green);
+    --orange: var(--accent-amber);
     --red: #f87171;
-    --text: #f8fafc;
+    --text: var(--text-main);
   }
 
   body {
