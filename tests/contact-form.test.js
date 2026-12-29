@@ -195,10 +195,11 @@ describe('PR #2 — Inline B2B Contact Form (toolname="contactForm") & Worker /a
     });
 
     it('includes :user-invalid, field-sizing: content, WebMCP pseudo-classes, >=48px targets, and forced-colors across core.css + home.css', () => {
+      const homeCss = fs.readFileSync(path.join(__dirname, '..', 'assets/home.css'), 'utf8');
       const css =
         fs.readFileSync(path.join(__dirname, '..', 'assets/core.css'), 'utf8') +
         '\n' +
-        fs.readFileSync(path.join(__dirname, '..', 'assets/home.css'), 'utf8');
+        homeCss;
       expect(css).toContain(':user-invalid');
       expect(css).toContain('field-sizing: content');
       expect(css).toContain('form:tool-form-active');
@@ -206,6 +207,24 @@ describe('PR #2 — Inline B2B Contact Form (toolname="contactForm") & Worker /a
       expect(css).toContain('min-block-size: 48px');
       expect(css).toContain('font-size: max(1rem, 1em)');
       expect(css).toContain('@media (forced-colors: active)');
+
+      // Every :user-invalid / :user-valid rule in home.css must exclude radio, checkbox, and range inputs
+      const validationRules = homeCss.split('\n').filter((line) => /:user-(in)?valid/.test(line));
+      expect(validationRules.length).toBeGreaterThanOrEqual(4);
+      validationRules.forEach((rule) => {
+        expect(rule).toContain(':not([type="radio"]):not([type="checkbox"]):not([type="range"])');
+      });
+
+      // Every unbulleted <ul> outside <nav> on / carries role="list", while <nav> ul does not
+      const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const navUls = Array.from(doc.querySelectorAll('nav ul'));
+      expect(navUls.length).toBeGreaterThan(0);
+      navUls.forEach((ul) => expect(ul.hasAttribute('role')).toBe(false));
+
+      const nonNavUls = Array.from(doc.querySelectorAll('ul')).filter((ul) => !ul.closest('nav'));
+      expect(nonNavUls.length).toBeGreaterThanOrEqual(4);
+      nonNavUls.forEach((ul) => expect(ul.getAttribute('role')).toBe('list'));
     });
   });
 

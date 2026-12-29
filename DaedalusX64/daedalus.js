@@ -559,7 +559,7 @@ function updateComparisonSlider(id, val) {
     readout.textContent = `SPLIT: ${numericVal}%`;
   }
 
-  const presets = document.querySelectorAll(`#slider-${id} ~ .slider-controls-bar .preset-chip`);
+  const presets = document.querySelectorAll(`.preset-chip[data-slider-id="${id}"]`);
   presets.forEach((chip) => {
     const presetVal = Number(chip.getAttribute('data-preset-val'));
     const isActive = presetVal === numericVal;

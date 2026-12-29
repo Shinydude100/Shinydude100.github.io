@@ -100,7 +100,7 @@
 </div>
 <aside class="hero-solutions-panel" aria-label="Problems Solved and Engineering Outcomes">
 <div class="solutions-head"><span class="solutions-kicker">PROBLEMS I SOLVE</span><span class="solutions-tag">MEASURED OUTCOMES</span></div>
-<ul class="solutions-list">
+<ul class="solutions-list" role="list">
 <li class="solution-row"><span class="solution-num" aria-hidden="true">01</span><div><h2 class="solution-title">Aging Hardware Fleets &amp; 24/7 Display Downtime</h2><p class="solution-desc">Practical lifecycle engineering—Linux EOL rescues, offline network isolation, and 24/7 commercial display standardization—keeps endpoint fleets running year-round within real budgets.</p></div></li>
 <li class="solution-row"><span class="solution-num" aria-hidden="true">02</span><div><h2 class="solution-title">Slow Renders &amp; Workstation Crashes</h2><p class="solution-desc">Whisper-quiet custom PCs stress-tested for 24 hours to run 8K video, 3D/CAD, and private local AI workloads without overheating.</p></div></li>
 <li class="solution-row"><span class="solution-num" aria-hidden="true">03</span><div><h2 class="solution-title">Security Gaps &amp; Blue-Screen Loops</h2><p class="solution-desc">Proactive device lockdown and automated recovery scripts stop exploits early and cut crash downtime from hours to minutes.</p></div></li>
@@ -393,7 +393,7 @@
 <div class="manifesto-layout">
 <div class="manifesto-node">
 <h4 class="node-label">// Published Script Stages</h4>
-<ul class="node-list">
+<ul class="node-list" role="list">
 <li>Runs <code>DISM /Online /Cleanup-Image /RestoreHealth</code> before SFC so system files repair from a healthy image</li>
 <li>Executes System File Checker (<code>sfc /scannow</code>) to verify protected Windows binaries</li>
 <li>Queues full volume check (<code>chkdsk C: /f /r</code>) and writes timestamped logs to <code>.\Logs\</code></li>
@@ -401,7 +401,7 @@
 </div>
 <div class="manifesto-node warn">
 <h4 class="node-label">// Execution Constraints &amp; Quick Invoke</h4>
-<ul class="node-list">
+<ul class="node-list" role="list">
 <li>Requires elevated administrative privileges (<code>#Requires -RunAsAdministrator</code>)</li>
 <li>Review the plain-text PowerShell source directly before running on any workstation</li>
 </ul>
@@ -465,7 +465,7 @@
 <div class="command-deck-layout">
 <div>
 <p class="prose-lead">Verify how this platform runs in production right now—test live Cloudflare Edge latency, inspect AI agent discovery endpoints, or audit the browser security headers directly below.</p>
-<ul class="card-tech-list" aria-label="Live Terminal Capabilities">
+<ul class="card-tech-list" role="list" aria-label="Live Terminal Capabilities">
 <li><strong>Live Edge Probe:</strong> Pings the nearest Cloudflare POP over HTTP/3 &amp; TLSv1.3</li>
 <li><strong>Agent-Ready MCP:</strong> Exposes <code>/.well-known/mcp.json</code>, <code>/mcp</code> JSON-RPC 2.0 &amp; <code>/llms.txt</code></li>
 <li><strong>Zero-Trust Browser Sandbox:</strong> Enforces <code>script-src 'self'</code> &amp; zero <code>innerHTML</code> sinks</li>
