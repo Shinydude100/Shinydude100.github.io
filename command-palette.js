@@ -536,6 +536,83 @@
 
     initIntentPrefetch();
     initServiceWorker();
+    initClientBeacon();
+  }
+
+  function getBeaconRefHost() {
+    const raw = typeof document.referrer === 'string' ? document.referrer.trim() : '';
+    if (!raw) return 'direct';
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return 'direct';
+      const host = (parsed.hostname || '').toLowerCase().replace(/\.+$/, '');
+      if (
+        !host ||
+        host.length > 120 ||
+        /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) ||
+        host.includes(':')
+      ) {
+        return 'direct';
+      }
+      return host;
+    } catch {
+      return 'direct';
+    }
+  }
+
+  function classifyBeaconClick(target) {
+    if (!target || typeof target.closest !== 'function') return null;
+    const el = target.closest('a[href], [data-select-service], #booking-form button[type="submit"]');
+    if (!el) return null;
+    if (el.hasAttribute('data-select-service') || el.matches('#booking-form button[type="submit"]')) {
+      return 'book_click';
+    }
+    const href = (el.getAttribute('href') || '').trim();
+    if (!href) return null;
+    if (/^(?:tel|sms):/i.test(href)) return 'call_click';
+    if (/^mailto:/i.test(href)) return 'email_click';
+    if (href === '#book' || /\/support\/(?:es\/)?#book$/i.test(href)) return 'book_click';
+    return null;
+  }
+
+  function initClientBeacon() {
+    if (typeof navigator === 'undefined' || typeof navigator.sendBeacon !== 'function') return;
+    const loc = window.location;
+    if (!loc || (loc.protocol !== 'https:' && window.__DACA_BEACON_TEST__ !== true)) return;
+    const pathname = loc.pathname || '/';
+    if (pathname === '/admin' || pathname.startsWith('/admin/')) return;
+
+    function sendHit(eventName) {
+      if (navigator.onLine === false) return;
+      const curPath = window.location.pathname || '/';
+      if (curPath === '/admin' || curPath.startsWith('/admin/')) return;
+      try {
+        navigator.sendBeacon(
+          '/api/beacon',
+          JSON.stringify({
+            page: curPath.slice(0, 120),
+            event: eventName,
+            ref: getBeaconRefHost(),
+          })
+        );
+      } catch {
+        // Best-effort zero-cookie telemetry; ignore blocked or offline states
+      }
+    }
+
+    sendHit('pageview');
+
+    if (window.__dacaBeaconClickBound) return;
+    window.__dacaBeaconClickBound = true;
+
+    document.addEventListener(
+      'click',
+      (e) => {
+        const eventName = classifyBeaconClick(e.target);
+        if (eventName) sendHit(eventName);
+      },
+      { capture: true, passive: true }
+    );
   }
 
   function initServiceWorker() {
