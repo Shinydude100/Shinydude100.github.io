@@ -996,7 +996,7 @@ const CONTACT_TOPIC_LABELS = {
 
 const CONTACT_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const CONTACT_FALLBACK_EMAIL = 'hugo.luna.sec@gmail.com';
-const FORM_CTRL_SEL = 'input:not([name="website"]), select, textarea';
+const FORM_CTRL_SEL = 'input:not([name="website"]):not([type="radio"]):not([type="checkbox"]):not([type="range"]), select, textarea';
 
 function initContactForm() {
   const contactForm = document.getElementById('contact-form');

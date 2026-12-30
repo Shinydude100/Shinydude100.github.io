@@ -180,7 +180,7 @@
 
   .nf-cta-secondary {
     background: rgba(34, 211, 238, 0.08);
-    border: 1px solid rgba(34, 211, 238, 0.42);
+    border: 1px solid var(--border-control);
     color: var(--accent-cyan);
   }
 

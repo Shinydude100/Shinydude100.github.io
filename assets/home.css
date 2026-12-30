@@ -29,7 +29,7 @@
   .btn-primitive.cyan {
     background: rgba(34, 211, 238, 0.08);
     color: var(--accent-cyan);
-    border: 1px solid rgba(34, 211, 238, 0.45);
+    border: 1px solid var(--border-control);
   }
 
   .btn-primitive.cyan:hover {
@@ -754,7 +754,7 @@
   a.sys-badge {
     min-block-size: 32px;
     font-weight: 700;
-    border-color: var(--border-bright);
+    border-color: var(--border-control);
     background: rgba(245, 158, 11, 0.12);
     transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
   }
@@ -1283,7 +1283,7 @@
     text-transform: uppercase;
     color: var(--accent-bright);
     background: rgba(253, 224, 71, 0.08);
-    border: 1px solid rgba(253, 224, 71, 0.35);
+    border: 1px solid var(--border-control);
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
   }
@@ -1737,16 +1737,16 @@
     margin-block-start: 0.35rem;
   }
 
-  #contact :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  #contact :is(input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), select, textarea):is(:user-invalid, .user-invalid-fallback) {
     border-color: var(--danger);
     background-color: rgba(248, 113, 113, 0.09);
   }
 
-  #contact :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  #contact :is(input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
     display: block;
   }
 
-  #contact :is(input, select, textarea):user-valid {
+  #contact :is(input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), select, textarea):user-valid {
     border-color: rgba(16, 185, 129, 0.5);
   }
 
@@ -1942,7 +1942,7 @@
     text-transform: uppercase;
     color: var(--accent-cyan);
     background: rgba(34, 211, 238, 0.08);
-    border: 1px solid rgba(34, 211, 238, 0.38);
+    border: 1px solid var(--border-control);
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
   }
@@ -2094,7 +2094,7 @@
     font-size: var(--text-2xs);
     color: var(--text-muted);
     background: rgba(15, 21, 34, 0.8);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-control);
     padding: 0.32rem 0.6rem;
     min-block-size: 32px;
   }
@@ -2294,7 +2294,7 @@
   /* Coarse-Pointer Touch Target Adaptation (WCAG 2.5.5 / 2.5.8) */
 
   @media (pointer: coarse) {
-    :is(.node-inspect-btn, .copy-button, .hud-tab, .hud-ping-btn, .accordion-toggle-all, .daedalus-callout-btn, a.sys-badge) {
+    :is(.node-inspect-btn, .copy-button, .hud-tab, .hud-ping-btn, .accordion-toggle-all, .daedalus-callout-btn, a.sys-badge, .inspector-switch-pill, .inspector-nav-btn, .inspector-close-btn, .inspector-cta-link) {
       min-block-size: 44px;
       min-inline-size: 44px;
     }
@@ -2493,7 +2493,7 @@
     border: 1px solid CanvasText;
   }
 
-    #contact :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+    #contact :is(input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), select, textarea):is(:user-invalid, .user-invalid-fallback) {
     outline: 2px solid Mark;
     outline-offset: 1px;
   }

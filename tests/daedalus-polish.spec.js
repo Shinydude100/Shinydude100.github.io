@@ -148,4 +148,54 @@ test.describe('/DaedalusX64/ responsive header, mobile menu focus restore & cros
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
   });
+
+  test('mobile coarse-pointer viewports (375px & 390px) keep h1 high above the fold, >=44x44px 12px preset chips, and >=3:1 --border-control contrast', async ({ browser }) => {
+    for (const [width, height] of [[375, 812], [390, 844]]) {
+      const context = await browser.newContext({
+        viewport: { width, height },
+        isMobile: true,
+        hasTouch: true,
+      });
+      const page = await context.newPage();
+      const { consoleErrors, pageErrors } = collectRuntimeErrors(page);
+
+      await page.goto('/DaedalusX64/');
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+      expect(overflow).toBe(false);
+
+      // Mobile h1 renders high above the fold (well above legacy y=432px)
+      const h1Box = await page.locator('#hero h1').boundingBox();
+      expect(h1Box).not.toBeNull();
+      expect(h1Box.y).toBeLessThan(240);
+
+      // All comparison preset chips reach >=44x44px with >=12px font-size and interactive sync
+      const chips = page.locator('.preset-chip');
+      const chipCount = await chips.count();
+      expect(chipCount).toBe(6);
+      for (let i = 0; i < chipCount; i++) {
+        const chip = chips.nth(i);
+        const box = await chip.boundingBox();
+        expect(box.width).toBeGreaterThanOrEqual(44);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        const fs = await chip.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+        expect(fs).toBeGreaterThanOrEqual(12);
+      }
+
+      // Clicking 100% preset chip updates split readout and aria-pressed
+      const ex1Chip100 = page.locator('.preset-chip[data-slider-id="ex1"][data-preset-val="100"]');
+      await ex1Chip100.click();
+      await expect(ex1Chip100).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#readout-ex1')).toHaveText('SPLIT: 100%');
+
+      // Non-active dark-surface buttons and <select> controls use --border-control (#64748b = rgb(100, 116, 139))
+      await expect(page.locator('.preset-chip[data-slider-id="ex1"][data-preset-val="0"]')).toHaveCSS('border-top-color', 'rgb(100, 116, 139)');
+      await expect(page.locator('.lab-preset-btn[aria-pressed="false"]').first()).toHaveCSS('border-top-color', 'rgb(100, 116, 139)');
+      await expect(page.locator('#lab-c0-rgb-a')).toHaveCSS('border-top-color', 'rgb(100, 116, 139)');
+
+      expect(pageErrors).toEqual([]);
+      expect(consoleErrors).toEqual([]);
+      await context.close();
+    }
+  });
 });
