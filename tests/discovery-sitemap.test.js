@@ -17,6 +17,9 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
       'https://daca.me/',
       'https://daca.me/support/',
       'https://daca.me/support/es/',
+      'https://daca.me/support/slow-pc-checklist/',
+      'https://daca.me/support/rescue-or-replace-kiosks/',
+      'https://daca.me/support/break-fix-vs-msp/',
       'https://daca.me/DaedalusX64/',
       'https://daca.me/privacy/',
       'https://daca.me/privacy/es/'
@@ -74,6 +77,9 @@ describe('SEO Crawl Discovery (sitemap.xml, robots.txt) & .well-known Agentic Me
     const publicRoutes = [
       { file: 'index.html', canonical: 'https://daca.me/' },
       { file: 'support/index.html', canonical: 'https://daca.me/support/' },
+      { file: 'support/slow-pc-checklist/index.html', canonical: 'https://daca.me/support/slow-pc-checklist/' },
+      { file: 'support/rescue-or-replace-kiosks/index.html', canonical: 'https://daca.me/support/rescue-or-replace-kiosks/' },
+      { file: 'support/break-fix-vs-msp/index.html', canonical: 'https://daca.me/support/break-fix-vs-msp/' },
       { file: 'DaedalusX64/index.html', canonical: 'https://daca.me/DaedalusX64/' },
       { file: 'privacy/index.html', canonical: 'https://daca.me/privacy/' },
       { file: 'privacy/es/index.html', canonical: 'https://daca.me/privacy/es/' }
