@@ -966,7 +966,39 @@
   }
 
   .btn-stack {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.05rem;
+  }
+
+  .hero-support-bridge {
+    margin: 0 0 1.25rem;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2px solid var(--border-control);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #cbd5e1;
+    max-width: 60ch;
+  }
+
+  .hero-support-link {
+    color: var(--accent-cyan);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.16s ease;
+  }
+
+  .hero-support-link:hover,
+  .hero-support-link:focus-visible {
+    color: var(--accent-bright);
+  }
+
+  @media (pointer: coarse) {
+    .hero-support-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      min-inline-size: 44px;
+    }
   }
 
   .hero-kpi-strip {

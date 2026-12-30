@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-route="support">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests;">
+  <title>Rescue or Replace Aging Kiosk &amp; Signage PCs | daca.me</title>
+  <meta name="description" content="Real 10/40/100-unit cost math on rescuing software-EOL kiosk and digital-signage PCs with Linux LTS and network isolation vs. full hardware replacement.">
+  <link rel="canonical" href="https://daca.me/support/rescue-or-replace-kiosks/">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 font-family=%22monospace%22 fill=%22%23fde047%22>💻</text></svg>">
+
+  <meta property="og:title" content="Rescue or Replace Aging Kiosk &amp; Signage PCs | daca.me">
+  <meta property="og:description" content="Real 10/40/100-unit cost math on rescuing software-EOL kiosk and digital-signage PCs with Linux LTS and network isolation vs. full hardware replacement.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://daca.me/support/rescue-or-replace-kiosks/">
+  <meta property="og:image" content="https://daca.me/assets/og-support-en.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rescue or Replace Aging Kiosk and Digital-Signage PCs — 10/40/100-Unit Cost Math">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rescue or Replace Aging Kiosk &amp; Signage PCs | daca.me">
+  <meta name="twitter:description" content="Real 10/40/100-unit cost math on rescuing software-EOL kiosk and digital-signage PCs with Linux LTS and network isolation vs. full hardware replacement.">
+  <meta name="twitter:image" content="https://daca.me/assets/og-support-en.png?v=2">
+  <meta name="twitter:image:alt" content="Rescue or Replace Aging Kiosk and Digital-Signage PCs — 10/40/100-Unit Cost Math">
+
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/core.css">
+  <link rel="stylesheet" href="/assets/support.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://daca.me/support/rescue-or-replace-kiosks/#article",
+        "headline": "Rescue or Replace? The Real Math on Aging Kiosk and Digital-Signage PCs",
+        "description": "Real 10/40/100-unit cost math on rescuing software-EOL kiosk and digital-signage PCs with Linux LTS and network isolation vs. full hardware replacement.",
+        "url": "https://daca.me/support/rescue-or-replace-kiosks/",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "inLanguage": "en-US",
+        "author": {
+          "@type": "Person",
+          "@id": "https://daca.me/#person",
+          "name": "Hugo Luna",
+          "url": "https://daca.me/"
+        },
+        "publisher": {
+          "@type": ["LocalBusiness", "ComputerRepair"],
+          "@id": "https://daca.me/#business",
+          "name": "Irving Computer & Tech Support",
+          "url": "https://daca.me/support/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://daca.me/support/rescue-or-replace-kiosks/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "daca.me", "item": "https://daca.me/" },
+          { "@type": "ListItem", "position": 2, "name": "Irving IT Support", "item": "https://daca.me/support/" },
+          { "@type": "ListItem", "position": 3, "name": "Rescue or Replace Kiosk PCs", "item": "https://daca.me/support/rescue-or-replace-kiosks/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://daca.me/support/rescue-or-replace-kiosks/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When should a kiosk or digital-signage device be replaced instead of migrated to Linux?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Replace immediately whenever hardware safety or 24/7 duty rating fails: wall-mounted tablets with swollen or continuously trickle-charged lithium-ion batteries, consumer living-room TVs running 24/7 with backlight burn-in, mini-PCs with degraded eMMC flash wear counters, or kiosks tied to proprietary Windows-only peripheral drivers with no Linux or web equivalent."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is offline or VLAN isolation important for digital-signage and lobby kiosks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Public-facing displays and walk-up touchscreens sit in physically exposed spaces with accessible Ethernet jacks and USB ports. Placing networked kiosks on a dedicated 802.1Q VLAN with no route to office/POS subnets—or running single-purpose video loop displays completely offline—ensures a tampered kiosk cannot reach internal business files or payment systems."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do Linux LTS kiosk migrations require recurring per-screen software licensing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Ubuntu LTS and Debian carry $0 OS licensing fees and five-year standard security maintenance windows. For local video loops or self-hosted web portals, a hardened systemd kiosk unit with auto-restart and read-only session reset runs with $0/month per-screen SaaS licensing."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="/support/" class="brand" aria-label="Irving Tech Support // daca.me — Support Home">
+        <span>IRVING TECH SUPPORT</span> // GUIDES
+      </a>
+      <nav class="nav-links-bar" aria-label="Guide Navigation">
+        <a href="/">Main Lab</a>
+        <a href="/support/">Irving IT Support</a>
+        <a href="/#case-studies">Fleet Case Study</a>
+        <a href="/support/#book">Book Online</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+          <a href="/support/rescue-or-replace-kiosks/" class="lang-btn" lang="en" aria-current="page" aria-label="English Guide (current)" title="English Guide (current)">EN</a>
+          <a href="/support/es/#book" class="lang-btn" lang="es" hreflang="es" aria-label="Soporte Técnico y Reservas en Español" title="Soporte Técnico y Reservas en Español">ES</a>
+        </div>
+        <button type="button" class="cmd-palette-trigger" data-open-command-palette aria-label="Open Command Palette (Ctrl+K)" title="Open Command Palette (Ctrl+K)">CMD <kbd>⌘K</kbd></button>
+        <a href="/#contact" class="btn btn-primary">Scope Fleet Triage</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">daca.me</a></li>
+        <li><a href="/support/">Irving IT Support</a></li>
+        <li aria-current="page">Rescue or Replace Kiosk PCs</li>
+      </ol>
+    </nav>
+
+    <section class="guide-hero" id="hero">
+      <div class="section-title">// FIELD GUIDE 02 · 24/7 ENDPOINT &amp; SIGNAGE LIFECYCLE</div>
+      <h1>Rescue or Replace? The Real Math on Aging Kiosk and Digital-Signage PCs</h1>
+      <div class="guide-meta">
+        <span>By <strong>Hugo Luna</strong> (Systems &amp; Security Architect · Irving, TX)</span>
+        <span aria-hidden="true">·</span>
+        <span>Commercial Display &amp; Kiosk Fleets</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated Dec 30, 2026</span>
+      </div>
+    </section>
+
+    <section class="guide-tldr" aria-labelledby="tldr-heading">
+      <div id="tldr-heading" class="guide-tldr-kicker">TL;DR // SOFTWARE-EOL VS. HARDWARE-EOL</div>
+      <p>
+        When lobby check-in PCs, menu boards, or 24/7 digital-signage players lose OS security support, vendors almost always quote a 100% hardware rip-and-replace. Separate <strong>software-EOL</strong> from <strong>hardware-EOL</strong> first:
+      </p>
+      <ul class="guide-list" role="list">
+        <li><strong>Rescue healthy mini-PCs ($65–$145/unit):</strong> Compact x86 boxes blocked from Windows 11 solely by CPU generation—but with healthy SSDs and fans—can be re-imaged to locked-down <strong>Linux LTS</strong> ($0 OS license) and isolated on an offline loop or restricted VLAN.</li>
+        <li><strong>Replace physical hazards &amp; consumer panels ($525–$850/unit):</strong> Retire wall-mounted consumer tablets running 24/7 on AC power (swollen-battery hazard) and consumer TVs failing continuous duty, standardizing replacements onto 24/7-rated commercial displays.</li>
+        <li><strong>Fleet budget impact:</strong> At 40 units, rescuing healthy compute while replacing only physically worn endpoints typically costs <strong>~$7,400–$11,800</strong> instead of <strong>~$21,000–$33,000</strong> for a blind fleet-wide hardware swap.</li>
+      </ul>
+    </section>
+
+    <section class="guide-section" aria-labelledby="cost-math-heading">
+      <div class="section-title">// 01 · TRANSPARENT UNIT ECONOMICS (10 / 40 / 100 ENDPOINTS)</div>
+      <h2 id="cost-math-heading">Per-Unit &amp; Fleet Cost Comparison Table</h2>
+      <div class="guide-prose">
+        <p>
+          The table below models direct hardware, OS licensing, and provisioning labor bands across 10, 40, and 100 signage or walk-up kiosk endpoints using current retail commercial mini-PC/display pricing and standard Golden-Image deployment assumptions (excluding optional cloud CMS subscriptions).
+        </p>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="kiosk-math-caption" class="guide-table-wrap">
+        <table class="guide-table">
+          <caption id="kiosk-math-caption">KIOSK &amp; DIGITAL-SIGNAGE LIFECYCLE COST BANDS AT 10, 40 &amp; 100 UNITS</caption>
+          <thead>
+            <tr>
+              <th scope="col">Lifecycle Strategy</th>
+              <th scope="col">Per-Unit Cost Breakdown</th>
+              <th scope="col">10 Units</th>
+              <th scope="col">40 Units</th>
+              <th scope="col">100 Units</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Full Rip-and-Replace (New Mini-PC + Commercial OS + Swap)</th>
+              <td data-label="Per-Unit Cost Breakdown">$450–$700 commercial mini-PC &amp; Windows Pro/IoT license + $75–$125 physical mount swap &amp; setup (<strong>$525–$825/unit</strong>).</td>
+              <td data-label="10 Units" class="cell-price">$5,250 – $8,250</td>
+              <td data-label="40 Units" class="cell-price">$21,000 – $33,000</td>
+              <td data-label="100 Units" class="cell-price">$52,500 – $82,500</td>
+            </tr>
+            <tr>
+              <th scope="row">Linux LTS Rescue &amp; Isolation (Healthy Existing Mini-PCs)</th>
+              <td data-label="Per-Unit Cost Breakdown">$0 Linux LTS license + $0–$35 preventative SSD/fan service + $65–$110 Golden-Image flash, touchscreen lockdown &amp; VLAN/offline setup (<strong>$65–$145/unit</strong>).</td>
+              <td data-label="10 Units" class="cell-price">$650 – $1,450</td>
+              <td data-label="40 Units" class="cell-price">$2,600 – $5,800</td>
+              <td data-label="100 Units" class="cell-price">$6,500 – $14,500</td>
+            </tr>
+            <tr>
+              <th scope="row">Hybrid Triage (75% Linux Rescue + 25% 24/7 Display Swap)</th>
+              <td data-label="Per-Unit Cost Breakdown">Rescue 3 in 4 healthy mini-PCs ($65–$110/unit) and replace 1 in 4 swollen-battery tablets or worn screens with 24/7 commercial displays ($550–$850/unit; <strong>~$185–$295 blended</strong>).</td>
+              <td data-label="10 Units" class="cell-price">$1,850 – $2,950</td>
+              <td data-label="40 Units" class="cell-price">$7,400 – $11,800</td>
+              <td data-label="100 Units" class="cell-price">$18,500 – $29,500</td>
+            </tr>
+            <tr>
+              <th scope="row">Status Quo (Leave EOL OS on Shared Office LAN)</th>
+              <td data-label="Per-Unit Cost Breakdown">$0 upfront capex, leaving unpatched browser/SMB stacks exposed on shared office Wi-Fi or wired switch ports.</td>
+              <td data-label="10 Units">LAN lateral-movement risk</td>
+              <td data-label="40 Units">Multi-zone outage &amp; audit risk</td>
+              <td data-label="100 Units">Severe security &amp; battery liability</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="isolation-heading">
+      <div class="section-title">// 02 · LINUX EOL RESCUE &amp; OFFLINE ISOLATION ARCHITECTURE</div>
+      <h2 id="isolation-heading">How Hardened Linux Kiosk Isolation Eliminates Unsupported-OS Risk</h2>
+      <div class="guide-prose">
+        <p>
+          Most signage players and check-in terminals perform one job: render an HTML5 web dashboard or loop high-bitrate local video 24 hours a day. Paying for full desktop licenses and bloated background services on those single-purpose endpoints adds attack surface without adding business value.
+        </p>
+      </div>
+      <ul class="guide-list" role="list">
+        <li><strong>Single-purpose systemd session lockdown:</strong> Boot directly into a dedicated non-privileged compositor and fullscreen kiosk browser or hardware-decoded media loop with multi-finger OS gestures, virtual terminals, and keyboard shortcuts disabled.</li>
+        <li><strong>Offline air-gap for static/looping displays:</strong> If a commercial display only plays scheduled local video or static signage assets, remove it from Wi-Fi and LAN completely. Air-gapped nodes cannot be phished, scanned, or used as lateral-movement pivots.</li>
+        <li><strong>Dedicated 802.1Q VLAN for interactive web kiosks:</strong> When a check-in or catalog touchscreen requires HTTPS access, isolate its switch port or SSID on a restricted VLAN with client isolation and egress allowlisting—zero route to back-office file shares, printers, or POS terminals.</li>
+        <li><strong>Battery-free 24/7 duty hardware standard:</strong> Never leave consumer lithium-ion tablets sealed inside wall enclosures on permanent trickle charge. Retire aging tablets onto battery-free compact PCs or native 24/7-rated commercial loop displays.</li>
+      </ul>
+    </section>
+
+    <section class="guide-section" aria-labelledby="outcome-heading">
+      <div class="section-title">// 03 · ANONYMIZED PRODUCTION OUTCOME</div>
+      <h2 id="outcome-heading">Before &amp; After: DFW 24/7 Display &amp; Kiosk Standardization</h2>
+      <div class="guide-cards-grid">
+        <article class="guide-callout guide-callout--warn">
+          <h3>Before: Mixed Legacy Endpoints &amp; Strict Capex Limits</h3>
+          <p>
+            A continuous 24/7 public-facing display and touchscreen kiosk environment faced operating-system end-of-life across older compact PCs and tablets, recurring manual reboot interventions, and a strict replacement-on-failure budget that ruled out an unbudgeted fleet-wide hardware purchase.
+          </p>
+        </article>
+        <article class="guide-callout">
+          <h3>After: Linux LTS Kiosks, Offline Nodes &amp; 24/7 Displays</h3>
+          <p>
+            Software-EOL compact PCs and eligible endpoints were migrated to locked-down Linux LTS kiosk images, single-purpose loop nodes were moved to offline isolation, public touchscreens were hardened against shell escape, and physical hardware-EOL / swollen-battery units were standardized onto 24/7 commercial displays—sustaining year-round 24/7 availability with <strong>$0 unbudgeted fleet rip-and-replace spend</strong>.
+          </p>
+        </article>
+      </div>
+
+      <div class="guide-bilingual-note" lang="es">
+        <strong>¿Operas pantallas comerciales o quioscos en Irving o DFW?</strong> Evaluamos qué equipos pueden rescatarse con Linux LTS y aislamiento de red, y cuáles requieren reemplazo físico seguro, en inglés o español. <a href="/support/es/#book" hreflang="es">Agenda una revisión en español →</a>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="section-title">// 04 · SHORT Q&amp;A</div>
+      <h2 id="faq-heading" class="section-heading">Kiosk &amp; Digital-Signage Lifecycle Q&amp;A</h2>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>When should a kiosk or digital-signage device be replaced instead of migrated to Linux?</summary>
+          <p class="faq-answer">Replace immediately whenever hardware safety or 24/7 duty rating fails: wall-mounted tablets with swollen or continuously trickle-charged lithium-ion batteries, consumer living-room TVs running 24/7 with backlight burn-in, mini-PCs with degraded eMMC flash wear counters, or kiosks tied to proprietary Windows-only peripheral drivers with no Linux or web equivalent.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why is offline or VLAN isolation important for digital-signage and lobby kiosks?</summary>
+          <p class="faq-answer">Public-facing displays and walk-up touchscreens sit in physically exposed spaces with accessible Ethernet jacks and USB ports. Placing networked kiosks on a dedicated 802.1Q VLAN with no route to office/POS subnets—or running single-purpose video loop displays completely offline—ensures a tampered kiosk cannot reach internal business files or payment systems.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do Linux LTS kiosk migrations require recurring per-screen software licensing?</summary>
+          <p class="faq-answer">No. Ubuntu LTS and Debian carry $0 OS licensing fees and five-year standard security maintenance windows. For local video loops or self-hosted web portals, a hardened systemd kiosk unit with auto-restart and read-only session reset runs with $0/month per-screen SaaS licensing.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guides-section" aria-labelledby="more-guides-heading">
+      <div class="section-title">// RELATED DFW IT &amp; COST GUIDES</div>
+      <h2 id="more-guides-heading" class="section-heading">More Plain-English Hardware &amp; Small-Business Guides</h2>
+      <div class="guides-grid">
+        <article class="guide-hub-card">
+          <div>
+            <div class="card-num">GUIDE 01 // WORKSTATION TRIAGE</div>
+            <h3>Why Is My PC So Slow? Honest DFW Checklist</h3>
+            <p>5 ranked Windows slowdown causes, flat-rate repair costs, and the 50% replacement threshold.</p>
+          </div>
+          <a href="/support/slow-pc-checklist/" class="btn btn-outline">Read Slow PC Checklist →</a>
+        </article>
+        <article class="guide-hub-card">
+          <div>
+            <div class="card-num">GUIDE 03 // SMALL-BUSINESS IT PRICING</div>
+            <h3>Break-Fix vs. Monthly MSP Contracts in DFW</h3>
+            <p>Real DFW small-business price ranges, hidden MSP exclusions, and when you actually need an MSP.</p>
+          </div>
+          <a href="/support/break-fix-vs-msp/" class="btn btn-outline">Compare Break-Fix vs. MSP →</a>
+        </article>
+        <article class="guide-hub-card">
+          <div>
+            <div class="card-num">SYSTEMS ARCHITECTURE // CASE_01</div>
+            <h3>Explore Full 24/7 Fleet &amp; Edge Architecture</h3>
+            <p>Review Hugo Luna's enterprise fleet lifecycle specs, VLAN matrices, and consulting scope on daca.me.</p>
+          </div>
+          <a href="/#services" class="btn btn-primary">View Systems Architecture →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide-cta-band" aria-labelledby="cta-band-heading">
+      <div>
+        <h2 id="cta-band-heading">Planning an EOL Kiosk Triage or Small-Fleet Refresh in DFW?</h2>
+        <p>Send a scoped consulting inquiry for multi-unit deployments or book a single-site Irving/DFW assessment directly.</p>
+      </div>
+      <div class="guide-cta-actions">
+        <a href="/#contact" class="btn btn-primary">Scope Multi-Unit Project</a>
+        <a href="/support/#book" class="btn btn-outline">Book Single-Site Visit ($129)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Irving Computer &amp; Tech Support</strong> //
+        <a href="tel:9724457413">(972) 445-7413</a> //
+        <span>Serving Irving, Las Colinas, Coppell, and DFW Metroplex.</span>
+      </p>
+      <p>
+        <a href="/support/">Irving IT Support</a> •
+        <a href="https://maps.app.goo.gl/od8rUAnA3K1s3oxe7" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Google Maps Profile</a> •
+        <a href="/">daca.me Main Lab</a> •
+        <a href="/privacy/">Privacy Policy</a>
+      </p>
+      <p class="footer-meta-note">
+        © 2026 Irving Computer &amp; Tech Support. Independent local IT provider — not affiliated with Irving ISD or school-district student device helpdesks.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/command-palette.js" defer></script>
+</body>
+</html>
