@@ -36,7 +36,7 @@
     {
       "@type": ["ProfessionalService", "ComputerRepair"],
       "@id": "https://daca.me/#business",
-      "name": "Irving Computer & Tech Support",
+      "name": "Irving Computer & Tech Support", "alternateName": ["DACA IT Support & Laptop Repair", "DACA Support"],
       "disambiguatingDescription": "Independent local IT support and computer repair provider in Irving, TX — not affiliated with Irving ISD (Irving Independent School District) or school-district student device helpdesks. Hardware diagnostics, upgrades, healthy-drive OS cloning/backups & OS repair only; no physical or forensic data recovery on mechanically failed drives.",
       "url": "https://daca.me/support/",
       "telephone": "+1-972-445-7413",

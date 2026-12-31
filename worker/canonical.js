@@ -85,7 +85,7 @@ export const CANONICAL_GBP = {
 export const CANONICAL_SOCIAL_PROOF = {
   source: 'Google Business Profile (verified cached snapshot — no live OAuth API polling)',
   average_rating: 5.0,
-  review_count: 3,
+  review_count: 8,
   experience_years: '10+ years systems & infrastructure engineering experience',
   curated_themes: [
     'Fast same-day turnaround',
