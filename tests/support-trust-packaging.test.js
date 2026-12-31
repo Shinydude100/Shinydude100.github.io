@@ -104,8 +104,8 @@ describe('Support Trust, Anti-MSP Promise, Who I Help Packaging & Verified GBP R
         ratingValue: '5.0',
         bestRating: '5',
         worstRating: '1',
-        ratingCount: 5,
-        reviewCount: 5
+        ratingCount: 8,
+        reviewCount: 8
       });
       expect(biz.review).toHaveLength(5);
       biz.review.forEach((r, idx) => {

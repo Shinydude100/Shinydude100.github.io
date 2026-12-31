@@ -89,7 +89,7 @@
         { group: 'DFW DISPATCH', label: 'Book: SSD / RAM Speed Upgrade ($99 + parts)', hint: 'select', action: () => document.querySelector('[data-select-service="SSD / RAM Hardware Upgrade"]')?.click() },
         { group: 'DFW DISPATCH', label: 'Book: Wi-Fi & Mesh Network Setup ($129)', hint: 'select', action: () => document.querySelector('[data-select-service="Wi-Fi & Mesh Network Setup"]')?.click() },
         { group: 'DFW DISPATCH', label: 'Book: Workstations & Custom Builds ($149)', hint: 'select', action: () => document.querySelector('[data-select-service="Custom PC / Workstation Build"]')?.click() },
-        { group: 'DFW DISPATCH', label: 'Call Irving Tech Support: (972) 445-7413', hint: 'tel:', href: 'tel:9724457413' }
+        { group: 'DFW DISPATCH', label: 'Call Irving Computer & Tech Support: (972) 445-7413', hint: 'tel:', href: 'tel:9724457413' }
       );
     } else if (isDaedalus) {
       commands.push(
