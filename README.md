@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository contains the source code for the personal, consulting, and technical engineering platform hosted at [daca.me](https://daca.me). It pairs a high-contrast, executive-clear **Command-Center UI** across five static routes (`/`, `/support/`, `/DaedalusX64/`, `/privacy/`, `/admin/`) with a strict Content Security Policy (`script-src 'self'; style-src 'self'`), cascade-layered external CSS, zero external font dependencies, interactive 2D canvas hardware simulations, native `<dialog>` and `<details>` workflows, and dual-layer **MCP + WebMCP** AI agent integration.
+This repository contains the source code for the personal, consulting, and technical engineering platform hosted at [daca.me](https://daca.me). It pairs a high-contrast, executive-clear **Command-Center UI** across static routes (`/`, `/support/`, `/support/es/`, `/privacy/`, `/privacy/es/`, `/DaedalusX64/`, `/admin/`, plus three DFW AI-citation guides at `/support/slow-pc-checklist/`, `/support/rescue-or-replace-kiosks/`, and `/support/break-fix-vs-msp/`) with `100%` first-party requests (zero third-party scripts or trackers), a strict Content Security Policy (`script-src 'self'; style-src 'self'`), cascade-layered external CSS, zero external font dependencies, interactive 2D canvas hardware simulations, native `<dialog>` and `<details>` workflows, and dual-layer **MCP + WebMCP** AI agent integration.
 
 What started as a performance-hardened portfolio evolved into a live testbed for **Agentic Web Readiness Level 5** and **Chrome Modern Web Guidance**—combining machine-readable discovery endpoints and Cloudflare Edge Workers with browser-native APIs (`@view-transition`, Invoker Commands, `<dialog closedby="any">`, `<details>` `::details-content` accordions, CSS Anchor Positioning, Scroll-Driven Animations, and `navigator.modelContext`).
 
@@ -16,13 +16,18 @@ daca.me
 │   ├── /                → Executive Hero (Dual-WAN/VLAN Failover Topology & "Problems I Solve" Panel),
 │   │                      Asymmetric Bento Showcase, <details> Case Studies Accordion, Relocated #command-deck & Node Inspector (<dialog>)
 │   ├── /support/        → Irving Computer & Tech Support, Bilingual EN/ES Switcher, Instant Quote Estimator & Timezone-Aware Booking
+│   ├── /support/es/     → Spanish `/support/` route with reciprocal hreflang, verified zero-JS Google Reviews JSON-LD
+│   ├── /support/slow-pc-checklist/, /support/rescue-or-replace-kiosks/, /support/break-fix-vs-msp/ → 3 static DFW AI-citation Q&A/cost guides (FAQPage JSON-LD)
 │   ├── /DaedalusX64/    → Interactive N64 RDP → Sony PSP GU Color Combiner Playground & Exhibits
 │   ├── /privacy/        → Standalone Privacy Policy (zero third-party trackers, WebPage JSON-LD linked to #person & #business)
+│   ├── /privacy/es/     → Spanish Privacy Policy with reciprocal hreflang
 │   ├── /admin/          → Zero Trust Dispatch CRM (D1 ticket search, status filters, inline client CRM notes & 1-click Google Review requests)
+│   ├── Assets           → /sw.js (CACHE_VERSION = 'v2'), /assets/critical.css, external /assets/speculation-rules.json, /favicon.ico, /assets/icon-192.png
 │   └── Discovery        → /_headers, /_redirects, /robots.txt, /sitemap.xml, /llms.txt, /portfolio.md, /schema.jsonld, /.well-known/*
 └── Cloudflare Workers (edge / dynamic)
-    ├── /mcp             → Live MCP server (Shinydude100/remote-mcp-server, Streamable HTTP, D1-ready canonical GBP & portfolio tools)
+    ├── /mcp             → Live MCP server (Shinydude100/remote-mcp-server, stateless Streamable HTTP, D1-ready canonical GBP & portfolio tools)
     ├── /api/telemetry   → Live Cloudflare edge POP telemetry (colo, protocol, TLS, CF-RAY, RTT)
+    ├── /api/beacon      → Cookie-free, PII-free `hits` D1 upsert, Workers Rate Limiting BEACON_LIMITER (60/60s, IPv6 /64)
     ├── /api/availability, /api/book, /api/admin/* → Live D1 booking engine & RS256 Cloudflare Access-verified CRM API (`daca-booking-api`)
     └── worker/index.ts  → Cloudflare Worker /api/contact D1 intake & edge JSON-RPC reference handler
 ```
@@ -58,6 +63,22 @@ daca.me
 | **#126** | **Meta Alignment & `/support/` Spanish i18n** | Aligned `/` `description`, `og:description`, and `twitter:description` to `"Minimize"`; added `EN / ES` keys for `/support/` FAQ summaries, `#service_type` options, input placeholders, and bilingual quote-to-book tag prefix/regex (Dec 17). |
 | **#127** | **Remaining `/support/` Spanish i18n Leaks** | Completed Spanish translation on `/support/` for remaining FAQ header/answers, booking summary value, privacy note, and quote tag zone display (Dec 17). |
 | **#128** | **Starting-Price Copy & Plain-English Cards** | Aligned `/support/` title/meta/OG/Twitter starting-price copy to `From $49` (preserving `data-base="79"` estimator math); rewrote `NODE-01`–`NODE-03` Core Expertise card descriptions on `/` into plain-English outcomes while keeping telemetry chrome and the Scale Instrument intact (Dec 17). |
+
+## Recent Milestones (PRs #140–#152 + `remote-mcp-server` PR #9 & #11)
+
+| PR | Scope | Key Improvements Shipped |
+| --- | --- | --- |
+| **#140–#142** | **Live Intake, Stateless MCP, Redirects & Spanish Privacy** | `/api/contact` live D1 intake; stateless `/mcp` (`GET`/`DELETE` → `405`); edge `301` redirects; `/support/` SEO metadata; `/privacy/es/` with reciprocal `hreflang`; dynamic EN/ES privacy links. |
+| **#143** | **Swiss Monospace Redesign** | Swiss monospace, engineering-first redesign of `/`. |
+| **#144** | **Subtraction Audit** | −306 lines net, external Speculation Rules, `/privacy/` CLS `0`. |
+| **#145** | **Critical CSS, Fonts & Idle Service Worker** | `critical.css` split with deferred `home.css`, subsetted EN/ES WOFF2 fonts, idle `/sw.js` (`0 B` repeat), 103 Early Hints `Link: rel=preload`. |
+| **#146** | **Lazy Spectacle & Payload Trim** | Lazy `neuro-spectacle.js` post-idle, trimmed `script.js`, DOM `1,341 → 1,016` at load, dead `jetbrains-mono` ligature table stripped (`42.3 KB` total WOFF2); pre-`load` cold `/` Brotli **`100.7 KB`**; throttled 4G/4× CPU script time `171.3 → 31.7 ms`. |
+| **`feat/support-trust-packaging`** | **Support Trust Packaging** | Anti-MSP / No-Lock-In promise, "Who I Help" cards, real verified zero-JS Google Reviews + `AggregateRating`/`Review` JSON-LD on `/support/` & `/support/es/`. |
+| **#148** | **Cascade Layers & Tokens** | `@layer` cascade layers, unified tokens (`--border-control`), `body > header`/`footer` scoping, `/support/es/` overflow fix, `>= 44×44px` coarse-pointer targets, retired `initParallaxArchitecture`. |
+| **#149** | **`/DaedalusX64/` Mobile Polish** | Mobile `<h1>` `< 240px`, `>= 44×44px` / `>= 12px` preset chips, `--border-control` borders + Playwright lock-in. |
+| **#150** | **`/support/` Bridge & AI-Citation Guides** | 1-line above-the-fold `/support/` bridge on `/`; 3 static AI-citation Q&A/cost guides (`FAQPage` JSON-LD, responsive `@container` tables, `sitemap.xml`). |
+| **#151 + `remote-mcp-server` PR #9 & #11** | **Zero-Cookie Beacon** | `/api/beacon` → D1 `hits` + `BEACON_LIMITER` (`60/60s`, IPv6 `/64`, fail-open) + client `sendBeacon` in `command-palette.js`. |
+| **#152** | **SERP Entity, Favicons & Reviews** | Unified GBP `alternateName`, crawlable `/favicon.ico` + `/assets/icon-192.png` (replacing `data:` SVG), synced `5.0★ / 8` verified Google reviews, full DFW + EN/ES coverage copy. |
 
 ## Agent Discovery Surfaces
 
@@ -113,7 +134,7 @@ Client pages also register WebMCP tools (`get_portfolio_info`, `get_services_and
 * `privacy/`: Standalone Privacy Policy route (`privacy/index.html`) documenting zero third-party trackers, strict CSP, and `WebPage` JSON-LD linked to `#person` and `#business`.
 * `admin/`: Zero Trust Dispatch CRM (`admin/index.html`, `admin/admin.js`) with search, status filter pills, inline client email/address/notes editing, 1-click Google Review requests, D1 ticket sync, and safe DOM creation.
 * `worker/index.ts`, `worker/canonical.js` & `wrangler.toml`: Canonical GBP/portfolio metadata, `/api/contact` D1 intake, and Cloudflare Worker JSON-RPC 2.0 MCP reference implementation.
-* `tests/`: Jest unit/DOM test suites (`ui-interactions.test.js`, `n64-combiner.test.js`, `node-inspector.test.js`, `portfolio-markdown.test.js`, `canonical-parity.test.js`) and Playwright browser E2E suites (`test.spec.js`, `support-seo-geo.spec.js`).
+* `tests/`: Jest unit/DOM test suites (21 suites, 133 tests) and Playwright E2E (38 tests); Jest suites (`ui-interactions.test.js`, `n64-combiner.test.js`, `node-inspector.test.js`, `portfolio-markdown.test.js`, `canonical-parity.test.js`) and Playwright browser E2E suites (`test.spec.js`, `support-seo-geo.spec.js`).
 * `fonts/`: Zero-trust self-hosted variable `.woff2` fonts (`inter-latin-wght-normal.woff2`, `jetbrains-mono-latin-wght-normal.woff2`, `space-grotesk-latin-wght-normal.woff2`).
 * `.well-known/`: Agent discovery files (`ard.json`, `mcp/server-card.json`, `agent-card.json`, `mcp.json`, `agent-skills/index.json`, `api-catalog`, `oauth-authorization-server`, `oauth-protected-resource`, `openid-configuration`, `ai-catalog.json`, `poppy.json`).
 * `portfolio.md`, `llms.txt`, `schema.jsonld`, `robots.txt`, `sitemap.xml`: Machine-readable discovery and content negotiation endpoints.
@@ -130,8 +151,9 @@ This repository is developed with **Chrome Modern Web Guidance** best practices 
 
 ### Running Automated Verification
 
-* **Unit & DOM Integration (`pnpm exec jest` / `npx jest`)**: Runs Jest suites (`tests/*.test.js`) covering strict `style-src 'self'` CSP & external asset invariants across all routes, Cloudflare Pages `_headers` & canonical GBP parity, N64/PSP GU blend math, Node Inspector `<dialog>` state & tilt preservation, Case Studies `<details>` accordion, plain-English hero & relocated `#command-deck` structure, and `portfolio.md` / `README.md` parity.
-* **Browser E2E (`pnpm exec playwright test` / `npx playwright test`)**: Runs Playwright browser specs (`tests/*.spec.js`) against a local HTTP server verifying deterministic frozen-clock timezone booking flows, telemetry error/timeout handling, `#node-inspector-dialog` workflows, `/DaedalusX64/` Combiner Lab canvas rendering + live C++ output, asymmetric Bento layout & Case Studies accordion, relocated `#command-deck` & navbar pills, `Ctrl+K` Command Palette, responsive zero horizontal overflow across `375px` / `768px` / `1280px` / `1440px`, and zero runtime console/page errors.
+* **Unit & DOM Integration (`pnpm run test:unit`)**: Runs `21` Jest suites / `133` tests (`tests/*.test.js`) covering strict `style-src 'self'` CSP & external asset invariants across all routes, Cloudflare Pages `_headers` & canonical GBP parity, N64/PSP GU blend math, Node Inspector `<dialog>` state & tilt preservation, Case Studies `<details>` accordion, plain-English hero & relocated `#command-deck` structure, and `portfolio.md` / `README.md` parity.
+* **Browser E2E (`pnpm run test:e2e`)**: Runs `38` Playwright browser tests (`tests/*.spec.js`, serialized `workers: 1`) against a local HTTP server verifying deterministic frozen-clock timezone booking flows, telemetry error/timeout handling, `#node-inspector-dialog` workflows, `/DaedalusX64/` Combiner Lab canvas rendering + live C++ output, asymmetric Bento layout & Case Studies accordion, relocated `#command-deck` & navbar pills, `Ctrl+K` Command Palette, responsive zero horizontal overflow across `375px` / `768px` / `1280px` / `1440px`, and zero runtime console/page errors.
+* **Static Triad Audit (`pnpm run audit:triad`)**: Sentinel/Bolt/Palette static checks — `Audit PASSED (0 violations)`.
 
 ## Cloudflare Configuration
 
@@ -145,11 +167,24 @@ This repository is developed with **Chrome Modern Web Guidance** best practices 
 | **URL Rewrite Rule** | `Accept: text/markdown` on `/` → serve `/portfolio.md` |
 | **Bot Fight Mode** | Disabled (agent accessibility) |
 | **DNSSEC** | Enabled at root |
+| **Worker Route** | `daca.me/api/beacon*` → `remote-mcp-server` (cookie-free `hits` D1 upsert + `BEACON_LIMITER`) |
+| **Early Hints** | ON |
+| **Speed Brain** | OFF |
+| **Email Obfuscation** | OFF |
+| **Web Analytics / RUM injection** | OFF (zero third-party/injected scripts) |
+| **Rocket Loader** | OFF |
+| **Minimum TLS** | 1.2 |
+| **0-RTT** | OFF |
+| **Preview Protection** | `*.shinydude100-github-io.pages.dev` previews protected behind Cloudflare Access (`Hugo Owner Access`) |
 
 ## Audit Results
 
 | Auditor | Score | Date |
 | --- | --- | --- |
+| **WebPageTest (Columbus, OH, Chrome 152, WiFi)** | **`/`**: `84 ms` TTFB, `369 ms` FCP/LCP, `0` CLS, `445 ms` Speed Index, `130 KB` Doc Complete (`172 KB` Fully Loaded). **`/support/`**: `124 ms` TTFB, `591 ms` FCP/LCP, `0` CLS, **`0 ms` TBT**, `112 KB` / `13` requests | **2026-12-31** |
+| **Yellow Lab Tools v2.0.0** | **`95/100` (Grade A)** across all 4 profiles (Phone, Tablet, Desktop, HD Desktop) | **2026-12-31** |
+| **Cloudflare Radar (Agent Readiness + Live Scan)** | Level 5 Agent-Native, `0` malicious, `0` cookies, `15/15` first-party requests (Dec 31 live scan) | **2026-12-26** |
+| **Google Search (Incognito, Irving, TX)** | `#1` and only Home/Computer Repair pick in AI Overview, `#1` Maps Pack (`5.0★`, 8 reviews), Page 1 organic ahead of Yelp/Thumbtack/Resultant | **2026-12-30** |
 | **Cloudflare Radar Agent Readiness** | **[Level 5 — Agent-Native (18/18 Checks Passing)](https://radar.cloudflare.com/scan/6b872f8c-f1af-4dcc-ba04-7c2a7e1a06ca)** | **2026-12-17** |
 | **PageSpeed Insights (Lighthouse 13.8.0 Mobile & Desktop)** | **100 Perf / 100 A11y / 100 BP / 100 SEO / 4/4 Agentic Browsing** | **2026-12-17** |
 | PageSpeed Insights (Lighthouse 13.8.0 Desktop) | 99 Perf / 100 A11y / 96 BP / 100 SEO / 4/4 Agentic Browsing | 2026-12-15 |
