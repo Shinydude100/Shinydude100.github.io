@@ -66,13 +66,17 @@ describe('Cloudflare Radar GTM Content Bridge, HSTS, PR #149 Parity & AI-Citatio
     }
   });
 
-  it('sends Strict-Transport-Security across /* in _headers without creating conflicting Pages Functions under functions/', () => {
+  it('sends Strict-Transport-Security across /* in _headers without creating conflicting /api/* Pages Functions', () => {
     const headersTxt = fs.readFileSync(path.join(rootDir, '_headers'), 'utf8');
     expect(headersTxt).toMatch(
       /^\/\*\s+Strict-Transport-Security:\s*max-age=31536000;\s*includeSubDomains;\s*preload/m
     );
-    // Because daca.me/api/* is owned by a zone-level Worker route, functions/ must stay absent
-    expect(fs.existsSync(path.join(rootDir, 'functions'))).toBe(false);
+    // Because daca.me/api/* is owned by zone-level Worker routes, functions/api must stay absent and excluded in _routes.json
+    expect(fs.existsSync(path.join(rootDir, 'functions', 'api'))).toBe(false);
+    const routesJson = JSON.parse(fs.readFileSync(path.join(rootDir, '_routes.json'), 'utf8'));
+    expect(routesJson.exclude).toEqual(
+      expect.arrayContaining(['/api/*', '/mcp*', '/messages*', '/.well-known/*', '/assets/*'])
+    );
   });
 
   it('ships 3 zero-bloat, strict-CSP static guide pages with top TL;DR, accessible comparison tables, verbatim FAQPage JSON-LD, and /support/ hub links', () => {

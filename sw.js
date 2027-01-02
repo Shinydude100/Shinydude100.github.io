@@ -168,9 +168,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Strictly same-origin only and hard-exclude /api/*, /admin/*, /mcp, /messages
+  // Strictly same-origin only and hard-exclude /api/*, /admin/*, /mcp, /messages, and ?eink=1
   if (url.origin !== self.location.origin) return;
-  if (isExcludedPath(url.pathname)) return;
+  if (isExcludedPath(url.pathname) || url.searchParams.get('eink') === '1') return;
 
   // 1. Immutable self-hosted WOFF2 fonts: Cache-First
   if (isImmutableFont(url.pathname)) {

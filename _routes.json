@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/index.html",
+    "/DaedalusX64/*",
+    "/support/*",
+    "/privacy/*"
+  ],
+  "exclude": [
+    "/api/*",
+    "/mcp*",
+    "/messages*",
+    "/admin/*",
+    "/.well-known/*",
+    "/assets/*",
+    "/fonts/*",
+    "/*.js",
+    "/*.css",
+    "/*.woff2",
+    "/*.png",
+    "/*.svg",
+    "/*.ico",
+    "/*.json",
+    "/*.jsonld",
+    "/*.txt",
+    "/*.md",
+    "/*.xml",
+    "/*.ps1"
+  ]
+}
