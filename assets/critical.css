@@ -75,10 +75,17 @@
     position: relative;
   }
 
-  .nav-sep {
+  #menu-box > .nav-pill--support {
+    display: flex;
+    align-items: center;
+  }
+
+  #menu-box > .nav-pill--support::before {
+    content: "";
     inline-size: 1px;
     block-size: 18px;
     background: var(--border-glow);
+    margin-inline-end: 1.05rem;
     flex-shrink: 0;
   }
 
@@ -515,11 +522,17 @@
     display: none;
   }
 
-    .nav-sep {
-    inline-size: 100%;
-    block-size: 1px;
-    margin: 0.25rem 0;
-  }
+    #menu-box > .nav-pill--support {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    #menu-box > .nav-pill--support::before {
+      inline-size: 100%;
+      block-size: 1px;
+      margin-inline-end: 0;
+      margin-block: 0.25rem 0.9rem;
+    }
 
     .nav-item a {
     min-block-size: 44px;
@@ -1069,8 +1082,7 @@
   /* 3. Sharp Geometric Indicators (Zero Neon Glow Dots) */
 
   .sys-status-indicator,
-  .neuro-pulse-dot,
-  .holiday-dot {
+  .neuro-pulse-dot {
     inline-size: 6px;
     block-size: 6px;
     border-radius: 0;

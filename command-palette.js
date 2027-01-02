@@ -7,6 +7,21 @@
 
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
 
+  function ensureEinkStylesheet() {
+    const search = window.location.search || '';
+    const ua = (window.navigator && window.navigator.userAgent) || '';
+    const isQueryEink =
+      search.includes('eink=1') && new URLSearchParams(search).get('eink') === '1';
+    const isKindleUa = /\bKindle\b/i.test(ua) && !/\bKindle\s+Fire\b/i.test(ua);
+    if (!isQueryEink && !isKindleUa) return;
+    if (document.querySelector('link[rel="stylesheet"][href="/assets/eink.css"]')) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/assets/eink.css';
+    (document.head || document.documentElement).appendChild(link);
+  }
+  ensureEinkStylesheet();
+
   let supportsDisplayTransition;
   function canTransitionDisplay() {
     if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
